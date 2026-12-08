@@ -91,7 +91,7 @@ a:not([class]):hover { text-decoration: underline; }
 /* The tools, at dusk: twelve loose tabs at three depths drift round the Magic Hour sun, then fall into it one by one and leave one tab. */
 .merge { position: relative; margin: 0; }
 .merge__stage { position: relative; height: 520px; }
-.merge__halo { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--color-glow), transparent 72%), radial-gradient(closest-side, var(--color-glow-2), transparent 100%); opacity: 0.8; }
+.merge__halo { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; pointer-events: none; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--color-glow), transparent 72%), radial-gradient(closest-side, var(--color-glow-2), transparent 100%); opacity: 0.8; }
 .merge__flare { position: absolute; left: -8%; right: -8%; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(to right, transparent, var(--color-accent-hi) 50%, transparent); opacity: 0.32; filter: blur(0.6px); }
 .merge__sun { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; translate: -50% -50%; filter: drop-shadow(0 0 22px var(--color-glow)); }
 .merge__mark { width: 100%; height: 100%; display: block; }
@@ -104,7 +104,7 @@ a:not([class]):hover { text-decoration: underline; }
 .ftab__tab { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); white-space: nowrap; font-size: var(--text-sm); color: var(--color-ink-2); background: linear-gradient(var(--metal-hi), var(--metal-lo)); box-shadow: var(--edge-light), 0 0 0 1px var(--color-rule-2), var(--shadow-part); opacity: var(--o); filter: blur(var(--b)); transform: rotate(var(--r)) scale(var(--d)); }
 .ftab__icon { width: 18px; height: 18px; flex: none; color: var(--color-ink); }
 .ftab__x { margin-left: var(--space-2xs); color: var(--color-dim); }
-.merge__one { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); white-space: nowrap; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); background: linear-gradient(var(--color-sheet-2), var(--color-sheet)); box-shadow: var(--edge-light), 0 0 0 1px var(--color-accent-2), 0 0 28px var(--color-glow), var(--shadow-part); }
+.merge__one { position: absolute; left: 50%; top: 86%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); white-space: nowrap; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); background: linear-gradient(var(--color-sheet-2), var(--color-sheet)); box-shadow: var(--edge-light), 0 0 0 1px var(--color-accent-2), 0 0 28px var(--color-glow), var(--shadow-part); }
 .merge__one .brand__mark { width: 20px; height: 20px; }
 .merge__foot { display: flex; justify-content: center; align-items: center; gap: var(--space-sm); min-height: 30px; margin-top: var(--space-sm); }
 .merge__cap { font-size: var(--text-sm); color: var(--color-muted); }
