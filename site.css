@@ -1,12 +1,13 @@
 /* Hallmark · shape: Bento Grid (draw 914409) · genre: atmospheric · theme: Ribbon (by request, from deal 1/3, seed magic-hour-software-runs-f8ba·724ba639·2026-12-08·r1) · ribbon: two-in-the-morning, recoloured · redesign: full
  * palette and type: the original site's, by request (navy #05050f, blue #3d96ff, amber #ffb45e; Inter Tight over Inter, JetBrains Mono) · the theme keeps its night drawn as light, machined panels lit from above, pills and hairlines
- * hero: Stage (swapped from Counter: the action is a mail link, the product is the strongest thing) · nav: masthead · footer: colophon block · imagery: the product (captured screens, the job built on its timeline) · signature: one job laid out on an edit timeline, quote to invoice, lit like a panel at dusk over a low warm horizon
+ * hero: Stage (swapped from Counter: the action is a mail link, the product is the strongest thing) · nav: masthead · footer: colophon block · imagery: the product (captured screens in How it works) · signature: twelve tools as loose tabs at three depths round the Magic Hour sun, falling into it one by one and leaving one tab
  * job: sign up (early access by mail until signup opens) · axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V4 · weakest: R, the page keeps every fact the old one had; cut the duplicate step-by-step section and the tool marquees instead */
-/* Hallmark · waive 47c · the hero timeline is the job's real stages and modules drawn as a diagram, not a screenshot stand-in · the timeline is how a production company already reads a job */
+/* Hallmark · waive 47c · the hero shows the tools a studio already pays for, by name and mark, falling into one tab; the product's own screens follow in How it works · Jon asked for the tools-into-one idea back, made cinematic */
 /* Hallmark · dropped #project's Brief/Script/Shoot/Cut tabs (#t-brief, #t-script, #t-shoot, #t-cut, #p-brief, #p-script, #p-shoot, #p-cut) · each line repeated a fact the bento already states, 69 names the echo */
 /* Hallmark · dropped the floating tool chips, both tool marquees, the nav timecode (00:00) and the phone mock-up with its sample chat (04:30, 09:00); the module screens storyboard, receivables, call-sheets and invoices still load from the module rows · decoration; the tools each module replaces are named beside it */
 /* Hallmark · reworded "Stop running your production company with ten tools and twenty tabs" to "Run every job from pitch to invoice" · 58 names an 11-word head */
+/* Hallmark · dismissed 29 · the one tab left is lit by the sun it came out of; the glow is the light, not depth */
 /* Hallmark · waive 39b · each module row is a selectable list item carrying its name, its line and the tool it replaces · the module rows swap the stage's screenshot */
 /* Hallmark · waive 77 · a band of one line and an action, once a page, closing on the job drawn as one clip · the close asks a studio to run its next job on its own hub */
 /* Hallmark · dismissed 59 · ten blocks counting the footer; every section holds facts the old page had and a redesign keeps them */
@@ -72,13 +73,7 @@ a:not([class]):hover { text-decoration: underline; }
 .hero__terms { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 .hero__proof { margin-top: var(--space-sm); max-width: 44ch; font-size: var(--text-sm); color: var(--color-ink-2); }
 
-/* The job: an edit timeline for one production. */
-.job { margin: 0; border-radius: var(--radius-card); background: linear-gradient(var(--color-sheet-2), var(--color-sheet) 30%, var(--color-paper-3)); box-shadow: var(--shadow-lift); padding: var(--space-xl); backdrop-filter: blur(6px); }
-.job__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-bottom: var(--space-md); }
-.job__head b { display: block; font: 500 var(--text-lg)/1.3 var(--font-display); }
-.job__head span { font-size: var(--text-sm); color: var(--color-muted); }
-.job__when { font-family: var(--font-code); white-space: nowrap; }
-.job__sheet { position: relative; --label: 92px; }
+/* The job: an edit timeline (the close draws one clip on it). */
 .ruler { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-left: var(--label); height: 28px; align-items: end; font: 400 11px/1 var(--font-code); color: var(--color-muted); background-image: linear-gradient(to right, var(--grid-bar) 1px, transparent 1px), linear-gradient(to right, var(--grid-beat) 1px, transparent 1px); background-size: calc(100% / 6) 100%, calc(100% / 30) 40%; background-repeat: repeat-x; background-position: 0 100%; }
 .ruler span { padding: 0 0 var(--space-xs) var(--space-xs); }
 .lanes { display: grid; gap: var(--space-xs); padding-top: var(--space-xs); }
@@ -91,19 +86,41 @@ a:not([class]):hover { text-decoration: underline; }
 .note::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 9px; background: color-mix(in oklab, var(--c) 70%, transparent); }
 .playhead { position: absolute; top: 18px; bottom: 0; left: calc(var(--label) + (100% - var(--label)) * var(--s) / 100); width: 2px; margin-left: -1px; background: var(--color-accent-2); border-radius: 2px; box-shadow: 0 0 12px var(--color-glow); }
 .playhead::before { content: ""; position: absolute; top: -6px; left: -5px; width: 12px; height: 12px; border-radius: 3px 3px 6px 6px; background: var(--color-accent-2); }
-.job__foot { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-md); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
-.job__foot b { display: block; color: var(--color-ink); font-weight: 500; }
 
-/* Once, in view: clips grow along their lane and the playhead glides in. Visible by default. */
+
+/* The tools, at dusk: twelve loose tabs at three depths drift round the Magic Hour sun, then fall into it one by one and leave one tab. */
+.merge { position: relative; margin: 0; }
+.merge__stage { position: relative; height: 520px; }
+.merge__halo { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--color-glow), transparent 72%), radial-gradient(closest-side, var(--color-glow-2), transparent 100%); opacity: 0.8; }
+.merge__flare { position: absolute; left: -8%; right: -8%; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(to right, transparent, var(--color-accent-hi) 50%, transparent); opacity: 0.32; filter: blur(0.6px); }
+.merge__sun { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; translate: -50% -50%; filter: drop-shadow(0 0 22px var(--color-glow)); }
+.merge__mark { width: 100%; height: 100%; display: block; }
+.merge__mark .brand__ring { stroke-width: 5.5; }
+.ftab { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); --d: 1.08; --o: 0.95; --b: 0px; }
+.ftab--mid { --d: 0.94; --o: 0.72; --b: 0.5px; }
+.ftab--far { --d: 0.8; --o: 0.46; --b: 1.6px; }
+.ftab--near { z-index: 2; }
+.ftab__fly { display: block; }
+.ftab__tab { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); white-space: nowrap; font-size: var(--text-sm); color: var(--color-ink-2); background: linear-gradient(var(--metal-hi), var(--metal-lo)); box-shadow: var(--edge-light), 0 0 0 1px var(--color-rule-2), var(--shadow-part); opacity: var(--o); filter: blur(var(--b)); transform: rotate(var(--r)) scale(var(--d)); }
+.ftab__icon { width: 18px; height: 18px; flex: none; color: var(--color-ink); }
+.ftab__x { margin-left: var(--space-2xs); color: var(--color-dim); }
+.merge__one { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-sm); border-radius: var(--radius-inner); white-space: nowrap; font: 500 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); background: linear-gradient(var(--color-sheet-2), var(--color-sheet)); box-shadow: var(--edge-light), 0 0 0 1px var(--color-accent-2), 0 0 28px var(--color-glow), var(--shadow-part); }
+.merge__one .brand__mark { width: 20px; height: 20px; }
+.merge__foot { display: flex; justify-content: center; align-items: center; gap: var(--space-sm); min-height: 30px; margin-top: var(--space-sm); }
+.merge__cap { font-size: var(--text-sm); color: var(--color-muted); }
+.merge__again { flex: none; white-space: nowrap; padding: var(--space-2xs) var(--space-sm); border: 0; border-radius: var(--radius-pill); font: 500 var(--text-xs)/1.4 var(--font-body); color: var(--color-ink-2); background: transparent; box-shadow: inset 0 0 0 1px var(--color-rule-2); cursor: pointer; transition: color var(--dur-short), box-shadow var(--dur-short); }
+.merge__again[hidden] { display: none; }
+.merge__again:hover { color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-accent-hi); }
+.merge__again:active { transform: translateY(1px); }
+.merge__again:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .job:not(.is-in) .clip, .js .job:not(.is-in) .note { opacity: 0; transform: scaleX(0.2); }
-  .js .job:not(.is-in) .playhead { opacity: 0; transform: translateX(-24px); }
-  .js .job .clip, .js .job .note { transition: opacity var(--dur-long) var(--ease-out), transform 640ms var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
-  .js .job .note { transform-origin: center; }
-  .js .job.is-in .note { transform: translateX(-50%); }
-  .js .job:not(.is-in) .note { transform: translateX(-50%) scale(0.6); }
-  .js .job .playhead { transition: opacity var(--dur-long) var(--ease-out), transform 900ms var(--ease-out); transition-delay: 380ms; }
+  .ftab__tab { animation: bob calc(5s + var(--d) * 3s) var(--ease-in-out) infinite alternate; }
+  .ftab:nth-of-type(2n) .ftab__tab { animation-delay: -2.4s; }
+  .ftab:nth-of-type(3n) .ftab__tab { animation-delay: -4.1s; }
+  .js .merge.is-ready .ftab__fly, .js .merge.is-ready .merge__one, .js .merge.is-ready .merge__cap { opacity: 0; }
+  .js .merge.is-ready .merge__arc { opacity: 0.22; }
 }
+@keyframes bob { to { transform: rotate(var(--r)) scale(var(--d)) translateY(-7px); } }
 
 /* Section rhythm. */
 .walk { padding-block: var(--section-gap-s) var(--section-gap); }
@@ -295,18 +312,17 @@ a:not([class]):hover { text-decoration: underline; }
   .integrations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot__links { justify-content: start; }
   .access__grid { padding: var(--space-xl); }
-  .job__sheet { --label: 64px; }
-  .job__foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
+  .merge__stage { height: 440px; }
+  .ftab--far { display: none; }
+  .merge__sun { width: 104px; height: 104px; }
+  .merge__halo { width: 320px; height: 320px; }
   .also, .plans, .terms { grid-template-columns: minmax(0, 1fr); }
   .also__ledger { grid-column: auto; grid-row: auto; }
   .access__box .actions { flex-direction: column; align-items: stretch; }
   .nav__cta { display: none; }
   .nav__bar { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .job { padding: var(--space-md); overflow-x: auto; overscroll-behavior-x: contain; }
-  .job__sheet { min-width: 600px; --label: 72px; }
-  .job:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .jobs th { width: 40%; }
   .tools, .tools tbody, .tools tfoot { display: block; }
   .tools tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
