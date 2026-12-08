@@ -7,7 +7,7 @@
   <meta name="description" content="Software for video production companies: client review, call sheets, scripts, storyboards, footage transcripts, quotes, contracts and invoices in one place." />
   <link rel="canonical" href="https://magichour.so/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#070719" />
+  <meta name="theme-color" content="#05050f" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Magic Hour" />
   <meta property="og:locale" content="en_GB" />
@@ -30,431 +30,16 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Magic Hour?", "acceptedAnswer": {"@type": "Answer", "text": "Software for running a video production company: client review, the schedule, crew and call sheets, scripts and storyboards, footage transcripts, quotes, contracts, invoices, time and payroll, in one place, so a job keeps its brief, rushes, client notes and budget together. Listed Creative built it to run its own jobs."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Video production companies, creative and content agencies, and in-house video teams who are tired of keeping a dozen subscriptions in sync. Freelancers can be given access to just the projects they work on."}}, {"@type": "Question", "name": "Can it replace Frame.io, StudioBinder or Monday?", "acceptedAnswer": {"@type": "Answer", "text": "It covers what most studios use them for: timecoded client review and approval like Frame.io, schedules, crew and call sheets like StudioBinder, and production boards like Monday, plus quotes, e-signature, invoicing, time and payroll. You can start with one part and switch off what you don't need."}}, {"@type": "Question", "name": "Do I have to upload all my footage?", "acceptedAnswer": {"@type": "Answer", "text": "No. The hub makes proxies and transcripts of your rushes in the cloud, so the takes can be searched and played from a browser, while the originals stay on Google Drive, Dropbox or your own storage. Cuts you send for client review are uploaded to the hub."}}, {"@type": "Question", "name": "Do clients need an account to review?", "acceptedAnswer": {"@type": "Answer", "text": "No. Clients review on a link with your logo and no login, pin their notes to the frame and approve from there. Clients who want one can have a portal login that shows only their own productions."}}, {"@type": "Question", "name": "Can clients send us files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Clients send files from their portal, and anyone you give an upload link to can send files of up to 50 GB each without a login. You're told when they arrive. Going the other way, you can send masters to the client's portal or on a download link with a password and an end date, and see who downloaded them."}}, {"@type": "Question", "name": "How does the AI handle client work?", "acceptedAnswer": {"@type": "Answer", "text": "It finds, drafts and suggests, and nothing is saved, sent or changed until someone on your team approves it. It uses only providers that don't keep or train on your prompts, and each AI job is charged to its project and the person who ran it."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Studio is $29 per seat a month billed annually, or $35 monthly. Studio + Business, which adds sales, quotes, agreements, invoicing, time, leave, payroll export and HR, is $49 per seat a month billed annually, or $59 monthly. Clients, crew and suppliers never need a seat, and you only pay for a seat in months that person uses the hub. 1 TB of storage is included. AI, extra storage and cloud processing are charged at cost from prepaid credit, and each AI cost shows against its project; or connect your own AI keys and pay the providers directly. The free trial runs 14 days and comes with $10 of AI credit."}}, {"@type": "Question", "name": "Can I bring in what we already have?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Crew lists import from spreadsheets or contacts, schedules from a spreadsheet or a written schedule, and scripts and decks from Word, PDF and PowerPoint files."}}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-  <style>
-/* Magic Hour: midnight navy, one electric blue, and a dawn on the horizon. */
-:root {
-  --bg: #05050f; --bg2: #090918; --panel: #0c0c20; --panel2: #11112b;
-  --ink: #f1f2ff; --soft: #c9cce6; --muted: #9a9fbf; --dim: #5d6286;
-  --line: rgba(150, 160, 255, .13); --line2: rgba(150, 160, 255, .24);
-  --blue: #3d96ff; --blue-hi: #7cb6ff; --violet: #8b7bff; --rose: #ff709f; --amber: #ffb45e;
-  --dawn: linear-gradient(100deg, #7cb6ff 0%, #8b7bff 34%, #ff709f 68%, #ffb45e 100%);
-  --display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ease: cubic-bezier(.2, .7, .2, 1);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-/* Film grain over everything, so the gradients never band. */
-body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-img { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
-ul, ol { list-style: none; }
-:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 3px; border-radius: 6px; }
-::selection { background: rgba(61, 150, 255, .4); }
-.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
-
-h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
-h2 { font-size: clamp(34px, 4.6vw, 64px); }
-h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.015em; font-size: 20px; line-height: 1.25; }
-h1 em, h2 em, .big em { font-style: normal; color: var(--blue-hi); }
-.grad { background: linear-gradient(135deg, #fff 30%, #cfd7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lede { color: var(--muted); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; max-width: 62ch; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--blue-hi); }
-.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; font: 600 15px/1 var(--body); white-space: nowrap;
-  color: #070719; background: linear-gradient(135deg, #fff, #cfd7ff); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5) inset, 0 10px 40px -8px rgba(124, 182, 255, .65);
-  transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
-.btn::after { content: "→"; transition: transform .25s var(--ease); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 16px 50px -6px rgba(124, 182, 255, .9); }
-.btn:hover::after { transform: translateX(4px); }
-.btn.ghost { color: var(--ink); background: rgba(255, 255, 255, .04); box-shadow: 0 0 0 1px var(--line2) inset; backdrop-filter: blur(8px); }
-.btn.ghost:hover { background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 1px rgba(170, 180, 255, .5) inset; }
-.btns { display: flex; flex-wrap: wrap; gap: 12px; }
-
-/* Nav: a floating glass bar with a timecode that runs as you scroll. */
-.nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; }
-.nav .wrap { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 10px 0 20px; border-radius: 999px; border: 1px solid transparent; transition: background .3s, border-color .3s, backdrop-filter .3s; }
-.nav.scrolled .wrap { background: rgba(8, 8, 24, .72); border-color: var(--line); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 18px/1 var(--display); letter-spacing: -.02em; }
-.brand svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px rgba(61, 150, 255, .8)); }
-.nav .links { display: flex; gap: 4px; margin-inline: auto; }
-.nav .links a { padding: 9px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 500; color: var(--soft); transition: color .2s, background .2s; }
-.nav .links a:hover { color: #fff; background: rgba(255, 255, 255, .07); }
-.nav .tc { font: 500 12px/1 var(--mono); color: var(--dim); letter-spacing: .06em; display: inline-flex; align-items: center; gap: 8px; }
-.nav .tc::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff4d5e; box-shadow: 0 0 10px #ff4d5e; animation: rec 1.6s steps(2, jump-none) infinite; }
-@keyframes rec { 50% { opacity: .25; } }
-.nav .btn { height: 40px; padding: 0 18px; font-size: 14px; }
-
-/* Hero */
-.hero { position: relative; isolation: isolate; padding: 170px 0 40px; overflow: clip; }
-.sky { position: absolute; inset: 0 0 auto 0; height: min(1180px, 100%); z-index: -2;
-  background: radial-gradient(90% 46% at 50% 74%, rgba(255, 180, 94, .30), rgba(255, 112, 159, .22) 28%, rgba(139, 123, 255, .2) 52%, transparent 78%), radial-gradient(70% 50% at 50% 0%, rgba(61, 150, 255, .2), transparent 70%); }
-.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
-.sky canvas.on { opacity: 1; }
-.sky::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34%; background: linear-gradient(to bottom, transparent, var(--bg)); }
-.hero .inner { position: relative; display: grid; justify-items: center; text-align: center; gap: 28px; }
-.pill { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px 0 12px; border-radius: 999px; font: 500 13px/1 var(--body); color: var(--soft); background: rgba(255, 255, 255, .05); border: 1px solid var(--line2); backdrop-filter: blur(10px); }
-.pill i { width: 7px; height: 7px; border-radius: 50%; background: #45e0a0; box-shadow: 0 0 0 4px rgba(69, 224, 160, .18), 0 0 12px #45e0a0; }
-.hero h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; max-width: 1080px; color: #fff; }
-.hero h1 .w { display: inline-block; }
-.js .hero h1 .w { opacity: 0; transform: translateY(.5em) rotate(2deg); filter: blur(10px); animation: word .9s var(--ease) forwards; animation-delay: calc(var(--i) * 55ms + 150ms); }
-@keyframes word { to { opacity: 1; transform: none; filter: none; } }
-.hero .lede { max-width: 58ch; color: var(--soft); text-wrap: balance; }
-.hero .btns { justify-content: center; }
-
-/* The ten tools: loose browser tabs that fall into the hub as you scroll. */
-.cloud { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.ftab { position: absolute; will-change: transform, opacity; }
-/* The tab itself bobs, so its label stays centred in it. */
-.ftab > span { display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 12px 0 10px; border-radius: 11px 11px 4px 4px; font: 500 13.5px/1 var(--body); color: var(--soft); white-space: nowrap;
-  background: linear-gradient(to bottom, rgba(30, 31, 66, .92), rgba(16, 16, 40, .88)); border: 1px solid var(--line2); box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
-  animation: bob var(--dur, 7s) ease-in-out infinite alternate; animation-delay: var(--del, 0s); }
-.ftab i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: #fff; font: 700 11px/1 var(--display); font-style: normal; color: #fff; }
-.ftab i svg { width: 13px; height: 13px; }
-.ftab u { text-decoration: none; color: var(--dim); font-size: 15px; margin-left: 4px; }
-@keyframes bob { from { transform: translateY(-7px) rotate(-.6deg); } to { transform: translateY(7px) rotate(.6deg); } }
-
-.stagewrap { position: relative; margin-top: 78px; perspective: 1800px; perspective-origin: 50% 0; }
-.stagewrap::before { content: ""; position: absolute; inset: 6% 4% -4% 4%; z-index: -1; background: var(--dawn); filter: blur(90px); opacity: .42; border-radius: 50%; }
-.device { --p: 0; position: relative; margin-inline: auto; width: min(1180px, 100%); border-radius: 18px; background: var(--panel); border: 1px solid var(--line2);
-  transform: rotateX(calc((1 - var(--p)) * 30deg)) scale(calc(.9 + var(--p) * .1)); transform-origin: 50% 0;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .04) inset, 0 -2px 60px rgba(124, 150, 255, .28), 0 60px 140px rgba(0, 0, 0, .7); }
-.chrome { display: flex; align-items: center; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); }
-.chrome .dots { display: flex; gap: 7px; }
-.chrome .dots b { width: 11px; height: 11px; border-radius: 50%; background: #2a2b55; }
-.chrome .url { margin-inline: auto; transform: translateX(-22px); font: 400 12px/1 var(--mono); color: var(--dim); }
-.device img { width: 100%; height: auto; border-radius: 0 0 17px 17px; }
-/* Viewfinder marks around the picture. */
-.vf { position: absolute; inset: -18px; pointer-events: none; }
-.vf i { position: absolute; width: 26px; height: 26px; border: 2px solid rgba(255, 255, 255, .55); }
-.vf i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
-.vf i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
-.vf i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
-.vf i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
-
-/* Proof */
-.proof { padding: 120px 0 40px; text-align: center; }
-.proof p { font: 600 clamp(26px, 3vw, 40px)/1.12 var(--display); letter-spacing: -.03em; color: #fff; }
-.proof small { display: block; margin-top: 14px; font-size: 16px; color: var(--muted); }
-.proof small b { color: var(--ink); font-weight: 600; }
-.marquee { margin-top: 64px; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
-.marquee .track { display: flex; width: max-content; gap: 0; animation: slide 46s linear infinite; }
-.marquee.rev .track { animation-direction: reverse; animation-duration: 58s; }
-.marquee span { position: relative; padding: 6px 30px; font: 600 clamp(26px, 3.2vw, 44px)/1.2 var(--display); letter-spacing: -.03em; color: rgba(160, 166, 210, .34); white-space: nowrap; }
-.marquee span::after { content: ""; position: absolute; left: 22px; right: 22px; top: 54%; height: 2px; background: var(--dawn); opacity: .75; border-radius: 2px; }
-@keyframes slide { to { transform: translateX(-50%); } }
-.proof .eyebrow { margin-top: 70px; color: var(--dim); }
-.proof .eyebrow::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; }
-
-/* Sections */
-section { position: relative; padding: 150px 0; }
-.head { display: grid; gap: 22px; margin-bottom: 70px; }
-.head.center { justify-items: center; text-align: center; }
-.head.split { grid-template-columns: 1.15fr 1fr; align-items: end; gap: 60px; }
-.head.split > div { display: grid; gap: 22px; justify-items: start; }
-
-/* A framed screen */
-.frame { position: relative; border-radius: 16px; background: var(--panel); border: 1px solid var(--line2); overflow: hidden; box-shadow: 0 40px 110px rgba(0, 0, 0, .6), 0 0 80px rgba(80, 110, 255, .12); }
-.frame img.shot { width: 100%; height: auto; }
-
-/* The job, pinned: scroll moves through seven stages and their modules. */
-.job { padding: 0; }
-.job .pin { padding: 120px 0 90px; }
-.job .head { margin-bottom: 44px; }
-.job .grid { display: grid; grid-template-columns: 190px 330px 1fr; gap: 44px; align-items: start; }
-.rail { position: relative; display: grid; gap: 2px; padding-left: 22px; }
-.rail::before, .rail .fill { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: var(--line2); }
-.rail .fill { bottom: auto; height: calc(var(--prog, 0) * (100% - 20px)); background: var(--dawn); background-size: 100% 600px; box-shadow: 0 0 14px rgba(255, 112, 159, .6); }
-.stage { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 11px 0; text-align: left; font: 600 20px/1.1 var(--display); letter-spacing: -.02em; color: var(--dim); transition: color .3s, transform .3s var(--ease); }
-.stage .n { font: 500 11px/1 var(--mono); letter-spacing: .08em; opacity: .8; }
-.stage:hover { color: var(--soft); }
-.stage[aria-current="true"] { color: #fff; transform: translateX(6px); }
-.stage[aria-current="true"] .n { color: var(--amber); }
-.mods-col { min-height: 430px; }
-.mgroup { display: grid; gap: 8px; margin-bottom: 8px; }
-.js .mgroup { display: none; margin: 0; }
-.js .mgroup.on { display: grid; }
-.mod { display: block; width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px; border: 1px solid transparent; transition: background .25s, border-color .25s; }
-.mod .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.mod .name { font: 600 17px/1.2 var(--display); letter-spacing: -.01em; color: var(--soft); }
-.mod s { font: 500 13px/1.25 var(--body); color: var(--muted); text-decoration-color: var(--rose); text-decoration-thickness: 1.5px; text-align: right; }
-.mod .why { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
-.mod .why > span { display: block; overflow: hidden; }
-.mod .why .p { display: block; padding-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
-.mod .grp { display: inline-block; margin-top: 10px; font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--g, var(--blue-hi)); }
-.mod:hover { background: rgba(255, 255, 255, .03); }
-.mod[aria-expanded="true"] { background: linear-gradient(135deg, rgba(61, 150, 255, .12), rgba(139, 123, 255, .06)); border-color: var(--line2); }
-.mod[aria-expanded="true"] .name { color: #fff; }
-.mod[aria-expanded="true"] .why { grid-template-rows: 1fr; }
-.mod[data-group="Creative"] { --g: #b7a9ff; } .mod[data-group="Business"] { --g: var(--amber); }
-.jshot { position: relative; }
-.jshot::before { content: ""; position: absolute; inset: 10% 6% -6%; z-index: -1; background: var(--dawn); filter: blur(80px); opacity: .3; }
-.jshot .pics { position: relative; aspect-ratio: 16 / 10; background: #080818; }
-.jshot .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: 0; transform: scale(1.03); transition: opacity .5s, transform .9s var(--ease); }
-.jshot .pics img.on { opacity: 1; transform: none; }
-.jshot .pics img.tall { object-fit: contain; object-position: center; }
-.core { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 13.5px; color: var(--muted); }
-.core b { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-right: 6px; }
-.core li { padding: 4px 10px; font-size: 12.5px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
-.core ul { display: contents; }
-
-/* Walkthrough: four tabs that play like a story */
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(760px, 100%); margin: 0 auto 36px; }
-.tabs button { position: relative; padding: 16px 4px 0; text-align: left; font: 600 19px/1 var(--display); letter-spacing: -.02em; color: var(--dim); transition: color .25s; }
-.tabs button::before, .tabs button::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; border-radius: 3px; width: 100%; background: var(--line2); }
-.tabs button::after { width: 0; background: var(--dawn); }
-.tabs button[aria-selected="true"] { color: #fff; }
-.tabs button[aria-selected="true"]::after { width: 100%; }
-.tabs.auto button[aria-selected="true"]::after { animation: fill 7s linear forwards; }
-@keyframes fill { from { width: 0; } to { width: 100%; } }
-.walk { display: grid; grid-template-columns: 1fr 330px; gap: 44px; align-items: center; }
-.walk .frame { aspect-ratio: 16 / 9; }
-.walk .frame img.shot { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: left top; animation: shotin .7s var(--ease); }
-@keyframes shotin { from { opacity: 0; transform: scale(1.04); } }
-.walk .copy { padding-left: 26px; border-left: 2px solid transparent; border-image: var(--dawn) 1; border-image-slice: 1; }
-.walk .copy > div { display: grid; gap: 14px; }
-.walk .copy > div[hidden] { display: none; }
-.walk .copy h3 { font-size: 40px; letter-spacing: -.03em; }
-.walk .copy p { color: var(--muted); font-size: 16.5px; }
-.walk .copy > div { animation: copyin .6s var(--ease); }
-@keyframes copyin { from { opacity: 0; transform: translateY(12px); } }
-
-/* Feature rows */
-.rows { display: grid; gap: 150px; counter-reset: row; }
-.row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 70px; align-items: center; counter-increment: row; }
-.row:nth-child(even) .art { order: 2; }
-.row .art { perspective: 1600px; }
-.row .frame { --t: 1; transform: rotateY(calc(var(--t) * var(--dir, 1) * -9deg)) rotateX(calc(var(--t) * 4deg)) translateY(calc(var(--t) * 30px)); transform-origin: 50% 50%; will-change: transform; }
-.row:nth-child(even) .frame { --dir: -1; }
-.row .art::after { content: ""; position: absolute; }
-.row .copy { display: grid; gap: 26px; }
-.row .copy::before { content: "0" counter(row) " / 06"; font: 500 12px/1 var(--mono); letter-spacing: .14em; color: var(--amber); }
-.row h2 { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.06; }
-.point { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; row-gap: 4px; }
-.point .ico { grid-row: span 2; }
-.point b { font: 600 17px/1.3 var(--display); align-self: end; }
-.point p { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
-.ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--blue-hi); background: linear-gradient(135deg, rgba(61, 150, 255, .16), rgba(139, 123, 255, .06)); border: 1px solid var(--line2); }
-.ico svg { width: 20px; height: 20px; }
-
-/* Cards with a light that follows the pointer */
-.trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: card; }
-.trust > div, .tile, .tier, .plan, .logos > div, .terms > div { position: relative; border-radius: 20px; background: linear-gradient(to bottom, rgba(18, 18, 46, .7), rgba(10, 10, 28, .7)); border: 1px solid var(--line); overflow: hidden; transition: border-color .3s, transform .4s var(--ease); }
-.trust > div::before, .tile::before, .tier::before, .plan::before, .logos > div::before, .terms > div::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(124, 150, 255, .2), transparent 60%); }
-.trust > div:hover, .tile:hover, .tier:hover, .logos > div:hover, .terms > div:hover { border-color: var(--line2); }
-.trust > div:hover::before, .tile:hover::before, .tier:hover::before, .plan:hover::before, .logos > div:hover::before, .terms > div:hover::before { opacity: 1; }
-.trust > div { padding: 30px 30px 34px; counter-increment: card; display: grid; gap: 12px; align-content: start; }
-.trust > div::after { content: "0" counter(card); font: 500 11.5px/1 var(--mono); letter-spacing: .12em; color: var(--dim); order: -1; margin-bottom: 26px; }
-.trust b { font: 600 21px/1.2 var(--display); letter-spacing: -.02em; }
-.trust p { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
-#ai .trust > div::after { color: var(--amber); }
-
-/* Modules: three layers and the spine that joins them */
-.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.tier { padding: 30px; display: grid; gap: 16px; align-content: start; --c: var(--blue-hi); }
-.tier:nth-child(2) { --c: #b7a9ff; } .tier:nth-child(3) { --c: var(--amber); }
-.tier::after { content: ""; position: absolute; left: 30px; right: 30px; top: 0; height: 2px; background: linear-gradient(to right, var(--c), transparent); }
-.tier header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.tier h3 { font-size: 26px; letter-spacing: -.025em; }
-.tier header small { font: 500 11.5px/1 var(--mono); letter-spacing: .1em; color: var(--c); white-space: nowrap; }
-.tier p { color: var(--muted); font-size: 15px; line-height: 1.55; }
-.mods { display: flex; flex-wrap: wrap; gap: 7px; }
-.mods span { padding: 7px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: var(--soft); border: 1px solid var(--line2); background: rgba(255, 255, 255, .03); transition: color .2s, border-color .2s, background .2s, transform .25s var(--ease); }
-.tier .mods span:hover, .spine .mods span:hover { color: #fff; border-color: var(--c, var(--blue-hi)); background: rgba(255, 255, 255, .07); transform: translateY(-2px); }
-.spine { position: relative; margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 30px; border-radius: 20px; border: 1px solid var(--line2); background: linear-gradient(100deg, rgba(124, 182, 255, .1), rgba(139, 123, 255, .08) 40%, rgba(255, 112, 159, .08) 70%, rgba(255, 180, 94, .1)); }
-/* Three threads drop from the layers into the spine. */
-.spine::before { content: ""; position: absolute; left: 0; right: 0; top: -46px; height: 46px; background:
-  linear-gradient(var(--blue-hi), var(--blue-hi)) 16.66% 0 / 1px 100% no-repeat, linear-gradient(#b7a9ff, #b7a9ff) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--amber), var(--amber)) 83.33% 0 / 1px 100% no-repeat; opacity: .55; }
-.spine h3 { font-size: 26px; margin-bottom: 8px; }
-.spine p { color: var(--muted); font-size: 15px; }
-
-/* Bento */
-.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-.tile { padding: 30px; display: grid; gap: 10px; align-content: end; }
-.tile.w2 { grid-column: span 2; } .tile.w3 { grid-column: span 3; } .tile.w4 { grid-column: span 4; }
-.tile h3 { font-size: 22px; margin-top: 12px; }
-.tile p { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
-.tile .ico { margin-bottom: 30px; }
-.phone { position: relative; width: 232px; margin: 0 auto 14px; padding: 46px 14px 0; height: 300px; border-radius: 34px 34px 0 0; border: 1px solid var(--line2); border-bottom: 0; background: linear-gradient(to bottom, #101030, #0a0a20); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 60px rgba(124, 150, 255, .22); -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
-.phone .notch { position: absolute; top: 12px; left: 50%; width: 76px; height: 20px; margin-left: -38px; border-radius: 12px; background: #05050f; }
-.bubble { max-width: 86%; padding: 10px 13px; border-radius: 16px 16px 16px 4px; font-size: 13px; line-height: 1.4; color: var(--soft); background: #1c1d42; }
-.bubble.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; color: #fff; background: linear-gradient(135deg, #3d96ff, #6a6bff); }
-.tabbar { margin-top: auto; display: flex; justify-content: space-between; padding: 12px 4px 26px; font-size: 10px; color: var(--dim); border-top: 1px solid var(--line); }
-.tabbar b { color: var(--blue-hi); font-weight: 600; }
-.tile.w4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto; column-gap: 16px; align-content: stretch; }
-.tile.w4 h3, .tile.w4 p { grid-column: 1 / -1; }
-.mock.ledger, .mock.limits { align-self: stretch; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(5, 5, 18, .6); display: grid; gap: 18px; align-content: center; font: 400 13.5px/1.3 var(--mono); color: var(--soft); margin-bottom: 14px; }
-.ledger > div { display: flex; justify-content: space-between; gap: 14px; }
-.ledger .sum { padding-top: 12px; border-top: 1px dashed var(--line2); color: #fff; font-weight: 500; }
-.ledger .sum span:last-child { color: var(--amber); }
-.limits > div { display: grid; grid-template-columns: 1fr 70px auto; gap: 10px; align-items: center; }
-.limits span:last-child { color: var(--muted); min-width: 78px; text-align: right; }
-.meter { height: 6px; border-radius: 3px; background: var(--panel2); overflow: hidden; }
-.meter i { display: block; height: 100%; border-radius: 3px; background: var(--dawn); }
-
-/* The bill */
-.bill { display: grid; grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: center; }
-.bill .say { display: grid; gap: 24px; justify-items: start; }
-.big { font: 600 clamp(72px, 11vw, 168px)/.9 var(--display); letter-spacing: -.06em; background: linear-gradient(135deg, #fff 30%, #cfd7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.bill h2 { font-size: clamp(28px, 3.2vw, 44px); }
-.receipt { position: relative; padding: 10px 28px 26px; border-radius: 20px; border: 1px solid var(--line2); background: linear-gradient(to bottom, rgba(18, 18, 46, .8), rgba(8, 8, 24, .8)); box-shadow: 0 40px 110px rgba(0, 0, 0, .55); }
-.tools > div { display: grid; grid-template-columns: 1.2fr 1.2fr auto; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.tools > div span:nth-child(2) { color: var(--muted); font-size: 13.5px; }
-.tools > div span:nth-child(3) { font: 400 13.5px/1 var(--mono); color: var(--soft); }
-.tools > div:not(.total):not(.ours) span + span { transition: color .5s, text-decoration-color .5s; transition-delay: calc(var(--k, 0) * 90ms + 300ms); text-decoration: line-through; text-decoration-color: transparent; }
-.receipt.in .tools > div:not(.total):not(.ours) span + span { color: var(--muted); text-decoration-color: rgba(255, 112, 159, .85); }
-.tools .total { border-bottom: 0; padding-top: 18px; font-weight: 600; color: #fff; }
-.tools .total span:nth-child(3) { font-size: 17px; color: #fff; }
-.tools .ours { margin: 6px -14px 0; padding: 18px 14px; border: 1px solid rgba(255, 180, 94, .5); border-radius: 14px; background: linear-gradient(100deg, rgba(124, 182, 255, .14), rgba(255, 112, 159, .12), rgba(255, 180, 94, .16)); font-weight: 600; color: #fff; }
-.tools .ours span:nth-child(2) { color: var(--soft); }
-.tools .ours span:nth-child(3) { font-size: 20px; font-weight: 500; color: var(--amber); }
-.bars { display: grid; gap: 10px; margin-top: 22px; }
-.bars div { height: 10px; border-radius: 5px; background: rgba(255, 112, 159, .35); transform-origin: left; transform: scaleX(0); transition: transform 1.4s var(--ease) .5s; }
-.bars div + div { width: 26.7%; background: var(--dawn); box-shadow: 0 0 20px rgba(255, 180, 94, .5); transition-delay: 1.3s; }
-.receipt.in .bars div { transform: none; }
-.note { margin-top: 16px; font-size: 12.5px; color: var(--dim); }
-
-/* Pricing */
-.pricing-head { display: grid; justify-items: center; gap: 22px; text-align: center; margin-bottom: 56px; }
-.pricing-head h2 { max-width: 16ch; }
-.period { display: inline-flex; padding: 5px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(255, 255, 255, .03); }
-.period button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--muted); transition: color .2s, background .2s; }
-.period button[aria-pressed="true"] { color: #070719; background: linear-gradient(135deg, #fff, #cfd7ff); }
-.period small { font: 500 11px/1 var(--mono); padding: 4px 7px; border-radius: 999px; background: rgba(69, 224, 160, .18); color: #2fb880; }
-.period button[aria-pressed="false"] small { color: #45e0a0; }
-.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: min(980px, 100%); margin-inline: auto; }
-.plan { padding: 40px; display: grid; gap: 22px; align-content: start; border-radius: 26px; }
-@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.plan.main { border-color: transparent; background: linear-gradient(to bottom, #14143a, #0b0b22) padding-box, conic-gradient(from var(--a), #7cb6ff, #8b7bff, #ff709f, #ffb45e, #7cb6ff) border-box; border: 1.5px solid transparent; animation: spin 7s linear infinite; box-shadow: 0 30px 120px rgba(139, 123, 255, .28); }
-@keyframes spin { to { --a: 360deg; } }
-.plan h3 { font-size: 24px; }
-.price { display: flex; align-items: flex-end; gap: 14px; }
-.price b { font: 600 84px/.85 var(--display); letter-spacing: -.05em; }
-.price span { color: var(--muted); font-size: 14px; line-height: 1.35; max-width: 16ch; padding-bottom: 4px; }
-.plan > p { color: var(--soft); }
-.plan ul { display: grid; gap: 12px; padding: 22px 0; border-top: 1px solid var(--line); }
-.plan li { position: relative; padding-left: 30px; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
-.plan li::before { content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(61, 150, 255, .18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%237cb6ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9.5 2.6 2.6L13 6.5'/%3E%3C/svg%3E"); }
-.plan li b { color: var(--ink); font-weight: 600; }
-.plan .btn { justify-self: start; }
-.terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: min(980px, 100%); margin: 20px auto 0; }
-.terms > div { padding: 20px; font-size: 13.5px; line-height: 1.5; color: var(--muted); border-radius: 16px; }
-.terms b { display: block; margin-bottom: 4px; color: var(--ink); font: 600 15px/1.3 var(--display); }
-.pricing-foot { text-align: center; margin-top: 26px; font-size: 13px; color: var(--dim); }
-.pricing-foot p { max-width: 70ch; margin-inline: auto; }
-
-/* Integrations */
-.logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-.logos > div { padding: 24px 18px; text-align: center; font: 600 17px/1.2 var(--display); letter-spacing: -.01em; border-radius: 16px; }
-.logos > div:hover { transform: translateY(-4px); }
-.logos small { display: block; margin-top: 8px; font: 400 11px/1.3 var(--mono); color: var(--dim); letter-spacing: .04em; }
-
-/* FAQ */
-.acc { width: min(880px, 100%); margin-inline: auto; border-top: 1px solid var(--line2); }
-.acc details { border-bottom: 1px solid var(--line2); }
-.acc summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 4px; cursor: pointer; list-style: none; }
-.acc summary::-webkit-details-marker { display: none; }
-.acc summary h3 { font-size: clamp(19px, 2vw, 24px); transition: color .2s; }
-.acc summary::after { content: ""; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line2); background: linear-gradient(currentColor, currentColor) center / 12px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 12px no-repeat; transition: transform .35s var(--ease), background-size .35s, border-color .2s; }
-.acc summary:hover h3 { color: var(--blue-hi); }
-.acc details[open] summary::after { transform: rotate(180deg); background-size: 12px 1.5px, 1.5px 0; border-color: var(--amber); color: var(--amber); }
-.acc .body { padding: 0 60px 28px 4px; color: var(--muted); font-size: 16.5px; }
-.acc details[open] .body { animation: copyin .45s var(--ease); }
-
-/* The last call */
-.cta { position: relative; isolation: isolate; overflow: hidden; border-radius: 36px; padding: 130px 40px 120px; text-align: center; border: 1px solid var(--line2);
-  background: radial-gradient(80% 70% at 50% 118%, rgba(255, 180, 94, .55), rgba(255, 112, 159, .38) 30%, rgba(139, 123, 255, .3) 55%, transparent 80%), linear-gradient(to bottom, #0a0a24, #0b0b26); }
-.cta .ring { position: absolute; left: 50%; bottom: -46%; width: min(900px, 120%); aspect-ratio: 1; transform: translateX(-50%); z-index: -1; border-radius: 50%; border: 90px solid rgba(255, 255, 255, .06); box-shadow: 0 0 120px rgba(255, 180, 94, .25), inset 0 0 120px rgba(255, 112, 159, .2); animation: breathe 9s ease-in-out infinite alternate; }
-@keyframes breathe { to { transform: translateX(-50%) scale(1.06); } }
-.cta .inner { display: grid; justify-items: center; gap: 26px; }
-.cta h2 { font-size: clamp(44px, 7.4vw, 108px); letter-spacing: -.05em; color: #fff; }
-.cta .lede { color: var(--soft); max-width: 60ch; text-wrap: balance; }
-.perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.perks span { padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink); background: rgba(5, 5, 20, .5); border: 1px solid var(--line2); backdrop-filter: blur(10px); }
-.cta .btns { justify-content: center; }
-
-/* Footer */
-footer { position: relative; padding: 70px 0 0; overflow: hidden; }
-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 36px; font-size: 14.5px; color: var(--muted); }
-footer nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-inline: auto; }
-footer nav a:hover { color: #fff; }
-.wordmark { margin-top: 50px; text-align: center; font: 700 clamp(65px, 18.0vw, 336px)/.78 var(--display); letter-spacing: -.06em; white-space: nowrap; user-select: none;
-  background: linear-gradient(to bottom, rgba(150, 160, 255, .26), rgba(150, 160, 255, 0) 82%); -webkit-background-clip: text; background-clip: text; color: transparent; transform: translateY(8%); }
-
-/* Arrive */
-.js .rv { opacity: 0; transform: translateY(28px); filter: blur(8px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
-.js .rv.in { opacity: 1; transform: none; filter: none; }
-
-@media (min-width: 1000px) {
-  .js .job { height: calc(100vh + var(--steps, 22) * 15vh); }
-  .js .job .pin { position: sticky; top: 0; height: 100vh; min-height: 720px; display: grid; align-content: center; padding: 96px 0 30px; }
-  .job h2 { font-size: clamp(30px, 3.4vw, 50px); }
-}
-@media (max-width: 1100px) { .nav .tc { display: none; } }
-@media (max-width: 999px) {
-  section { padding: 100px 0; }
-  .nav .links { display: none; } .nav .btn { margin-left: auto; }
-  .head.split, .row, .bill, .spine { grid-template-columns: 1fr; gap: 28px; }
-  .row:nth-child(even) .art { order: 0; }
-  .rows { gap: 100px; }
-  .trust, .tiers { grid-template-columns: 1fr; }
-  .spine::before { display: none; } .spine { margin-top: 16px; }
-  .bento { grid-template-columns: 1fr 1fr; } .tile.w2, .tile.w3, .tile.w4 { grid-column: span 2; }
-  .plans { grid-template-columns: 1fr; } .terms { grid-template-columns: 1fr 1fr; }
-  .logos { grid-template-columns: repeat(3, 1fr); }
-  .job .pin { padding: 100px 0; }
-  .job .grid { grid-template-columns: 1fr; gap: 22px; }
-  .rail { display: flex; gap: 6px; padding: 0 0 6px; overflow-x: auto; scrollbar-width: none; }
-  .rail::before, .rail .fill { display: none; }
-  .stage { width: auto; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line2); font-size: 15px; white-space: nowrap; }
-  .stage[aria-current="true"] { transform: none; background: rgba(61, 150, 255, .16); border-color: var(--blue-hi); }
-  .mods-col { min-height: 0; }
-  .walk { grid-template-columns: 1fr; gap: 24px; }
-  .cloud { display: none; }
-  .hero { padding-top: 140px; }
-  .cta { padding: 90px 22px; border-radius: 26px; }
-}
-@media (max-width: 560px) {
-  body { font-size: 16px; }
-  .wrap { width: calc(100% - 36px); }
-  .brand { font-size: 16px; } .nav .btn { padding: 0 14px; font-size: 13px; } .nav .btn::after { display: none; }
-  .bento { grid-template-columns: 1fr; } .tile.w2, .tile.w3, .tile.w4 { grid-column: auto; }
-  .tile.w4 { grid-template-columns: 1fr; }
-  .logos { grid-template-columns: 1fr 1fr; } .terms { grid-template-columns: 1fr; }
-  .tools > div { grid-template-columns: 1fr auto; } .tools > div span:nth-child(2) { display: none; }
-  .receipt { padding: 6px 18px 20px; } .plan { padding: 28px; } .price b { font-size: 68px; }
-  .tabs button { font-size: 15px; } .stagewrap { margin-top: 50px; } .vf { display: none; }
-  .acc .body { padding-right: 4px; }
-}
-/* Reduced motion: things still fade in and respond to the pointer, but nothing travels, tilts, loops or bobs. */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee .track, .ftab > span, .cta .ring, .plan.main, .nav .tc::before, .tabs.auto button::after, .walk .frame img.shot, .walk .copy > div, .acc details[open] .body { animation: none; }
-  .js .rv { transform: none; filter: none; }
-  .js .hero h1 .w { transform: none; filter: none; animation-name: wordfade; }
-  .device { --p: 1 !important; } .row .frame { --t: 0 !important; }
-  .jshot .pics img { transform: none; }
-  .bars div { transform: none; }
-}
-@keyframes wordfade { to { opacity: 1; } }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+  <link rel="stylesheet" href="site.css" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-<script>document.documentElement.classList.add("js");window.__errs=[];addEventListener("error",function(e){__errs.push((e.message||"error")+" @"+(e.lineno||0))})</script>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Magic Hour home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#3d96ff" stroke-width="8"/><path d="M27.5 23.6 40.6 32 27.5 40.4Z" fill="#cfd7ff" stroke="#cfd7ff" stroke-width="3" stroke-linejoin="round"/></svg>Magic Hour</a>
-    <nav class="links" aria-label="Sections">
+  <div class="container nav__bar">
+    <nav class="nav__links" aria-label="Sections">
       <a href="#walkthrough">How it works</a>
       <a href="#ai">AI</a>
       <a href="#modules">Modules</a>
@@ -462,432 +47,475 @@ footer nav a:hover { color: #fff; }
       <a href="#trust">Security</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <span class="tc" aria-hidden="true"><b>00:00:00:00</b></span>
-    <a class="btn" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+    <a class="brand" href="#top" aria-label="Magic Hour home"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mh-ring-nav" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" class="mh-amber"/><stop offset=".32" class="mh-lilac"/><stop offset=".6" class="mh-blue"/></linearGradient><linearGradient id="mh-sun-nav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mh-gold"/><stop offset=".55" class="mh-amber"/><stop offset="1" class="mh-pink"/></linearGradient></defs><path class="brand__ring" d="M34.72 6.14A26 26 0 0 1 50.52 13.75M53.91 18.00A26 26 0 0 1 57.81 35.10M56.60 40.40A26 26 0 0 1 45.67 54.12M40.77 56.48A26 26 0 0 1 23.23 56.48M18.33 54.12A26 26 0 0 1 7.40 40.40M6.19 35.10A26 26 0 0 1 10.09 18.00M13.48 13.75A26 26 0 0 1 29.28 6.14" stroke="url(#mh-ring-nav)"/><path class="brand__play" d="M26.5 22.5 42 32 26.5 41.5Z" fill="url(#mh-sun-nav)" stroke="url(#mh-sun-nav)"/></svg><span>Magic Hour</span></a>
+    <a class="pill nav__cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
   </div>
 </header>
 
-<main id="top">
-  <!-- Hero: the dawn, the headline, and the ten tools falling into one hub. -->
-  <div class="hero">
-    <div class="sky" aria-hidden="true"><canvas></canvas></div>
-    <div class="cloud" aria-hidden="true"><span class="ftab" data-rot="-7" style="left:4%;top:150px;--dur:6s;--del:-0.0s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#5B53FF" stroke-width="2.5" stroke-linecap="round"><path d="M3 3.8Q6.6 12 3 20.2"/><path d="M8.6 6Q11.2 12 8.6 18"/><path d="M14 8.6Q15.6 12 14 15.4"/></g><path d="M18.6 10.2 21.6 12l-3 1.8Z" fill="#5B53FF" stroke="#5B53FF" stroke-width="1.2" stroke-linejoin="round"/></svg></i>Frame.io<u>×</u></span></span><span class="ftab" data-rot="6" style="left:83%;top:135px;--dur:8s;--del:-1.7s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#EF5B6B" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.1" d="M6 3.2h12a4 4 0 0 1 4 4v5.6a4 4 0 0 1-4 4h-7.3l-2.3 4-1.7-4H6a4 4 0 0 1-4-4V7.2a4 4 0 0 1 4-4Z"/><path stroke-width="1.7" d="M6.2 7.6Q12 7.4 17.8 6.9M6.3 10.2Q12 10.1 17.8 9.6M6.6 12.8Q12 12.8 17.5 12.3"/></g></svg></i>StudioBinder<u>×</u></span></span><span class="ftab" data-rot="4" style="left:9%;top:262px;--dur:10s;--del:-3.4s"><span><i><svg viewBox="0 0 256 156" aria-hidden="true"><path d="M31.8458633,153.488694 C20.3244423,153.513586 9.68073708,147.337265 3.98575204,137.321731 C-1.62714067,127.367831 -1.29055839,115.129325 4.86093879,105.498969 L62.2342919,15.4033556 C68.2125882,5.54538256 79.032489,-0.333585033 90.5563073,0.0146553508 C102.071737,0.290611552 112.546041,6.74705604 117.96667,16.9106216 C123.315033,27.0238906 122.646488,39.1914174 116.240607,48.6847625 L58.9037201,138.780375 C52.9943022,147.988884 42.7873202,153.537154 31.8458633,153.488694 L31.8458633,153.488694 Z" fill="#F62B54"></path> <path d="M130.25575,153.488484 C118.683837,153.488484 108.035731,147.301291 102.444261,137.358197 C96.8438154,127.431292 97.1804475,115.223704 103.319447,105.620522 L160.583402,15.7315506 C166.47539,5.73210989 177.327374,-0.284878136 188.929728,0.0146553508 C200.598885,0.269918151 211.174058,6.7973526 216.522421,17.0078646 C221.834319,27.2183766 221.056375,39.4588356 214.456008,48.9278699 L157.204209,138.816842 C151.313487,147.985468 141.153618,153.5168 130.25575,153.488484 Z" fill="#FFCC00"></path> <ellipse fill="#00CA72" cx="226.465527" cy="125.324379" rx="29.5375538" ry="28.9176274"></ellipse></svg></i>Monday<u>×</u></span></span><span class="ftab" data-rot="-5" style="left:87%;top:250px;--dur:7s;--del:-5.1s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFCC22" d="M9.517 3.31h4.966v6.621h3.31L12 16.552 6.207 9.931h3.31V3.31zM0 19.034h24v1.655H0v-1.655z"/></svg></i>DocuSign<u>×</u></span></span><span class="ftab" data-rot="-3" style="left:2.5%;top:372px;--dur:9s;--del:-0.8s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF7A59" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></i>HubSpot<u>×</u></span></span><span class="ftab" data-rot="7" style="left:90%;top:366px;--dur:6s;--del:-2.5s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F06A6A" d="M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"/></svg></i>Asana<u>×</u></span></span><span class="ftab" data-rot="6" style="left:11%;top:478px;--dur:8s;--del:-4.2s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0052CC" d="M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"/></svg></i>Trello<u>×</u></span></span><span class="ftab" data-rot="-6" style="left:84%;top:470px;--dur:10s;--del:-5.9s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00C4CC" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></svg></i>Canva<u>×</u></span></span><span class="ftab" data-rot="-5" style="left:5%;top:585px;--dur:7s;--del:-1.6s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1AB7EA" d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg></i>Vimeo<u>×</u></span></span><span class="ftab" data-rot="4" style="left:88.5%;top:580px;--dur:9s;--del:-3.3s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#050038" d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg></i>Miro<u>×</u></span></span><span class="ftab" data-rot="3" style="left:17%;top:668px;--dur:6s;--del:-5.0s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000000" d="M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z"/></svg></i>ElevenLabs<u>×</u></span></span><span class="ftab" data-rot="-4" style="left:77%;top:664px;--dur:8s;--del:-0.7s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#409FFF" d="M13.855 11.891c0-3.382 2.4-5.4 5.51-5.4C22.145 6.491 24 7.91 24 9.873c0 1.855-1.582 3.055-3.328 3.055-.982 0-1.69-.164-2.182-.546-.163-.164-.272-.109-.272.055 0 .709.272 1.254.709 1.745.382.382 1.09.655 1.745.655.71 0 1.31-.164 1.855-.437.545-.272.982-.163 1.254.273.328.49-.109 1.145-.49 1.582-.71.763-2.073 1.309-3.819 1.309-3.545-.11-5.618-2.51-5.618-5.673zm-7.254 2.237c.327 0 .545.163.763.545l.982 1.582c.382.6.709 1.036 1.418 1.036.71 0 1.091-.273 1.418-1.09a21.11 21.11 0 001.31-3.873c.49-1.855.709-2.946.709-3.873s-.273-1.473-1.31-1.637c-1.363-.272-3.272-.381-5.29-.381-2.019 0-3.928.109-5.291.327C.273 6.982 0 7.528 0 8.454c0 .928.219 2.019.655 3.874a28.714 28.714 0 001.31 3.872c.381.818.708 1.091 1.417 1.091.71 0 1.037-.436 1.419-1.036l.981-1.582c.273-.327.491-.545.819-.545z"/></svg></i>WeTransfer<u>×</u></span></span><span class="ftab" data-rot="5" style="left:22%;top:96px;--dur:10s;--del:-2.4s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#217346" d="M23 1.5q.41 0 .7.3.3.29.3.7v19q0 .41-.3.7-.29.3-.7.3H7q-.41 0-.7-.3-.3-.29-.3-.7V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87 2.34-3.8H7.46l-1.3 2.4-.05.08-.04.09-.64-1.28-.66-1.29H2.59l2.27 3.82-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"/></svg></i>Excel<u>×</u></span></span><span class="ftab" data-rot="-4" style="left:70%;top:88px;--dur:7s;--del:-4.1s"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A154B" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></i>Slack<u>×</u></span></span></div>
-    <div class="wrap inner">
-      <span class="pill"><i></i>Early access is open now</span>
-      <h1>Stop running your production company with <em>ten tools</em> and <em>twenty tabs</em></h1>
-      <p class="lede rv">The quote, the pitch, the cut and the invoice all in one place, with AI doing the legwork so you and your team have more time for the work itself.</p>
-      <div class="btns rv"><a class="btn" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a><a class="btn ghost" href="#walkthrough">See a job run through it</a></div>
+<main id="main">
+
+<section class="hero">
+  <div class="hero__night" aria-hidden="true"><canvas class="hero__light"></canvas><span class="hero__horizon"></span></div>
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>Run every job from pitch to invoice</h1>
+      <p class="lead">Client review, call sheets, footage and invoices, with AI doing the legwork.</p>
+      <div class="actions">
+        <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+        <a class="pill" href="#walkthrough">See a job run through it</a>
+      </div>
+      <p class="hero__terms">14 days free, with $10 of AI credit. Early access is open now.</p>
+      <p class="hero__proof">Built inside Listed Creative, on productions for BBC, Netflix and National Geographic.</p>
     </div>
-    <div class="wrap">
-      <div class="stagewrap">
-        <div class="device">
-          <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="chrome"><span class="dots"><b></b><b></b><b></b></span><span class="url">app.magichour.so</span></div>
-          <img src="img/modules/storyboard.webp" width="1600" height="1000" alt="A storyboard in Magic Hour: frames boarded from the script, with the same faces and locations from frame to frame" fetchpriority="high" />
+
+    <figure class="job" tabindex="0" aria-label="Diagram of one job in Magic Hour, laid out on a timeline: the business, project and creative work from the first quote to the last invoice, with the client's notes pinned where they landed">
+      <div class="job__head">
+        <div><b>Northstar Launch Film</b><span>Northstar Foods</span></div>
+        <span class="job__when">Week 5 of 6</span>
+      </div>
+      <div class="job__sheet">
+        <div class="ruler" aria-hidden="true"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span><span>Wk 6</span></div>
+        <div class="lanes">
+          <div class="lane" style="--c: var(--lane-2)">
+            <span class="lane__name">Business</span>
+            <div class="track">
+              <span class="clip" style="--s: 0; --e: 9; --i: 0">Quote</span>
+              <span class="clip" style="--s: 9.5; --e: 23; --i: 1">Signed</span>
+              <span class="clip" style="--s: 23.5; --e: 36; --i: 2">Invoice 1</span>
+              <span class="clip clip--ghost" style="--s: 85; --e: 100; --i: 9">Invoice 2</span>
+            </div>
+          </div>
+          <div class="lane" style="--c: var(--lane-1)">
+            <span class="lane__name">Project</span>
+            <div class="track">
+              <span class="clip" style="--s: 4; --e: 26; --i: 1">Crew</span>
+              <span class="clip" style="--s: 33.5; --e: 50; --i: 3">Call sheets</span>
+              <span class="clip" style="--s: 58; --e: 86; --i: 6">Client review</span>
+              <span class="clip clip--ghost" style="--s: 86.5; --e: 100; --i: 9">Delivery</span>
+            </div>
+          </div>
+          <div class="lane" style="--c: var(--lane-3)">
+            <span class="lane__name">Creative</span>
+            <div class="track">
+              <span class="clip" style="--s: 0; --e: 14; --i: 0">Research</span>
+              <span class="clip" style="--s: 14.5; --e: 24; --i: 2">Script</span>
+              <span class="clip" style="--s: 24.5; --e: 33; --i: 3">Board</span>
+              <span class="clip" style="--s: 33.5; --e: 50; --i: 4">Shoot</span>
+              <span class="clip" style="--s: 50.5; --e: 66; --i: 5">Paper edit</span>
+              <span class="clip" style="--s: 66.5; --e: 83; --i: 7">Cut v2</span>
+            </div>
+          </div>
+          <div class="lane" style="--c: var(--lane-4)">
+            <span class="lane__name">Client</span>
+            <div class="track">
+              <span class="note" style="--s: 60; --i: 6">0:04</span>
+              <span class="note" style="--s: 69.5; --i: 7">0:06</span>
+              <span class="note" style="--s: 79; --i: 8">0:12</span>
+            </div>
+          </div>
         </div>
+        <span class="playhead" style="--s: 82.5" aria-hidden="true"></span>
+      </div>
+      <figcaption class="job__foot">
+        <span><b>Cut v2</b> with the client</span>
+        <span><b>Can we see Lena’s face a touch earlier?</b> 0:06, Alex Morgan</span>
+        <span>Invoice 2 goes out on approval</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="walk" id="walkthrough">
+  <div class="container">
+    <div class="head">
+      <h2>One job, from the first call to the final invoice</h2>
+      <p class="lead">Seven stages, and the tool each part of them replaces.</p>
+    </div>
+    <div class="walk__body" data-switch>
+      <div class="walk__tabs" role="tablist" aria-label="Stages of a job">
+        <button role="tab" type="button" id="st-win" aria-controls="sp-win" aria-selected="true">Win</button>
+        <button role="tab" type="button" id="st-plan" aria-controls="sp-plan" aria-selected="false" tabindex="-1">Plan</button>
+        <button role="tab" type="button" id="st-create" aria-controls="sp-create" aria-selected="false" tabindex="-1">Create</button>
+        <button role="tab" type="button" id="st-shoot" aria-controls="sp-shoot" aria-selected="false" tabindex="-1">Shoot</button>
+        <button role="tab" type="button" id="st-edit" aria-controls="sp-edit" aria-selected="false" tabindex="-1">Edit</button>
+        <button role="tab" type="button" id="st-review" aria-controls="sp-review" aria-selected="false" tabindex="-1">Review</button>
+        <button role="tab" type="button" id="st-bill" aria-controls="sp-bill" aria-selected="false" tabindex="-1">Deliver and bill</button>
+      </div>
+
+      <div class="stage" role="tabpanel" id="sp-win" aria-labelledby="st-win">
+        <div class="mgroup" role="group" aria-label="Win">
+          <button type="button" class="mod" data-shot="sales-crm" aria-pressed="true"><b>Sales CRM</b><span>Who’s likely to sign and when, so you know whether to hire or keep pitching.</span><small>Replaces Salesforce</small></button>
+          <button type="button" class="mod" data-shot="research" aria-pressed="false"><b>Research</b><span>Facts on the client or the subject, each with the page it came from.</span><small>Replaces Claude</small></button>
+          <button type="button" class="mod" data-shot="pitch-decks" aria-pressed="false"><b>Pitch decks</b><span>A deck in the client’s colours from the brief and brand kit, sent as a link or a PowerPoint.</span><small>Replaces Canva</small></button>
+          <button type="button" class="mod" data-shot="quotes" aria-pressed="false"><b>Quotes</b><span>Priced from your rate card, then carried into the agreement and the billing stages.</span><small>Replaces Excel</small></button>
+        </div>
+        <figure class="shot"><img src="img/modules/sales-crm.webp" width="1600" height="1000" alt="The sales pipeline in Magic Hour, with who is likely to sign and when" loading="lazy"></figure>
+      </div>
+
+      <div class="stage" role="tabpanel" id="sp-plan" aria-labelledby="st-plan">
+        <div class="mgroup" role="group" aria-label="Plan">
+          <button type="button" class="mod" data-shot="projects" aria-pressed="true"><b>Projects</b><span>A job’s brief, budget, files, team and chat, together.</span><small>Replaces Monday</small></button>
+          <button type="button" class="mod" data-shot="board" aria-pressed="false"><b>Board</b><span>A card for each deliverable that moves when the work does.</span><small>Replaces Trello</small></button>
+          <button type="button" class="mod" data-shot="schedule" aria-pressed="false"><b>Schedule</b><span>The same dates as a calendar, a Gantt chart or a table.</span><small>Replaces Monday, Trello</small></button>
+          <button type="button" class="mod" data-shot="agreements" aria-pressed="false"><b>Agreements</b><span>Signed online before the crew is booked, with reminders until it is.</span><small>Replaces DocuSign</small></button>
+        </div>
+        <figure class="shot"><img src="img/modules/projects.webp" width="1600" height="1000" alt="A project in Magic Hour with its brief, budget, files, team and chat" loading="lazy"></figure>
+      </div>
+
+      <div class="stage" role="tabpanel" id="sp-create" aria-labelledby="st-create">
+        <div class="mgroup" role="group" aria-label="Create">
+          <button type="button" class="mod" data-shot="concept" aria-pressed="true"><b>Concept</b><span>Routes drafted from the brief, the brand kit and the research.</span><small>Replaces Miro</small></button>
+          <button type="button" class="mod" data-shot="script" aria-pressed="false"><b>Script</b><span>Picture and sound side by side, with the running time counted as you write.</span><small>Replaces Celtx</small></button>
+          <button type="button" class="mod" data-shot="storyboard" aria-pressed="false"><b>Storyboard</b><span>Boarded from the script, with the same faces and locations from frame to frame.</span><small>Replaces Boords</small></button>
+          <button type="button" class="mod" data-shot="generate" aria-pressed="false"><b>Generate</b><span>Image, video, voice and music on one bill, charged to the job.</span><small>Replaces Higgsfield, Magnific, Runway, ElevenLabs</small></button>
+        </div>
+        <figure class="shot"><img src="img/modules/concept.webp" width="1600" height="1000" alt="Concept routes drafted from the brief, the brand kit and the research" loading="lazy"></figure>
+      </div>
+
+      <div class="stage" role="tabpanel" id="sp-shoot" aria-labelledby="st-shoot">
+        <div class="mgroup" role="group" aria-label="Shoot">
+          <button type="button" class="mod" data-shot="crew" aria-pressed="true"><b>Crew</b><span>Booked from your own list, against the schedule.</span><small>Replaces Google Sheets</small></button>
+          <button type="button" class="mod" data-shot="call-sheets" aria-pressed="false"><b>Call sheets</b><span>Filled from the job and opened on the crew’s phones.</span><small>Replaces StudioBinder</small></button>
+          <button type="button" class="mod" data-shot="footage" aria-pressed="false"><b>Footage</b><span>Takes transcribed and searchable from a browser, with the originals left where they are.</span><small>Replaces Otter</small></button>
+        </div>
+        <figure class="shot"><img src="img/modules/crew.webp" width="1600" height="1000" alt="Crew booked from the studio’s own list, against the schedule" loading="lazy"></figure>
+      </div>
+
+      <div class="stage" role="tabpanel" id="sp-edit" aria-labelledby="st-edit">
+        <div class="mgroup" role="group" aria-label="Edit">
+          <button type="button" class="mod" data-shot="paper-edit" aria-pressed="true"><b>Paper edit</b><span>Pick the lines from the transcripts and send them to the timeline, cut to the word.</span><small>Replaces Descript</small></button>
+          <button type="button" class="mod" data-shot="premiere-panel" aria-pressed="false"><b>Premiere panel</b><span>Builds the sequence from the paper edit and brings client notes in as markers. DaVinci Resolve takes the edit as a file.</span></button>
+        </div>
+        <figure class="shot"><img src="img/modules/paper-edit.webp" width="1600" height="1000" alt="A paper edit built from transcript lines, ready to send to the timeline" loading="lazy"></figure>
+      </div>
+
+      <div class="stage" role="tabpanel" id="sp-review" aria-labelledby="st-review">
+        <div class="mgroup" role="group" aria-label="Review">
+          <button type="button" class="mod" data-shot="client-review" aria-pressed="true"><b>Client review</b><span>One link, no login: notes on the frame, with last round’s notes beside the new cut.</span><small>Replaces Frame.io</small></button>
+          <button type="button" class="mod" data-shot="client-portal" aria-pressed="false"><b>Client portal</b><span>Each client’s cuts, files and approvals under your logo, and nothing else.</span><small>Replaces Google Drive</small></button>
+        </div>
+        <figure class="shot"><img src="img/modules/client-review.webp" width="1600" height="1000" alt="A review cut with the client’s notes pinned to the frame" loading="lazy"></figure>
+      </div>
+
+      <div class="stage" role="tabpanel" id="sp-bill" aria-labelledby="st-bill">
+        <div class="mgroup" role="group" aria-label="Deliver and bill">
+          <button type="button" class="mod" data-shot="delivery" aria-pressed="true"><b>Delivery</b><span>Files up to 50 GB each way, a record of who downloaded what, and sign-off before the archive.</span><small>Replaces WeTransfer</small></button>
+          <button type="button" class="mod" data-shot="invoices" aria-pressed="false"><b>Invoices</b><span>Raised at the stages you agreed, and chased when they’re late.</span></button>
+          <button type="button" class="mod" data-shot="receivables" aria-pressed="false"><b>Receivables</b><span>Who owes what, and since when.</span><small>Replaces Chaser</small></button>
+        </div>
+        <figure class="shot"><img src="img/modules/delivery.webp" width="1600" height="1000" alt="Delivery, with each asset marked delivered and signed off" loading="lazy"></figure>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Proof -->
-  <div class="proof">
-    <div class="wrap">
-      <p class="rv">Built and proven inside a working production company</p>
-      <small class="rv">On productions for <b>BBC</b>, <b>Netflix</b> and <b>National Geographic</b>.</small>
+<section class="week" id="project">
+  <div class="container">
+    <div class="head head--split">
+      <h2>Less chasing, more making</h2>
+      <p class="lead">The parts of a job that usually eat the week: waiting on client feedback, building call sheets, hunting through footage, pitching, and getting paid.</p>
     </div>
-    <div class="marquee rv" aria-label="The tools it replaces"><div class="track"><span>Frame.io</span><span>StudioBinder</span><span>Pipedrive</span><span>Monday</span><span>DocuSign</span><span>PandaDoc</span><span>Boords</span><span>BambooHR</span><span>Harvest</span><span>Workable</span><span>Vimeo</span><span>Runway</span><span>ElevenLabs</span><span>Slack</span><span aria-hidden="true">Frame.io</span><span aria-hidden="true">StudioBinder</span><span aria-hidden="true">Pipedrive</span><span aria-hidden="true">Monday</span><span aria-hidden="true">DocuSign</span><span aria-hidden="true">PandaDoc</span><span aria-hidden="true">Boords</span><span aria-hidden="true">BambooHR</span><span aria-hidden="true">Harvest</span><span aria-hidden="true">Workable</span><span aria-hidden="true">Vimeo</span><span aria-hidden="true">Runway</span><span aria-hidden="true">ElevenLabs</span><span aria-hidden="true">Slack</span></div></div>
-    <div class="marquee rev rv" aria-hidden="true"><div class="track"><span>BambooHR</span><span>Harvest</span><span>Workable</span><span>Vimeo</span><span>Runway</span><span>ElevenLabs</span><span>Slack</span><span>Frame.io</span><span>StudioBinder</span><span>Pipedrive</span><span>Monday</span><span>DocuSign</span><span>PandaDoc</span><span>Boords</span><span aria-hidden="true">BambooHR</span><span aria-hidden="true">Harvest</span><span aria-hidden="true">Workable</span><span aria-hidden="true">Vimeo</span><span aria-hidden="true">Runway</span><span aria-hidden="true">ElevenLabs</span><span aria-hidden="true">Slack</span><span aria-hidden="true">Frame.io</span><span aria-hidden="true">StudioBinder</span><span aria-hidden="true">Pipedrive</span><span aria-hidden="true">Monday</span><span aria-hidden="true">DocuSign</span><span aria-hidden="true">PandaDoc</span><span aria-hidden="true">Boords</span></div></div>
+    <div class="bento">
+      <article class="tile tile--wide" id="review">
+        <h3>Client feedback in one place, pinned to the frame</h3>
+        <figure class="tile__shot"><img src="img/review.webp" width="2200" height="1176" alt="The client’s review page: the cut, its timeline marked with notes, and the notes beside it" loading="lazy"></figure>
+        <dl class="facts">
+          <div><dt>One link, no login</dt><dd>Send the client a link. They click the moment and type the note, or draw on the frame. Nobody has to set up an account.</dd></div>
+          <div><dt>Rounds side by side</dt><dd>The last round’s notes sit beside the new cut, so checking what changed takes one look. When the client approves, the job moves on by itself.</dd></div>
+          <div><dt>Straight into the edit</dt><dd>Notes land in Premiere and Resolve as markers, so nobody retypes them from an email. Text burnt into the picture, like a price on the end card, can be taken out as the next version.</dd></div>
+        </dl>
+      </article>
+
+      <article class="tile" id="shoot">
+        <h3>Call sheets that fill themselves in</h3>
+        <dl class="facts">
+          <div><dt>Crew from your own list</dt><dd>Book people from the crew you already use, against the shoot days in the schedule.</dd></div>
+          <div><dt>Filled from the job</dt><dd>The call sheet takes the dates, the location and the contacts already in the project, so nothing is typed twice.</dd></div>
+          <div><dt>Opened on their phones</dt><dd>The crew get a link that opens on any phone, with no app to install.</dd></div>
+        </dl>
+      </article>
+
+      <article class="tile" id="footage">
+        <h3>Search every interview by what was said</h3>
+        <dl class="facts">
+          <div><dt>Searchable after the shoot</dt><dd>Point the hub at the drive and the takes come back transcribed, searchable and playable from any browser. Duplicates are caught first.</dd></div>
+          <div><dt>Your rushes stay put</dt><dd>Proxies and transcripts are made in the cloud. The originals stay on Drive, Dropbox or your own storage.</dd></div>
+          <div><dt>Paper edit to timeline</dt><dd>Pick the lines, put them in order, and send the paper edit to Premiere or Resolve cut to the word.</dd></div>
+        </dl>
+      </article>
+
+      <article class="tile" id="pitch">
+        <h3>Pitch faster, with research you can check</h3>
+        <dl class="facts">
+          <div><dt>Research you can check</dt><dd>Drop in the brief. Research comes back with a link for each fact, so you can check it before the client does.</dd></div>
+          <div><dt>From route to board</dt><dd>Draft a few routes from the brief and the brand kit, pick one, and it carries into the script, the storyboard and the deck. Generated frames keep the same faces and locations.</dd></div>
+          <div><dt>Scripts that fit the slot</dt><dd>Picture on the left, sound on the right, and the running time counted as you type. A 15-second Reel and a 60-second film get different beats.</dd></div>
+        </dl>
+      </article>
+
+      <article class="tile" id="money">
+        <h3>Quote, sign, invoice and get paid in one flow</h3>
+        <dl class="facts">
+          <div><dt>Signed before you book the crew</dt><dd>Quote from your own rate card. The agreement comes from the quote with your terms and payment stages in it, and the client signs online.</dd></div>
+          <div><dt>Invoices go out on time</dt><dd>Each stage is invoiced when it’s due and lands in Xero or QuickBooks. If the client’s late, the hub sends the reminder, politely, so you don’t have to.</dd></div>
+          <div><dt>See the margin while it matters</dt><dd>Time is logged against the job and AI is charged to it, so you can see what a job is costing while there’s still time to do something about it.</dd></div>
+        </dl>
+      </article>
+    </div>
   </div>
+</section>
 
-  <!-- The job, stage by stage: scrolling walks through each module, and each says what it does and what it replaces. -->
-  <section class="job" id="walkthrough">
-    <div class="pin">
-      <div class="wrap">
-        <div class="head">
-          <span class="eyebrow rv">How it works</span>
-          <h2 class="rv">One job, from the <em>first call</em> to the <em>final invoice</em></h2>
-        </div>
-        <div class="grid">
-          <ol class="rail" aria-label="The stages of a job"><span class="fill" aria-hidden="true"></span><li><button type="button" class="stage"><span class="n">01</span><span>Win</span></button></li><li><button type="button" class="stage"><span class="n">02</span><span>Plan</span></button></li><li><button type="button" class="stage"><span class="n">03</span><span>Create</span></button></li><li><button type="button" class="stage"><span class="n">04</span><span>Shoot</span></button></li><li><button type="button" class="stage"><span class="n">05</span><span>Edit</span></button></li><li><button type="button" class="stage"><span class="n">06</span><span>Review</span></button></li><li><button type="button" class="stage"><span class="n">07</span><span>Deliver &amp; bill</span></button></li></ol>
-          <div class="mods-col"><div class="mgroup" role="group" aria-label="Win"><button type="button" class="mod" aria-expanded="false" data-group="Business"><span class="top"><span class="name">Sales CRM</span><s>Salesforce</s></span><span class="why"><span><span class="p">Who's likely to sign and when, so you know whether to hire or keep pitching.</span><span class="grp">Business</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Research</span><s>Claude</s></span><span class="why"><span><span class="p">Facts on the client or the subject, each with the page it came from.</span><span class="grp">Creative</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Pitch decks</span><s>Canva</s></span><span class="why"><span><span class="p">A deck in the client's colours from the brief and brand kit, sent as a link or a PowerPoint.</span><span class="grp">Creative</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Business"><span class="top"><span class="name">Quotes</span><s>Excel</s></span><span class="why"><span><span class="p">Priced from your rate card, then carried into the agreement and the billing stages.</span><span class="grp">Business</span></span></span></button></div><div class="mgroup" role="group" aria-label="Plan"><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Projects</span><s>Monday</s></span><span class="why"><span><span class="p">A job's brief, budget, files, team and chat, together.</span><span class="grp">Project Management</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Board</span><s>Trello</s></span><span class="why"><span><span class="p">A card for each deliverable that moves when the work does.</span><span class="grp">Project Management</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Schedule</span><s>Monday, Trello</s></span><span class="why"><span><span class="p">The same dates as a calendar, a Gantt chart or a table.</span><span class="grp">Project Management</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Business"><span class="top"><span class="name">Agreements</span><s>DocuSign</s></span><span class="why"><span><span class="p">Signed online before the crew is booked, with reminders until it is.</span><span class="grp">Business</span></span></span></button></div><div class="mgroup" role="group" aria-label="Create"><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Concept</span><s>Miro</s></span><span class="why"><span><span class="p">Routes drafted from the brief, the brand kit and the research.</span><span class="grp">Creative</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Script</span><s>Celtx</s></span><span class="why"><span><span class="p">Picture and sound side by side, with the running time counted as you write.</span><span class="grp">Creative</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Storyboard</span><s>Boords</s></span><span class="why"><span><span class="p">Boarded from the script, with the same faces and locations from frame to frame.</span><span class="grp">Creative</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Generate</span><s>Higgsfield, Magnific, Runway, ElevenLabs</s></span><span class="why"><span><span class="p">Image, video, voice and music on one bill, charged to the job.</span><span class="grp">Creative</span></span></span></button></div><div class="mgroup" role="group" aria-label="Shoot"><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Crew</span><s>Google Sheets</s></span><span class="why"><span><span class="p">Booked from your own list, against the schedule.</span><span class="grp">Project Management</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Call sheets</span><s>StudioBinder</s></span><span class="why"><span><span class="p">Filled from the job and opened on the crew's phones.</span><span class="grp">Project Management</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Footage</span><s>Otter</s></span><span class="why"><span><span class="p">Takes transcribed and searchable from a browser, with the originals left where they are.</span><span class="grp">Creative</span></span></span></button></div><div class="mgroup" role="group" aria-label="Edit"><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Paper edit</span><s>Descript</s></span><span class="why"><span><span class="p">Pick the lines from the transcripts and send them to the timeline, cut to the word.</span><span class="grp">Creative</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Creative"><span class="top"><span class="name">Premiere panel</span></span><span class="why"><span><span class="p">Builds the sequence from the paper edit and brings client notes in as markers. DaVinci Resolve takes the edit as a file.</span><span class="grp">Creative</span></span></span></button></div><div class="mgroup" role="group" aria-label="Review"><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Client review</span><s>Frame.io</s></span><span class="why"><span><span class="p">One link, no login: notes on the frame, with last round's notes beside the new cut.</span><span class="grp">Project Management</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Client portal</span><s>Google Drive</s></span><span class="why"><span><span class="p">Each client's cuts, files and approvals under your logo, and nothing else.</span><span class="grp">Project Management</span></span></span></button></div><div class="mgroup" role="group" aria-label="Deliver &amp; bill"><button type="button" class="mod" aria-expanded="false" data-group="Project Management"><span class="top"><span class="name">Delivery</span><s>WeTransfer</s></span><span class="why"><span><span class="p">Files up to 50 GB each way, a record of who downloaded what, and sign-off before the archive.</span><span class="grp">Project Management</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Business"><span class="top"><span class="name">Invoices</span></span><span class="why"><span><span class="p">Raised at the stages you agreed, and chased when they're late.</span><span class="grp">Business</span></span></span></button><button type="button" class="mod" aria-expanded="false" data-group="Business"><span class="top"><span class="name">Receivables</span><s>Chaser</s></span><span class="why"><span><span class="p">Who owes what, and since when.</span><span class="grp">Business</span></span></span></button></div></div>
-          <div class="jshot">
-            <div class="frame"><div class="chrome"><span class="dots"><b></b><b></b><b></b></span><span class="url">app.magichour.so</span></div><div class="pics"><img alt="" decoding="async"><img alt="" decoding="async"></div></div>
-            <div class="core"><b>The project</b><ul><li>Brief</li><li>Script</li><li>Rushes</li><li>Client notes</li><li>Team</li><li>Budget</li><li>Invoices</li></ul></div>
-          </div>
-        </div>
+<section class="ai" id="ai">
+  <div class="container ai__grid">
+    <div class="ai__text" id="agents">
+      <h2>An AI producer and director on every project</h2>
+      <p class="lead">AI does the repetitive work so your team spends its time on the ideas. Your people make the choices and have the final say.</p>
+      <dl class="facts facts--roomy">
+        <div><dt>Answers from your own jobs</dt><dd>Ask about any project and get an answer from its board, notes, transcripts and budget, with the source attached.</dd></div>
+        <div><dt>A producer and a director</dt><dd>The Producer watches what’s late, what’s at risk and the money. The Director reads a cut or a script for story and performance.</dd></div>
+        <div><dt>Nothing goes without a yes</dt><dd>They draft and suggest. Nothing is saved or sent until someone on your team approves it.</dd></div>
+      </dl>
+    </div>
+    <figure class="ai__shot"><img src="img/director.webp" width="1568" height="1148" alt="The Director assistant finding the interview line a cut is missing, with the timecode, and offering it as a script insert" loading="lazy"><figcaption>The Director finds the line the cut is missing, with its timecode.</figcaption></figure>
+  </div>
+  <div class="container">
+    <table class="jobs">
+      <caption class="visually-hidden">What the AI does at each step</caption>
+      <tbody>
+        <tr><th scope="row">Research</th><td>Background on the brand and the subject, with a source for each fact, in minutes rather than an evening.</td></tr>
+        <tr><th scope="row">First drafts to react to</th><td>A few rough routes from the brief. Your team rewrites, combines or bins them, and the one that goes out is theirs.</td></tr>
+        <tr><th scope="row">Scripts from the interviews</th><td>The strongest lines found across hours of interviews and dropped into the script with their timecode.</td></tr>
+        <tr><th scope="row">Storyboard frames on demand</th><td>Missing frames drawn in the board’s style, with the same faces and locations, for the director to choose from or redraw.</td></tr>
+        <tr><th scope="row">Edit prep</th><td>Takes transcribed and searchable, the paper edit sent to the timeline cut to the word, and client notes turned into markers.</td></tr>
+        <tr><th scope="row">Admin</th><td>Call sheets filled from the job, invoices raised at each stage, and reminders when a client pays late. You choose which go out by themselves and which wait for your approval.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="mods" id="modules">
+  <div class="container">
+    <div class="head">
+      <h2>32 modules in three layers, all connected</h2>
+    </div>
+    <div class="layers">
+      <article class="layer" style="--c: var(--lane-1)">
+        <h3>Project Management</h3>
+        <p class="layer__count">9 modules</p>
+        <p>Running the job: projects and boards, the schedule, crew and call sheets, client review, the client portal, and delivery.</p>
+        <ul><li>Projects</li><li>Board</li><li>Schedule</li><li>Crew</li><li>Call sheets</li><li>Review</li><li>Client portal</li><li>Delivery</li><li>Producer assistant</li></ul>
+      </article>
+      <article class="layer" style="--c: var(--lane-3)">
+        <h3>Creative</h3>
+        <p class="layer__count">12 modules</p>
+        <p>Making the work: research, concepts, moodboards, scripts, storyboards and decks, image, video and voice generation, footage transcripts and the paper edit.</p>
+        <ul><li>Research</li><li>Concept</li><li>Moodboard</li><li>Script</li><li>Storyboard</li><li>Generate</li><li>Voice</li><li>Cast and locations</li><li>Footage</li><li>Paper edit to Premiere</li><li>Pitch decks</li><li>Director assistant</li></ul>
+      </article>
+      <article class="layer" style="--c: var(--lane-2)">
+        <h3>Business</h3>
+        <p class="layer__count">11 modules</p>
+        <p>Running the company: the sales pipeline, quotes, agreements and e-signature, invoices and what’s owed, time, leave and payroll, hiring and appraisals.</p>
+        <ul><li>Sales CRM</li><li>Quotes</li><li>Agreements</li><li>E-signature</li><li>Billing</li><li>Receivables</li><li>Time and leave</li><li>Payroll</li><li>Recruitment</li><li>Appraisals</li><li>Social</li></ul>
+      </article>
+    </div>
+    <p class="across"><b>Across all three:</b> team chat with a space for each job, the AI assistants, a search bar that answers questions from your own projects, a calendar feed, an audit log, and the iPhone and Android apps.</p>
+
+    <h3 class="sub">Everything else a studio runs on</h3>
+    <div class="also">
+      <div><h4>The hub on your phone</h4><p>Mentions, approvals and signatures reach you on iPhone and Android, so a sign-off doesn’t wait until you’re back at a desk.</p></div>
+      <div><h4>A client portal with your logo</h4><p>Each client signs in to their own cuts, scripts, boards and files, and can send you files back.</p></div>
+      <div><h4>Chat for every project</h4><p>Each project gets its own space, next to the cuts and the call sheet. When a freelancer finishes, the history stays with the project.</p></div>
+      <div><h4>Pitch decks on brand</h4><p>Drafted from the brief and the client’s brand kit, finished by hand, and sent as a link or a PowerPoint.</p></div>
+      <div><h4>Send and receive large files</h4><p>Masters of up to 50 GB to the client, and an upload link for the files you need from them. You can see who downloaded what.</p></div>
+      <div><h4>Time, leave and payroll</h4><p>Leave that follows your rules, time logged against each project, overtime approved before payroll, and appraisals on schedule.</p></div>
+      <div><h4>Your currency, tax and terms</h4><p>Your time zone, currency, tax, spelling and terms. Your logo on client pages, and a separate brand for each label you run.</p></div>
+      <div class="also__ledger">
+        <h4>AI costs, by project</h4>
+        <p>Image, video, voice and music from the models you choose, on one bill at cost. Each generation is charged to its project, with a monthly limit for each person.</p>
+        <table class="ledger" aria-label="Example AI costs on one project">
+          <tbody>
+            <tr><th scope="row">Storyboard, 24 frames</th><td>Sam</td><td class="num">$6.40</td></tr>
+            <tr><th scope="row">Rooftop pickup shot</th><td>Jon</td><td class="num">$5.10</td></tr>
+            <tr><th scope="row">Scratch voiceover</th><td>Aisha</td><td class="num">$2.70</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">AI spend on this project</th><td class="num">$14.20</td></tr></tfoot>
+        </table>
+        <table class="ledger" aria-label="Example monthly AI limits for each person">
+          <tbody>
+            <tr><th scope="row">Sam, this month</th><td></td><td class="num">$38 of $60</td></tr>
+            <tr><th scope="row">Jon, this month</th><td></td><td class="num">$22 of $100</td></tr>
+            <tr><th scope="row">Freelancers</th><td></td><td class="num">No AI</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-  </section>
 
-  <!-- Walkthrough -->
-  <section id="project">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">A job, step by step</span>
-        <h2 class="rv">Every project, from <em>pitch to approval</em></h2>
-        <p class="lede rv">Research, concept, moodboard, script, storyboard, handle footage, generate and edit, all connected, all collaborative, all with client feedback embedded.</p>
+    <h3 class="sub">Works with what you already use</h3>
+    <ul class="integrations">
+      <li><b>Xero</b> accounting</li><li><b>QuickBooks</b> accounting</li><li><b>Google Drive</b> files</li><li><b>Dropbox</b> files</li>
+      <li><b>Premiere Pro</b> panel</li><li><b>DaVinci Resolve</b> timelines</li><li><b>Slack</b> alerts, feedback</li><li><b>Google Chat</b> alerts</li>
+      <li><b>Microsoft Teams</b> alerts</li><li><b>Google Calendar</b> feed</li><li><b>WhatsApp</b> feedback</li><li><b>Claude</b> ask the hub from Claude</li>
+    </ul>
+  </div>
+</section>
+
+<section class="price" id="pricing">
+  <div class="container">
+    <div class="bill" id="cost">
+      <div class="bill__figure">
+        <p class="big-figure">~US$22k</p>
+        <h2>a year on tools that don’t talk to each other</h2>
+        <p>And the price is the small part. Eleven tools means typing the same client, budget and deliverable in again and again, with nobody sure which version is right. Your rushes stay where they are: Drive, Dropbox and your own drives connect straight in.</p>
       </div>
-      <div class="center rv">
-        <div class="tabs" role="tablist" aria-label="A job, step by step">
-          <button role="tab" aria-selected="true" aria-controls="p-brief" id="t-brief">Brief</button>
-          <button role="tab" aria-selected="false" aria-controls="p-script" id="t-script">Script</button>
-          <button role="tab" aria-selected="false" aria-controls="p-shoot" id="t-shoot">Shoot</button>
-          <button role="tab" aria-selected="false" aria-controls="p-cut" id="t-cut">Cut</button>
-        </div>
+      <table class="tools">
+        <caption class="visually-hidden">What a ten-person studio pays for separate tools, against Magic Hour</caption>
+        <tbody>
+          <tr><th scope="row">Sales CRM</th><td>Pipedrive, HubSpot</td><td class="num">~$120/mo</td></tr>
+          <tr><th scope="row">Project management</th><td>Monday, Asana</td><td class="num">~$120/mo</td></tr>
+          <tr><th scope="row">Client review</th><td>Frame.io Team</td><td class="num">~$250/mo</td></tr>
+          <tr><th scope="row">Proposals and e-signature</th><td>PandaDoc, DocuSign</td><td class="num">~$155/mo</td></tr>
+          <tr><th scope="row">HR, time and payroll</th><td>BambooHR, Harvest</td><td class="num">~$360/mo</td></tr>
+          <tr><th scope="row">Recruitment</th><td>Workable</td><td class="num">~$170/mo</td></tr>
+          <tr><th scope="row">Scheduling and call sheets</th><td>StudioBinder Pro</td><td class="num">~$125/mo</td></tr>
+          <tr><th scope="row">Storyboarding</th><td>Boords</td><td class="num">~$85/mo</td></tr>
+          <tr><th scope="row">AI image, video and voice</th><td>Midjourney, Runway, ElevenLabs</td><td class="num">~$340/mo</td></tr>
+          <tr><th scope="row">Sharing and hosting</th><td>Vimeo, WeTransfer</td><td class="num">~$110/mo</td></tr>
+        </tbody>
+        <tfoot>
+          <tr class="tools__sum"><th scope="row">Eleven subscriptions, no shared data</th><td></td><td class="num">≈ $1,835/mo</td></tr>
+          <tr class="tools__us"><th scope="row">Magic Hour, Studio + Business</th><td>Clients and crew free</td><td class="num">$490/mo</td></tr>
+        </tfoot>
+      </table>
+      <p class="note-line">Business-tier list prices in US dollars for a ten-person studio. Magic Hour is ten seats of Studio + Business, billed annually, with AI at cost on top.</p>
+    </div>
+
+    <div class="plans-head">
+      <div>
+        <h2>Pay for your team. Clients and crew are free.</h2>
+        <p class="lead">A seat is for someone on your team, and you only pay for it in the months they use the hub. Clients, crew and suppliers never need one.</p>
       </div>
-      <div class="walk">
-        <div class="art rv">
-          <div class="frame" data-panel id="p-brief" role="tabpanel" aria-labelledby="t-brief"><img class="shot" src="img/research.webp" width="1856" height="1000" alt="A research brief on the farms behind a client's new range: findings sorted into context, angles, characters, tension and facts, each citing its sources" loading="lazy" /></div>
-          <div class="frame" data-panel id="p-script" role="tabpanel" aria-labelledby="t-script" hidden><img class="shot" src="img/script.webp" width="1490" height="980" alt="An audio-visual script for the brand film, scene by scene, with sync lines from the interviews" loading="lazy" /></div>
-          <div class="frame" data-panel id="p-shoot" role="tabpanel" aria-labelledby="t-shoot" hidden><img class="shot" src="img/footage.webp" width="2000" height="1000" alt="The shoot's transcripts filed into bins by day and kind, with their selects" loading="lazy" /></div>
-          <div class="frame" data-panel id="p-cut" role="tabpanel" aria-labelledby="t-cut" hidden><img class="shot" src="img/review.webp" width="2200" height="1176" alt="Client review of the hero film: the cut beside the client's timecoded notes" loading="lazy" /></div>
-        </div>
-        <div class="copy">
-          <div data-copy="p-brief"><h3>Brief</h3><p>Research comes back with a source for each fact, so you can check it before the client does. Draft a few routes from the brief and the brand kit, and the one you pick carries into everything after it.</p></div>
-          <div data-copy="p-script" hidden><h3>Script</h3><p>Picture on the left, sound on the right, and the running time counted as you type. A 15-second Reel and a 60-second film get different beats, and lines from the interviews drop in with their timecode.</p></div>
-          <div data-copy="p-shoot" hidden><h3>Shoot</h3><p>Crew and call sheets for the day. After the shoot, point the hub at the cards or the drive, and the takes can be searched and played from any browser.</p></div>
-          <div data-copy="p-cut" hidden><h3>Cut</h3><p>The client reviews on your link with no login and pins each note to the frame. The last round's notes sit beside the new cut, and their approval moves the card on the board.</p></div>
-        </div>
+      <div class="period" role="group" aria-label="Billing period">
+        <button type="button" aria-pressed="true" data-period="annual">Annual, save 17%</button>
+        <button type="button" aria-pressed="false" data-period="monthly">Monthly</button>
       </div>
     </div>
-  </section>
 
-  <!-- Five places jobs go wrong, and the AI assistants -->
-  <section>
-    <div class="wrap">
-      <div class="head split">
-        <div><span class="eyebrow rv">Where the week goes</span>
-        <h2 class="rv">Less chasing, more <em>making</em></h2></div>
-        <p class="lede rv">The parts of a job that usually eat the week: waiting on client feedback, building call sheets, hunting through footage, pitching, and getting paid.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Studio</h3>
+        <p class="plan__price"><b class="num" data-annual="$29" data-monthly="$35">$29</b> <span data-annual="per seat a month, billed annually" data-monthly="per seat a month, billed monthly">per seat a month, billed annually</span></p>
+        <p>For making the work: projects, review, call sheets, scripts, boards and footage.</p>
+        <ul>
+          <li>Projects, boards and the schedule</li>
+          <li>Crew and call sheets</li>
+          <li>Client review and the client portal</li>
+          <li>Creative: research, concepts, moodboards, scripts, storyboards, decks, footage and generation</li>
+          <li>The Premiere and Resolve panel</li>
+          <li>Chat, the phone apps and the AI assistants</li>
+        </ul>
+        <a class="pill" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+      </article>
+      <article class="plan plan--lift">
+        <h3>Studio + Business</h3>
+        <p class="plan__price"><b class="num" data-annual="$49" data-monthly="$59">$49</b> <span data-annual="per seat a month, billed annually" data-monthly="per seat a month, billed monthly">per seat a month, billed annually</span></p>
+        <p>For running the company too: quotes, contracts, invoices, time, leave and HR.</p>
+        <ul>
+          <li>Sales CRM and quotes</li>
+          <li>Agreements and e-signature</li>
+          <li>Invoicing with Xero, payables and receivables</li>
+          <li>Time and leave, with payroll export</li>
+          <li>HR and appraisals</li>
+          <li>The finance agent and the forecast</li>
+        </ul>
+        <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+      </article>
+      <dl class="terms">
+        <div><dt>No seats for guests</dt><dd>Clients, crew and suppliers never need a seat.</dd></div>
+        <div><dt>Only months in use</dt><dd>You only pay for a seat in months that person uses the hub.</dd></div>
+        <div><dt>1 TB of storage included</dt><dd>AI, extra storage and cloud processing at cost from prepaid credit, or bring your own AI keys.</dd></div>
+        <div><dt>14 days free</dt><dd>The trial comes with $10 of AI credit.</dd></div>
+      </dl>
+    </div>
+    <p class="note-line">Prices in US dollars, before tax. A ten-person studio on Studio + Business, billed annually, pays $490 a month, against about $1,835 for the tools it replaces.</p>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="container trust__grid">
+    <div class="trust__head">
+      <h2>Safe to put client work in</h2>
+      <p class="lead">Where your clients’ footage is kept, who can see it, and what the AI does with it.</p>
+    </div>
+    <dl class="trust__list">
+      <div><dt>A person approves what the AI makes</dt><dd>Nothing an assistant drafts is saved to a project or sent to anyone until someone on your team looks at it and says yes.</dd></div>
+      <div><dt>Research shows its sources</dt><dd>Each finding links to the page it came from. When there’s no source, the hub says so rather than filling the gap.</dd></div>
+      <div><dt>Editors see their work, not the P&amp;L</dt><dd>Budgets, margins and salaries stay with the people who should see them. Freelancers see only the jobs they’re on.</dd></div>
+      <div><dt>Your own hub</dt><dd>Each studio runs on its own deployment, separate from the others, and is backed up nightly, encrypted, off-site.</dd></div>
+      <div><dt>Your footage trains nobody’s AI</dt><dd>We use only AI providers that don’t keep or train on what you send, and only the models you approve. We never train on your projects.</dd></div>
+      <div><dt>Each client sees only their own work</dt><dd>Review links and portals are limited to one client, links can expire or be switched off, and an audit log records who did what.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container faq__grid">
+    <h2>Questions production companies ask</h2>
+    <div class="acc">
+      <details><summary><h3>What is Magic Hour?</h3></summary><div class="body"><p>Software for running a video production company: client review, the schedule, crew and call sheets, scripts and storyboards, footage transcripts, quotes, contracts, invoices, time and payroll, in one place, so a job keeps its brief, rushes, client notes and budget together. Listed Creative built it to run its own jobs.</p></div></details>
+      <details><summary><h3>Who is it for?</h3></summary><div class="body"><p>Video production companies, creative and content agencies, and in-house video teams who are tired of keeping a dozen subscriptions in sync. Freelancers can be given access to just the projects they work on.</p></div></details>
+      <details><summary><h3>Can it replace Frame.io, StudioBinder or Monday?</h3></summary><div class="body"><p>It covers what most studios use them for: timecoded client review and approval like Frame.io, schedules, crew and call sheets like StudioBinder, and production boards like Monday, plus quotes, e-signature, invoicing, time and payroll. You can start with one part and switch off what you don&#x27;t need.</p></div></details>
+      <details><summary><h3>Do I have to upload all my footage?</h3></summary><div class="body"><p>No. The hub makes proxies and transcripts of your rushes in the cloud, so the takes can be searched and played from a browser, while the originals stay on Google Drive, Dropbox or your own storage. Cuts you send for client review are uploaded to the hub.</p></div></details>
+      <details><summary><h3>Do clients need an account to review?</h3></summary><div class="body"><p>No. Clients review on a link with your logo and no login, pin their notes to the frame and approve from there. Clients who want one can have a portal login that shows only their own productions.</p></div></details>
+      <details><summary><h3>Can clients send us files?</h3></summary><div class="body"><p>Yes. Clients send files from their portal, and anyone you give an upload link to can send files of up to 50 GB each without a login. You&#x27;re told when they arrive. Going the other way, you can send masters to the client&#x27;s portal or on a download link with a password and an end date, and see who downloaded them.</p></div></details>
+      <details><summary><h3>How does the AI handle client work?</h3></summary><div class="body"><p>It finds, drafts and suggests, and nothing is saved, sent or changed until someone on your team approves it. It uses only providers that don&#x27;t keep or train on your prompts, and each AI job is charged to its project and the person who ran it.</p></div></details>
+      <details><summary><h3>How much does it cost?</h3></summary><div class="body"><p>Studio is $29 per seat a month billed annually, or $35 monthly. Studio + Business, which adds sales, quotes, agreements, invoicing, time, leave, payroll export and HR, is $49 per seat a month billed annually, or $59 monthly. Clients, crew and suppliers never need a seat, and you only pay for a seat in months that person uses the hub. 1 TB of storage is included. AI, extra storage and cloud processing are charged at cost from prepaid credit, and each AI cost shows against its project; or connect your own AI keys and pay the providers directly. The free trial runs 14 days and comes with $10 of AI credit.</p></div></details>
+      <details><summary><h3>Can I bring in what we already have?</h3></summary><div class="body"><p>Yes. Crew lists import from spreadsheets or contacts, schedules from a spreadsheet or a written schedule, and scripts and decks from Word, PDF and PowerPoint files.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="access" id="access">
+  <div class="container">
+  <div class="access__grid">
+    <div>
+      <h2>Run your next job on it</h2>
+      <p class="lead">Put a real client job through your own hub, with your logo, your rate card and your delivery specs. If you’d rather see it first, Jon, who runs Listed Creative, will walk you through it.</p>
+    </div>
+    <div class="access__box">
+      <div class="close-sheet" aria-hidden="true">
+        <div class="ruler"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span><span>Wk 6</span></div>
+        <div class="track"><span class="clip" style="--c: var(--lane-2); --s: 0; --e: 100">Your next job, on your own hub</span></div>
       </div>
-
-      <div class="rows">
-        <div class="row wide" id="review">
-          <div class="art rv"><div class="frame"><img class="shot" src="img/review.webp" width="2200" height="1176" alt="Client review: the hero film playing beside the client's notes, each pinned to its moment" loading="lazy" /></div></div>
-          <div class="copy rv">
-            <h2>Client feedback in one place, pinned to the frame</h2>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>One link, no login</b><p>Send the client a link. They click the moment and type the note, or draw on the frame. Nobody has to set up an account.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><b>Rounds side by side</b><p>The last round&rsquo;s notes sit beside the new cut, so checking what changed takes one look. When the client approves, the job moves on by itself.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16l-7-4-7 4z"/></svg></span><b>Straight into the edit</b><p>Notes land in Premiere and Resolve as markers, so nobody retypes them from an email. Text burnt into the picture, like a price on the end card, can be taken out as the next version.</p></div>
-          </div>
-        </div>
-        <div class="row" id="shoot">
-          <div class="art rv"><div class="frame"><img class="shot" src="img/modules/call-sheets.webp" width="1600" height="1000" alt="A call sheet for the shoot day, filled from the schedule, the location and the booked crew" loading="lazy" /></div></div>
-          <div class="copy rv">
-            <h2>Call sheets that fill themselves in</h2>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span><b>Crew from your own list</b><p>Book people from the crew you already use, against the shoot days in the schedule.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></svg></span><b>Filled from the job</b><p>The call sheet takes the dates, the location and the contacts already in the project, so nothing is typed twice.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><b>Opened on their phones</b><p>The crew get a link that opens on any phone, with no app to install.</p></div>
-          </div>
-        </div>
-        <div class="row wide" id="footage">
-          <div class="art rv"><div class="frame"><img class="shot" src="img/transcripts.webp" width="2200" height="744" alt="An interview transcript, line by line with timecodes and speakers, two lines saved as selects, beside the footage" loading="lazy" /></div></div>
-          <div class="copy rv">
-            <h2>Search every interview by what was said</h2>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>Searchable after the shoot</b><p>Point the hub at the drive and the takes come back transcribed, searchable and playable from any browser. Duplicates are caught first.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5z"/></svg></span><b>Your rushes stay put</b><p>Proxies and transcripts are made in the cloud. The originals stay on Drive, Dropbox or your own storage.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16l-7-4-7 4z"/></svg></span><b>Paper edit to timeline</b><p>Pick the lines, put them in order, and send the paper edit to Premiere or Resolve cut to the word.</p></div>
-          </div>
-        </div>
-        <div class="row flip" id="pitch">
-          <div class="art rv"><div class="frame"><img class="shot" src="img/research.webp" width="1856" height="1000" alt="A research brief on the farms behind a client's new range, findings sorted by angle, each with its sources" loading="lazy" /></div></div>
-          <div class="copy rv">
-            <h2>Pitch faster, with research you can check</h2>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>Research you can check</b><p>Drop in the brief. Research comes back with a link for each fact, so you can check it before the client does.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><b>From route to board</b><p>Draft a few routes from the brief and the brand kit, pick one, and it carries into the script, the storyboard and the deck. Generated frames keep the same faces and locations.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></svg></span><b>Scripts that fit the slot</b><p>Picture on the left, sound on the right, and the running time counted as you type.</p></div>
-          </div>
-        </div>
-        <div class="row" id="money">
-          <div class="art rv"><div class="frame"><img class="shot" src="img/modules/invoices.webp" width="1600" height="1000" alt="Invoices raised from a project's billing stages, with what's paid and what's overdue" loading="lazy" /></div></div>
-          <div class="copy rv">
-            <h2>Quote, sign, invoice and get paid in one flow</h2>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></svg></span><b>Signed before you book the crew</b><p>Quote from your own rate card. The agreement comes from the quote with your terms and payment stages in it, and the client signs online.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg></span><b>Invoices go out on time</b><p>Each stage is invoiced when it&rsquo;s due and lands in Xero or QuickBooks. If the client&rsquo;s late, the hub sends the reminder, politely, so you don&rsquo;t have to.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>See the margin while it matters</b><p>Time is logged against the job and AI is charged to it, so you can see what a job is costing while there&rsquo;s still time to do something about it.</p></div>
-          </div>
-        </div>
-        <div class="row flip" id="agents">
-          <div class="art rv"><div class="frame"><img class="shot" src="img/director.webp" width="1568" height="1148" alt="The Director finding the line in an interview transcript and proposing it as a new scene for the script" loading="lazy" /></div></div>
-          <div class="copy rv">
-            <h2>An AI producer and director on every project</h2>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>Answers from your own jobs</b><p>Ask about any project and get an answer from its board, notes, transcripts and budget, with the source attached.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><b>A producer and a director</b><p>The Producer watches what&rsquo;s late, what&rsquo;s at risk and the money. The Director reads a cut or a script for story and performance.</p></div>
-            <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4 10-10"/></svg></span><b>Nothing goes without a yes</b><p>They draft and suggest. Nothing is saved or sent until someone on your team approves it.</p></div>
-          </div>
-        </div>
+      <ul class="access__terms"><li>14 days free</li><li>A direct line to the people who build it</li></ul>
+      <div class="actions">
+        <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+        <a class="pill" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20walkthrough">Ask for a walkthrough</a>
       </div>
     </div>
-  </section>
+  </div>
+  </div>
+</section>
 
-  <!-- AI through the job -->
-  <section id="ai">
-    <div class="wrap">
-      <div class="head split">
-        <div><span class="eyebrow rv">AI</span>
-        <h2 class="rv">AI that gives your team <em>time back</em></h2></div>
-        <p class="lede rv">AI is built into each step of a project. It does the repetitive work (transcribing, research, first drafts, retyping notes, chasing invoices) so your team spends its time on the ideas. Your people make the choices and have the final say.</p>
-      </div>
-      <div class="trust">
-        <div class="rv"><b>Research</b><p>Background on the brand and the subject, with a source for each fact, in minutes rather than an evening.</p></div>
-        <div class="rv"><b>First drafts to react to</b><p>A few rough routes from the brief. Your team rewrites, combines or bins them, and the one that goes out is theirs.</p></div>
-        <div class="rv"><b>Scripts from the interviews</b><p>The strongest lines found across hours of interviews and dropped into the script with their timecode.</p></div>
-        <div class="rv"><b>Storyboard frames on demand</b><p>Missing frames drawn in the board&rsquo;s style, with the same faces and locations, for the director to choose from or redraw.</p></div>
-        <div class="rv"><b>Edit prep</b><p>Takes transcribed and searchable, the paper edit sent to the timeline cut to the word, and client notes turned into markers.</p></div>
-        <div class="rv"><b>Admin</b><p>Call sheets filled from the job, invoices raised at each stage, and reminders when a client pays late. You choose which go out by themselves and which wait for your approval.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Layers -->
-  <section id="modules">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">Modules</span>
-        <h2 class="rv">3 layers. 32 modules. <em>All connected.</em></h2>
-      </div>
-      <div class="layers">
-        <div class="tiers">
-          <article class="tier rv"><header><h3>Project Management</h3><small>9 modules</small></header><p>Running the job: projects and boards, the schedule, crew and call sheets, client review, the client portal, and delivery.</p><div class="mods"><span>Projects</span><span>Board</span><span>Schedule</span><span>Crew</span><span>Call sheets</span><span>Review</span><span>Client portal</span><span>Delivery</span><span>Producer assistant</span></div></article>
-          <article class="tier rv"><header><h3>Creative</h3><small>12 modules</small></header><p>Making the work: research, concepts, moodboards, scripts, storyboards and decks, image, video and voice generation, footage transcripts and the paper edit.</p><div class="mods"><span>Research</span><span>Concept</span><span>Moodboard</span><span>Script</span><span>Storyboard</span><span>Generate</span><span>Voice</span><span>Cast &amp; locations</span><span>Footage</span><span>Paper edit to Premiere</span><span>Pitch decks</span><span>Director assistant</span></div></article>
-          <article class="tier rv"><header><h3>Business</h3><small>11 modules</small></header><p>Running the company: the sales pipeline, quotes, agreements and e-signature, invoices and what&rsquo;s owed, time, leave and payroll, hiring and appraisals.</p><div class="mods"><span>Sales CRM</span><span>Quotes</span><span>Agreements</span><span>E-signature</span><span>Billing</span><span>Receivables</span><span>Time &amp; leave</span><span>Payroll</span><span>Recruitment</span><span>Appraisals</span><span>Social</span></div></article>
-        </div>
-        <div class="spine rv"><div><h3>Across all three</h3><p>Team chat with a space for each job, the AI assistants, a search bar that answers questions from your own projects, a calendar feed, an audit log, and the iPhone and Android apps.</p></div><div class="mods"><span>Team chat</span><span>AI assistants</span><span>Ask about any project</span><span>Calendar feed</span><span>Audit log</span><span>Phone app</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bento -->
-  <section>
-    <div class="wrap">
-      <div class="head split">
-        <div><span class="eyebrow rv">Also inside</span>
-        <h2 class="rv">Everything else a studio <em>runs on</em></h2></div>
-        <div class="btns rv"><a class="btn" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a></div>
-      </div>
-      <div class="bento">
-        <div class="tile w2 rv">
-          <div class="phone mock"><span class="notch"></span><div class="bubble me">Is the pier booked for Thursday?</div><div class="bubble">Yes, 04:30–09:00, permit attached to card #212.</div><div class="tabbar"><span>Home</span><span>Projects</span><span>Studio</span><b>Chat</b><span>Menu</span></div></div>
-          <h3>The hub on your phone</h3><p>Mentions, approvals and signatures reach you on iPhone and Android, so a sign-off doesn&rsquo;t wait until you&rsquo;re back at a desk.</p>
-        </div>
-        <div class="tile w4 rv">
-          <div class="ledger mock">
-            <div><span>Storyboard · 24 frames · Sam</span><span>$6.40</span></div>
-            <div><span>Rooftop pickup shot · Jon</span><span>$5.10</span></div>
-            <div><span>Scratch voiceover · Aisha</span><span>$2.70</span></div>
-            <div class="sum"><span>AI spend on this project</span><span>$14.20</span></div>
-          </div>
-          <div class="limits mock">
-            <div><span>Sam · this month</span><span class="meter"><i style="width:64%"></i></span><span>$38 of $60</span></div>
-            <div><span>Jon · this month</span><span class="meter"><i style="width:22%"></i></span><span>$22 of $100</span></div>
-            <div><span>Freelancers</span><span class="meter"><i style="width:0"></i></span><span>no AI</span></div>
-          </div>
-          <h3>AI costs, by project</h3><p>Image, video, voice and music from the models you choose, on one bill at cost. Each generation is charged to its project, with a monthly limit for each person.</p>
-        </div>
-        <div class="tile w3 rv">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg></span>
-          <h3>A client portal with your logo</h3><p>Each client signs in to their own cuts, scripts, boards and files, and can send you files back.</p>
-        </div>
-        <div class="tile w3 rv">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 3z"/></svg></span>
-          <h3>Chat for every project</h3><p>Each project gets its own space, next to the cuts and the call sheet. When a freelancer finishes, the history stays with the project.</p>
-        </div>
-        <div class="tile w3 rv">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></svg></span>
-          <h3>Pitch decks on brand</h3><p>Drafted from the brief and the client&rsquo;s brand kit, finished by hand, and sent as a link or a PowerPoint.</p>
-        </div>
-        <div class="tile w3 rv">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7z"/></svg></span>
-          <h3>Send and receive large files</h3><p>Masters of up to 50 GB to the client, and an upload link for the files you need from them. You can see who downloaded what.</p>
-        </div>
-        <div class="tile w3 rv">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <h3>Time, leave and payroll</h3><p>Leave that follows your rules, time logged against each project, overtime approved before payroll, and appraisals on schedule.</p>
-        </div>
-        <div class="tile w3 rv">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-          <h3>Your currency, tax and terms</h3><p>Your time zone, currency, tax, spelling and terms. Your logo on client pages, and a separate brand for each label you run.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cost -->
-  <section id="cost">
-    <div class="wrap">
-      <div class="bill">
-        <div class="say">
-          <span class="eyebrow rv">The bill</span>
-          <div class="big rv">~US$22k</div>
-          <h2 class="rv">a year on tools that <em>don't talk</em> to each other</h2>
-          <p class="lede rv">And the price is the small part. Eleven tools means typing the same client, budget and deliverable in again and again, with nobody sure which version is right. Your rushes stay where they are: Drive, Dropbox and your own drives connect straight in.</p>
-        </div>
-        <div class="receipt rv">
-          <div class="tools" role="table" aria-label="What the usual tool stack costs">
-            <div role="row"><span role="cell">Sales CRM</span><span role="cell">Pipedrive, HubSpot</span><span role="cell">~$120/mo</span></div>
-            <div role="row"><span role="cell">Project management</span><span role="cell">Monday, Asana</span><span role="cell">~$120/mo</span></div>
-            <div role="row"><span role="cell">Client review</span><span role="cell">Frame.io Team</span><span role="cell">~$250/mo</span></div>
-            <div role="row"><span role="cell">Proposals and e-signature</span><span role="cell">PandaDoc, DocuSign</span><span role="cell">~$155/mo</span></div>
-            <div role="row"><span role="cell">HR, time and payroll</span><span role="cell">BambooHR, Harvest</span><span role="cell">~$360/mo</span></div>
-            <div role="row"><span role="cell">Recruitment</span><span role="cell">Workable</span><span role="cell">~$170/mo</span></div>
-            <div role="row"><span role="cell">Scheduling and call sheets</span><span role="cell">StudioBinder Pro</span><span role="cell">~$125/mo</span></div>
-            <div role="row"><span role="cell">Storyboarding</span><span role="cell">Boords</span><span role="cell">~$85/mo</span></div>
-            <div role="row"><span role="cell">AI image, video and voice</span><span role="cell">Midjourney, Runway, ElevenLabs</span><span role="cell">~$340/mo</span></div>
-            <div role="row"><span role="cell">Sharing and hosting</span><span role="cell">Vimeo, WeTransfer</span><span role="cell">~$110/mo</span></div>
-            <div role="row" class="total"><span role="cell">Eleven subscriptions, no shared data</span><span role="cell"></span><span role="cell">≈ $1,835/mo</span></div>
-            <div role="row" class="ours"><span role="cell">Magic Hour, Studio + Business</span><span role="cell">Clients and crew free</span><span role="cell">$490/mo</span></div>
-          </div>
-          <div class="bars" aria-hidden="true"><div></div><div></div></div>
-          <p class="note">Business-tier list prices in US dollars for a ten-person studio. Magic Hour is ten seats of Studio + Business, billed annually, with AI at cost on top.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section id="pricing">
-    <div class="wrap">
-      <div class="pricing-head">
-        <span class="eyebrow rv">Pricing</span>
-        <h2 class="rv">Pay for your team. <em>Clients and crew are free.</em></h2>
-        <p class="lede rv">A seat is for someone on your team, and you only pay for it in the months they use the hub. Clients, crew and suppliers never need one.</p>
-        <div class="period rv" role="group" aria-label="Billing period">
-          <button type="button" aria-pressed="true" data-period="annual">Annual<small>save 17%</small></button>
-          <button type="button" aria-pressed="false" data-period="monthly">Monthly</button>
-        </div>
-      </div>
-      <div class="plans">
-        <article class="plan rv">
-          <header><h3>Studio</h3></header>
-          <div class="price"><b data-annual="$29" data-monthly="$35">$29</b><span data-annual="per seat a month, billed annually" data-monthly="per seat a month, billed monthly">per seat a month, billed annually</span></div>
-          <p>For making the work: projects, review, call sheets, scripts, boards and footage.</p>
-          <ul>
-            <li><span><b>Projects</b>, boards and the schedule</span></li>
-            <li><span><b>Crew</b> and call sheets</span></li>
-            <li><span><b>Client review</b> and the client portal</span></li>
-            <li><span><b>Creative</b>: research, concepts, moodboards, scripts, storyboards, decks, footage and generation</span></li>
-            <li><span>The <b>Premiere and Resolve</b> panel</span></li>
-            <li><span><b>Chat</b>, the phone apps and the AI assistants</span></li>
-          </ul>
-          <a class="btn ghost" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
-        </article>
-        <article class="plan main rv">
-          <header><h3>Studio + Business</h3></header>
-          <div class="price"><b data-annual="$49" data-monthly="$59">$49</b><span data-annual="per seat a month, billed annually" data-monthly="per seat a month, billed monthly">per seat a month, billed annually</span></div>
-          <p>For running the company too: quotes, contracts, invoices, time, leave and HR.</p>
-          <ul>
-            <li><span><b>Sales CRM</b> and quotes</span></li>
-            <li><span><b>Agreements</b> and e-signature</span></li>
-            <li><span><b>Invoicing</b> with Xero, payables and receivables</span></li>
-            <li><span><b>Time and leave</b>, with payroll export</span></li>
-            <li><span><b>HR</b> and appraisals</span></li>
-            <li><span>The <b>finance agent</b> and the forecast</span></li>
-          </ul>
-          <a class="btn" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
-        </article>
-      </div>
-      <div class="terms">
-        <div class="rv"><b>No seats for guests</b>Clients, crew and suppliers never need a seat.</div>
-        <div class="rv"><b>Only months in use</b>You only pay for a seat in months that person uses the hub.</div>
-        <div class="rv"><b>1 TB of storage included</b>AI, extra storage and cloud processing at cost from prepaid credit, or bring your own AI keys.</div>
-        <div class="rv"><b>14 days free</b>The trial comes with $10 of AI credit.</div>
-      </div>
-      <div class="pricing-foot rv">
-        <p>Prices in US dollars, before tax. A ten-person studio on Studio + Business, billed annually, pays $490 a month, against about $1,835 for the tools it replaces.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Integrations -->
-  <section>
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">Integrations</span>
-        <h2 class="rv">Works with what you <em>already use</em></h2>
-      </div>
-      <div class="logos">
-        <div class="rv">Xero<small>accounting</small></div><div class="rv">QuickBooks<small>accounting</small></div><div class="rv">Google Drive<small>files</small></div><div class="rv">Dropbox<small>files</small></div><div class="rv">Premiere Pro<small>panel</small></div><div class="rv">DaVinci Resolve<small>timelines</small></div>
-        <div>Slack<small>alerts, feedback</small></div><div>Google Chat<small>alerts</small></div><div>Microsoft Teams<small>alerts</small></div><div>Google Calendar<small>feed</small></div><div>WhatsApp<small>feedback</small></div><div>Claude<small>ask the hub from Claude</small></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Trust -->
-  <section id="trust">
-    <div class="wrap">
-      <div class="head split">
-        <div><span class="eyebrow rv">Security</span>
-        <h2 class="rv">Safe to put <em>client work</em> in</h2></div>
-        <p class="lede rv">Where your clients&rsquo; footage is kept, who can see it, and what the AI does with it.</p>
-      </div>
-      <div class="trust">
-        <div class="rv"><b>A person approves what the AI makes</b><p>Nothing an assistant drafts is saved to a project or sent to anyone until someone on your team looks at it and says yes.</p></div>
-        <div class="rv"><b>Research shows its sources</b><p>Each finding links to the page it came from. When there&rsquo;s no source, the hub says so rather than filling the gap.</p></div>
-        <div class="rv"><b>Editors see their work, not the P&amp;L</b><p>Budgets, margins and salaries stay with the people who should see them. Freelancers see only the jobs they&rsquo;re on.</p></div>
-        <div class="rv"><b>Your own hub</b><p>Each studio runs on its own deployment, separate from the others, and is backed up nightly, encrypted, off-site.</p></div>
-        <div class="rv"><b>Your footage trains nobody&rsquo;s AI</b><p>We use only AI providers that don&rsquo;t keep or train on what you send, and only the models you approve. We never train on your projects.</p></div>
-        <div class="rv"><b>Each client sees only their own work</b><p>Review links and portals are limited to one client, links can expire or be switched off, and an audit log records who did what.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Questions buyers ask -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">FAQ</span>
-        <h2 class="rv">Questions production companies <em>ask</em></h2>
-      </div>
-      <div class="rv">
-        <div class="acc">
-          <details><summary><h3>What is Magic Hour?</h3></summary><div class="body"><p>Software for running a video production company: client review, the schedule, crew and call sheets, scripts and storyboards, footage transcripts, quotes, contracts, invoices, time and payroll, in one place, so a job keeps its brief, rushes, client notes and budget together. Listed Creative built it to run its own jobs.</p></div></details>
-          <details><summary><h3>Who is it for?</h3></summary><div class="body"><p>Video production companies, creative and content agencies, and in-house video teams who are tired of keeping a dozen subscriptions in sync. Freelancers can be given access to just the projects they work on.</p></div></details>
-          <details><summary><h3>Can it replace Frame.io, StudioBinder or Monday?</h3></summary><div class="body"><p>It covers what most studios use them for: timecoded client review and approval like Frame.io, schedules, crew and call sheets like StudioBinder, and production boards like Monday, plus quotes, e-signature, invoicing, time and payroll. You can start with one part and switch off what you don&#x27;t need.</p></div></details>
-          <details><summary><h3>Do I have to upload all my footage?</h3></summary><div class="body"><p>No. The hub makes proxies and transcripts of your rushes in the cloud, so the takes can be searched and played from a browser, while the originals stay on Google Drive, Dropbox or your own storage. Cuts you send for client review are uploaded to the hub.</p></div></details>
-          <details><summary><h3>Do clients need an account to review?</h3></summary><div class="body"><p>No. Clients review on a link with your logo and no login, pin their notes to the frame and approve from there. Clients who want one can have a portal login that shows only their own productions.</p></div></details>
-          <details><summary><h3>Can clients send us files?</h3></summary><div class="body"><p>Yes. Clients send files from their portal, and anyone you give an upload link to can send files of up to 50 GB each without a login. You&#x27;re told when they arrive. Going the other way, you can send masters to the client&#x27;s portal or on a download link with a password and an end date, and see who downloaded them.</p></div></details>
-          <details><summary><h3>How does the AI handle client work?</h3></summary><div class="body"><p>It finds, drafts and suggests, and nothing is saved, sent or changed until someone on your team approves it. It uses only providers that don&#x27;t keep or train on your prompts, and each AI job is charged to its project and the person who ran it.</p></div></details>
-          <details><summary><h3>How much does it cost?</h3></summary><div class="body"><p>Studio is $29 per seat a month billed annually, or $35 monthly. Studio + Business, which adds sales, quotes, agreements, invoicing, time, leave, payroll export and HR, is $49 per seat a month billed annually, or $59 monthly. Clients, crew and suppliers never need a seat, and you only pay for a seat in months that person uses the hub. 1 TB of storage is included. AI, extra storage and cloud processing are charged at cost from prepaid credit, and each AI cost shows against its project; or connect your own AI keys and pay the providers directly. The free trial runs 14 days and comes with $10 of AI credit.</p></div></details>
-          <details><summary><h3>Can I bring in what we already have?</h3></summary><div class="body"><p>Yes. Crew lists import from spreadsheets or contacts, schedules from a spreadsheet or a written schedule, and scripts and decks from Word, PDF and PowerPoint files.</p></div></details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Early access -->
-  <section id="access" style="padding-bottom:0">
-    <div class="wrap">
-      <div class="cta rv">
-        <div class="ring" aria-hidden="true"></div>
-        <div class="inner">
-          <span class="eyebrow">Early access</span>
-          <h2>Run your <em>next job</em> on it</h2>
-          <p class="lede">Put a real client job through your own hub, with your logo, your rate card and your delivery specs. Early access is open now. If you&rsquo;d rather see it first, Jon, who runs Listed Creative, will walk you through it.</p>
-          <div class="perks"><span>14 days free</span><span>$10 of AI credit</span><span>A direct line to the people who build it</span></div>
-          <div class="btns"><a class="btn" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a><a class="btn ghost" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20walkthrough">Ask for a walkthrough</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#3d96ff" stroke-width="8"/><path d="M27.5 23.6 40.6 32 27.5 40.4Z" fill="#cfd7ff" stroke="#cfd7ff" stroke-width="3" stroke-linejoin="round"/></svg>Magic Hour</a>
-    <nav aria-label="Footer"><a href="#walkthrough">How it works</a><a href="#modules">Modules</a><a href="#pricing">Pricing</a><a href="#trust">Security</a><a href="#faq">FAQ</a><a href="mailto:jon@creatorslab.co">jon@creatorslab.co</a></nav>
-    <span>© 2026 Magic Hour</span>
+<footer class="foot">
+  <div class="container foot__grid">
+    <p class="foot__mark"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mh-ring-foot" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" class="mh-amber"/><stop offset=".32" class="mh-lilac"/><stop offset=".6" class="mh-blue"/></linearGradient><linearGradient id="mh-sun-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mh-gold"/><stop offset=".55" class="mh-amber"/><stop offset="1" class="mh-pink"/></linearGradient></defs><path class="brand__ring" d="M34.72 6.14A26 26 0 0 1 50.52 13.75M53.91 18.00A26 26 0 0 1 57.81 35.10M56.60 40.40A26 26 0 0 1 45.67 54.12M40.77 56.48A26 26 0 0 1 23.23 56.48M18.33 54.12A26 26 0 0 1 7.40 40.40M6.19 35.10A26 26 0 0 1 10.09 18.00M13.48 13.75A26 26 0 0 1 29.28 6.14" stroke="url(#mh-ring-foot)"/><path class="brand__play" d="M26.5 22.5 42 32 26.5 41.5Z" fill="url(#mh-sun-foot)" stroke="url(#mh-sun-foot)"/></svg>Magic Hour</p>
+    <p class="foot__colophon">Software for running a video production company, built by Listed Creative to run its own jobs. Questions, a walkthrough or early access: <a href="mailto:jon@creatorslab.co">jon@creatorslab.co</a>.</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="#walkthrough">How it works</a>
+      <a href="#modules">Modules</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#trust">Security</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="foot__legal">© 2026 Magic Hour</p>
   </div>
-  <div class="wordmark" aria-hidden="true">Magic Hour</div>
 </footer>
 
 <script>
 (function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var wide = matchMedia("(min-width: 1000px)");
-  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
 
   // Pricing: annual or monthly; every price and its line carry both.
   var period = $$(".period button");
@@ -899,272 +527,101 @@ footer nav a:hover { color: #fff; }
     });
   });
 
-  // The headline arrives a word at a time.
-  var h1 = $(".hero h1"), wi = 0;
-  if (h1) {
-    var split = function (node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-            var s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", wi++); s.textContent = part; frag.appendChild(s);
-          });
-          node.replaceChild(frag, n);
-        } else if (n.nodeType === 1) split(n);
-      });
+  // The job's stages: one panel at a time, moved with the arrow keys. Without script every stage shows in order.
+  var sw = document.querySelector("[data-switch]");
+  if (sw) {
+    var tabs = $$('[role="tab"]', sw), panels = $$('[role="tabpanel"]', sw);
+    var pick = function (t, focus) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
+      panels.forEach(function (p) { p.hidden = p.id !== t.getAttribute("aria-controls"); });
+      if (focus) t.focus();
     };
-    h1.setAttribute("aria-label", h1.textContent);
-    split(h1);
-  }
-
-  // Cards in a grid arrive one after another rather than all at once.
-  $$(".bento, .rows, .tiers, .trust, .logos, .terms, .plans").forEach(function (grid) {
-    $$(".rv", grid).forEach(function (el, i) { el.style.setProperty("--d", (Math.min(i, 8) * 0.07) + "s"); });
-  });
-  $$(".tools > div").forEach(function (el, i) { el.style.setProperty("--k", i); });
-
-  // Sections rise into place as they arrive.
-  var items = $$(".rv");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  } else items.forEach(function (el) { el.classList.add("in"); });
-
-  // The light on a card follows the pointer.
-  $$(".trust > div, .tile, .tier, .plan, .logos > div, .terms > div").forEach(function (c) {
-    c.addEventListener("pointermove", function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
-  // The job: a module's line and screen show on hover, focus or tap, and scrolling walks through them in order.
-  var job = $(".job"), pickAt = function () {};
-  if (job) {
-    var stages = $$(".stage", job), groups = $$(".mgroup", job), mods = $$(".mod", job), rail = $(".rail", job);
-    var pics = $$(".pics img", job), front = 0, current = null;
-    var slug = function (m) { return $(".name", m).textContent.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
-    // Two images, swapped so the screen crossfades; the swap waits for whichever comes first of load, decode or a short timeout.
-    var showShot = function (m) {
-      var src = "img/modules/" + slug(m) + ".webp";
-      if (pics[front].getAttribute("src") === src) return;
-      var back = pics[1 - front], done = false;
-      var swap = function () { if (done || current !== m) return; done = true; back.classList.add("on"); pics[front].classList.remove("on"); front = 1 - front; };
-      back.className = slug(m) === "premiere-panel" ? "tall" : "";
-      back.alt = $(".name", m).textContent + " in Magic Hour: " + $(".why .p", m).textContent;
-      if (back.getAttribute("src") === src && back.complete) { swap(); return; }
-      back.onload = swap; back.src = src;
-      if (back.decode) back.decode().then(swap, function () {});
-      setTimeout(swap, 1200);
-    };
-    var pick = function (m) {
-      if (current === m) return;
-      current = m;
-      var g = m.closest(".mgroup"), gi = groups.indexOf(g);
-      mods.forEach(function (x) { x.setAttribute("aria-expanded", x === m ? "true" : "false"); });
-      groups.forEach(function (x) { x.classList.toggle("on", x === g); });
-      stages.forEach(function (s, i) { if (i === gi) s.setAttribute("aria-current", "true"); else s.removeAttribute("aria-current"); });
-      showShot(m);
-    };
-    job.style.setProperty("--steps", mods.length);
-    var last = -1;
-    pickAt = function () {
-      if (!wide.matches) return;
-      var r = job.getBoundingClientRect(), span = r.height - innerHeight;
-      var p = clamp(-r.top / span);
-      rail.style.setProperty("--prog", p);
-      var i = Math.min(mods.length - 1, Math.floor(p * mods.length));
-      if (i !== last) { last = i; pick(mods[i]); }
-    };
-    mods.forEach(function (m) {
-      m.addEventListener("click", function () { pick(m); });
-      m.addEventListener("focus", function () { pick(m); });
-      m.addEventListener("mouseenter", function () { if (matchMedia("(hover: hover)").matches) pick(m); });
-    });
-    stages.forEach(function (s, i) {
-      s.addEventListener("click", function () {
-        var first = $(".mod", groups[i]);
-        if (wide.matches) {
-          var r = job.getBoundingClientRect(), span = r.height - innerHeight;
-          scrollTo({ top: scrollY + r.top + span * ((mods.indexOf(first) + 0.5) / mods.length), behavior: still ? "auto" : "smooth" });
-        } else pick(first);
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(t); });
+      t.addEventListener("keydown", function (e) {
+        var n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!n) return;
+        e.preventDefault(); pick(tabs[(i + n + tabs.length) % tabs.length], true);
       });
     });
-    pick(mods[0]);
-  }
+    pick(tabs[0]);
 
-  // The walkthrough: one panel and its words per stage, by click or the arrow keys; it plays itself until someone takes over.
-  var tablist = $(".tabs"), tabs = $$('[role="tab"]');
-  function show(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab, id = t.getAttribute("aria-controls");
-      t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
-      document.getElementById(id).hidden = !on;
-      var words = $('[data-copy="' + id + '"]'); if (words) words.hidden = !on;
-    });
-  }
-  var auto = null, stopAuto = function () { if (auto) { clearInterval(auto); auto = null; } tablist && tablist.classList.remove("auto"); };
-  tabs.forEach(function (t, i) {
-    t.tabIndex = i === 0 ? 0 : -1;
-    t.addEventListener("click", function () { stopAuto(); show(t); });
-    t.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      stopAuto(); var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; show(next); next.focus();
-    });
-  });
-  if (tablist && !still && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es, o) {
-      if (!es[0].isIntersecting) return; o.disconnect();
-      tablist.classList.add("auto");
-      auto = setInterval(function () {
-        var i = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
-        show(tabs[(i + 1) % tabs.length]);
-      }, 7000);
-    }, { threshold: 0.4 }).observe($(".walk"));
-  }
-
-  // The bill adds itself up when it comes into view.
-  var receipt = $(".receipt");
-  if (receipt && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { receipt.classList.add("in"); o.disconnect(); } }, { threshold: 0.35 }).observe(receipt);
-  } else if (receipt) receipt.classList.add("in");
-
-  // Everything tied to the scroll position, once per frame.
-  var nav = $("#nav"), tc = $(".tc b"), hero = $(".hero"), device = $(".device"), tabsCloud = $$(".ftab"), rows = $$(".row .frame");
-  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  var homes = null;
-  var measure = function () {
-    // Where each loose tab has to travel to reach the hub.
-    if (!device || !tabsCloud.length) return;
-    var d = device.getBoundingClientRect(), cx = d.left + d.width / 2, cy = d.top + scrollY + 120;
-    homes = tabsCloud.map(function (t) {
-      t.style.transform = "";
-      var r = t.getBoundingClientRect();
-      return { x: cx - (r.left + r.width / 2), y: cy - (r.top + scrollY + r.height / 2), rot: parseFloat(t.getAttribute("data-rot") || 0) };
-    });
-  };
-  var frames = 0;
-  var frame = function () {
-    ticking = false; frames++;
-    var y = scrollY, vh = innerHeight;
-    nav.classList.toggle("scrolled", y > 8);
-    if (tc) {
-      // A timecode that runs with the page: the whole scroll is one 30-second spot at 25 frames a second.
-      var max = document.documentElement.scrollHeight - vh, f = Math.round(clamp(y / max) * 750);
-      tc.textContent = "00:00:" + pad(Math.floor(f / 25)) + ":" + pad(f % 25);
-    }
-    if (!still) {
-      if (device) {
-        var dr = device.parentElement.getBoundingClientRect();
-        var p = clamp((vh - dr.top) / (vh * 0.85) - 0.12);
-        device.style.setProperty("--p", p.toFixed(3));
-        if (homes && wide.matches) {
-          var q = clamp(y / (vh * 0.75)), e = q * q * (3 - 2 * q);
-          tabsCloud.forEach(function (t, i) {
-            var h = homes[i], k = clamp(e * 1.15 - i * 0.012);
-            t.style.transform = "translate(" + (h.x * k).toFixed(1) + "px," + (h.y * k).toFixed(1) + "px) rotate(" + (h.rot * (1 - k)).toFixed(2) + "deg) scale(" + (1 - k * 0.55).toFixed(3) + ")";
-            t.style.opacity = (1 - clamp(k * 1.5 - 0.35)).toFixed(3);
-          });
-        }
-      }
-      rows.forEach(function (f) {
-        var r = f.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        f.style.setProperty("--t", (1 - clamp((vh - r.top) / (vh * 0.7))).toFixed(3));
+    // A module shows its own screen.
+    $$(".mgroup", sw).forEach(function (g) {
+      var img = g.parentNode.querySelector(".shot img");
+      $$(".mod", g).forEach(function (m) {
+        m.addEventListener("click", function () {
+          $$(".mod", g).forEach(function (x) { x.setAttribute("aria-pressed", x === m ? "true" : "false"); });
+          var shot = m.getAttribute("data-shot");
+          img.classList.toggle("is-tall", shot === "premiere-panel");
+          img.alt = m.querySelector("b").textContent + " in Magic Hour: " + m.querySelector("span").textContent;
+          img.src = "img/modules/" + shot + ".webp";
+        });
       });
-    }
-    pickAt();
-  };
-  var ticking = false, onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", function () { measure(); onScroll(); });
-  tabsCloud.forEach(function (t) { t.style.transform = "rotate(" + (t.getAttribute("data-rot") || 0) + "deg)"; });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); frame(); });
-  addEventListener("load", function () { measure(); frame(); });
-  measure(); frame();
-
-  // The sky: a dawn behind the hub, drawn on the graphics card. Without WebGL the CSS gradient underneath stands in.
-  var canvas = $(".sky canvas");
-  if (canvas) {
-    var gl = null;
-    try { gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); } catch (err) {}
-    if (gl) {
-      var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-      var fs = [
-        "precision highp float;uniform vec2 r;uniform float t;",
-        "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
-        "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
-        "float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(11.3,7.1);a*=.5;}return s;}",
-        "void main(){",
-        " vec2 uv=gl_FragCoord.xy/r; float asp=r.x/r.y; vec2 p=vec2((uv.x-.5)*asp,uv.y);",
-        " float hz=.34;",                                       // the horizon, a third of the way up
-        " float w=fbm(vec2(p.x*1.4+t*.02,p.y*3.2-t*.035));",    // slow cloud
-        " float d=uv.y-hz+(w-.5)*.16;",
-        " vec3 navy=vec3(.020,.020,.060),blue=vec3(.10,.26,.62),vio=vec3(.42,.34,.95),rose=vec3(1.,.40,.60),amb=vec3(1.,.72,.38);",
-        " vec3 c=amb; c=mix(c,rose,smoothstep(0.,.045,d)); c=mix(c,vio,smoothstep(.03,.16,d)); c=mix(c,blue,smoothstep(.13,.36,d)); c=mix(c,navy,smoothstep(.28,.72,d));",
-        " float fall=exp(-pow(abs(p.x)/(.5*asp),2.)*2.2);",     // brightest in the middle
-        " float glow=exp(-max(d,0.)*3.6)*(.55+.6*w)*fall;",
-        " vec3 col=navy+c*glow*glow*1.25+c*glow*.25;",
-        " float rays=pow(fbm(vec2(atan(p.x,uv.y-hz+.25)*7.+t*.03,2.)),2.2);", // faint light rays fanning up
-        " col+=vio*rays*.16*smoothstep(.0,.5,d)*exp(-d*2.2)*fall;",
-        " if(d<0.){float k=clamp(-d*5.,0.,1.);float s=n(vec2(p.x*5.,uv.y*90.+t*.4));col=mix(col,navy+c*.22*s*fall,k);col=mix(col,navy,smoothstep(.05,.3,-d));}",
-        " vec2 g=floor(gl_FragCoord.xy/2.);float st=step(.9972,h(g))*smoothstep(.25,.7,d);", // a few stars up top
-        " col+=vec3(.8,.85,1.)*st*(.35+.65*sin(t*1.3+h(g+3.)*40.))*.6;",
-        " col+=(h(gl_FragCoord.xy+t)-.5)*.012;",
-        " gl_FragColor=vec4(col,1.);}"
-      ].join("\n");
-      var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-      var prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
-      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        gl.useProgram(prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        var loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        var ur = gl.getUniformLocation(prog, "r"), ut = gl.getUniformLocation(prog, "t");
-        var size = function () {
-          var s = Math.min(1, 900 / canvas.clientWidth) * Math.min(devicePixelRatio || 1, 1.5);
-          canvas.width = Math.max(2, Math.round(canvas.clientWidth * s)); canvas.height = Math.max(2, Math.round(canvas.clientHeight * s));
-          gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(ur, canvas.width, canvas.height);
-        };
-        size(); addEventListener("resize", size);
-        var visible = true, t0 = performance.now(), lastDraw = 0;
-        if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(canvas);
-        var draw = function (now) {
-          requestAnimationFrame(draw);
-          if (!visible || document.hidden || now - lastDraw < 33) return;
-          lastDraw = now; gl.uniform1f(ut, (now - t0) / 1000 + 40); gl.drawArrays(gl.TRIANGLES, 0, 3);
-        };
-        requestAnimationFrame(draw);
-        canvas.classList.add("on");
-      }
-    }
+    });
   }
-  // magichour.so/?debug shows what the page thinks is going on, for when something looks wrong on one machine.
-  if (/[?&]debug\b/.test(location.search)) {
-    var box = document.createElement("pre");
-    box.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:999;margin:0;padding:12px 14px;max-width:min(560px,92vw);white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;color:#d8ffe6;background:rgba(0,0,0,.88);border:1px solid #2c6;border-radius:10px";
-    document.body.appendChild(box);
-    var cs = function (s, prop) { var e = $(s); return e ? getComputedStyle(e)[prop] : "(none)"; };
-    setInterval(function () {
-      var c = $(".sky canvas");
-      box.textContent = [
-        "build: 2026-11-11 04:03 UTC",
-        "reduced motion: " + matchMedia("(prefers-reduced-motion: reduce)").matches,
-        "errors: " + ((window.__errs || []).join(" | ") || "none"),
-        "viewport: " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio + "  wide: " + wide.matches,
-        "scroll: " + Math.round(scrollY) + "  frames drawn: " + frames,
-        "sky: " + (c && c.classList.contains("on") ? "webgl on" : "css fallback"),
-        "screen tilt --p: " + (device ? device.style.getPropertyValue("--p") : "(none)"),
-        "tab bob: " + cs(".ftab > span", "animationName") + "  marquee: " + cs(".marquee .track", "animationName"),
-        "revealed: " + $$(".rv.in").length + "/" + $$(".rv").length + "  transition: " + cs(".rv", "transitionDuration"),
-        navigator.userAgent
-      ].join("\n");
-    }, 400);
+
+  // The job draws itself once, when it is on screen.
+  var job = document.querySelector(".job");
+  if (job && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { job.classList.add("is-in"); io.disconnect(); } });
+    });
+    io.observe(job);
+  } else if (job) job.classList.add("is-in");
+  // Grain: one small noise tile, made once.
+  try {
+    var g = document.createElement("canvas"); g.width = g.height = 160;
+    var gx = g.getContext("2d"), gd = gx.createImageData(160, 160);
+    for (var k = 0; k < gd.data.length; k += 4) { var v = Math.random() * 255; gd.data[k] = gd.data[k + 1] = gd.data[k + 2] = v; gd.data[k + 3] = 255; }
+    gx.putImageData(gd, 0, 0);
+    document.documentElement.style.setProperty("--grain", "url(" + g.toDataURL() + ")");
+  } catch (e) {}
+
+  // The hour, drawn as light: long soft lines drifting over a low horizon, and a far row of set lights.
+  var cv = document.querySelector(".hero__light");
+  if (cv && cv.getContext) {
+    var cx = cv.getContext("2d"), css = getComputedStyle(document.documentElement);
+    var warm = css.getPropertyValue("--color-light").trim() || "#ffd7a3", cool = css.getPropertyValue("--color-accent-hi").trim() || "#7cb6ff";
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), lines = [], lights = [], run = false, raf = 0, seed = 7;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var size = function () {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed = 7; lines = []; lights = [];
+      for (var i = 0; i < 9; i++) lines.push({ y: 0.42 + rnd() * 0.42, a: 0.05 + rnd() * 0.08, amp: 6 + rnd() * 18, f: 0.6 + rnd() * 1.4, p: rnd() * 6.28, s: 0.04 + rnd() * 0.08, warm: rnd() < 0.55 });
+      for (var j = 0; j < 70; j++) lights.push({ x: rnd(), o: rnd(), r: 0.6 + rnd() * 1.1, w: rnd() < 0.8 });
+    };
+    var draw = function (t) {
+      cx.clearRect(0, 0, W, H);
+      var hz = H * 0.86;
+      cx.globalCompositeOperation = "lighter";
+      lines.forEach(function (l) {
+        var y0 = H * l.y, ph = l.p + t * l.s;
+        var grd = cx.createLinearGradient(0, 0, W, 0);
+        var c = l.warm ? warm : cool;
+        grd.addColorStop(0, "transparent"); grd.addColorStop(0.5, c); grd.addColorStop(1, "transparent");
+        cx.strokeStyle = grd; cx.globalAlpha = l.a * (0.7 + 0.3 * Math.sin(ph * 1.3)); cx.lineWidth = 1;
+        cx.beginPath();
+        for (var x = 0; x <= W; x += 12) { var y = y0 + Math.sin(x / W * 6.28 * l.f + ph) * l.amp; if (x) cx.lineTo(x, y); else cx.moveTo(x, y); }
+        cx.stroke();
+      });
+      lights.forEach(function (p) {
+        var tw = still ? 0.8 : 0.55 + 0.45 * Math.sin(t * 0.9 + p.o * 40);
+        cx.globalAlpha = 0.55 * tw; cx.fillStyle = p.w ? warm : cool;
+        cx.beginPath(); cx.arc(p.x * W, hz + 3 + p.o * 4, p.r, 0, 6.29); cx.fill();
+      });
+      cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+    };
+    var loop = function (ms) { draw(ms / 1000); if (run) raf = requestAnimationFrame(loop); };
+    size(); draw(0);
+    window.addEventListener("resize", function () { size(); draw(0); });
+    if (!still && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { run = e.isIntersecting; cancelAnimationFrame(raf); if (run) raf = requestAnimationFrame(loop); });
+      }).observe(cv);
+    }
   }
 })();
 </script>
