@@ -314,7 +314,21 @@ a:not([class]):hover { text-decoration: underline; }
   .access__grid { padding: var(--space-xl); }
 }
 @media (max-width: 40rem) {
-  .merge__stage { height: 440px; }
+  :root { --nav-h: 60px; }
+  .brand { font-size: var(--text-lg); }
+  .hero { padding-block: var(--space-lg) calc(var(--space-4xl) + var(--space-xl)); }
+  .hero__grid { gap: 0; }
+  .hero__text { display: contents; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.06; max-width: none; }
+  .hero .lead { margin-top: var(--space-md); font-size: var(--text-md); }
+  .hero .actions { margin-top: var(--space-lg); }
+  .hero .actions .cta { flex: 1 1 auto; justify-content: center; }
+  .hero .actions .pill { display: none; }
+  .hero__terms { margin-top: var(--space-sm); text-align: center; text-wrap: balance; }
+  .merge { order: 1; margin-top: var(--space-md); }
+  .hero__proof { order: 2; margin-top: var(--space-md); text-align: center; justify-self: center; }
+  .merge__stage { height: 380px; }
+  .merge__foot { flex-direction: column; gap: var(--space-xs); text-align: center; text-wrap: balance; }
   .ftab--far { display: none; }
   .merge__sun { width: 104px; height: 104px; }
   .merge__halo { width: 320px; height: 320px; }
