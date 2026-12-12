@@ -31,391 +31,220 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+  <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="site.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>(function (d) { d.classList.add("js"); if ("IntersectionObserver" in window) d.classList.add("fx"); })(document.documentElement);</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="mh-ring" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" class="mh-amber"/><stop offset=".32" class="mh-lilac"/><stop offset=".6" class="mh-blue"/></linearGradient>
+    <linearGradient id="mh-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mh-gold"/><stop offset=".55" class="mh-amber"/><stop offset="1" class="mh-pink"/></linearGradient>
+  </defs>
+  <symbol id="mh-mark" viewBox="0 0 64 64"><path class="brand__ring" d="M34.72 6.14A26 26 0 0 1 50.52 13.75M53.91 18.00A26 26 0 0 1 57.81 35.10M56.60 40.40A26 26 0 0 1 45.67 54.12M40.77 56.48A26 26 0 0 1 23.23 56.48M18.33 54.12A26 26 0 0 1 7.40 40.40M6.19 35.10A26 26 0 0 1 10.09 18.00M13.48 13.75A26 26 0 0 1 29.28 6.14" stroke="url(#mh-ring)"/><path class="brand__play" d="M26.5 22.5 42 32 26.5 41.5Z" fill="url(#mh-sun)" stroke="url(#mh-sun)"/></symbol>
+  <symbol id="i-crm" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol>
+  <symbol id="i-research" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
+  <symbol id="i-deck" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></symbol>
+  <symbol id="i-project" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></symbol>
+  <symbol id="i-schedule" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 20h16M6 16l1-4 9-9 3 3-9 9z"/></symbol>
+  <symbol id="i-concept" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.500h6c0-1.100.4-1.900 1-2.500A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-script" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></symbol>
+  <symbol id="i-storyboard" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></symbol>
+  <symbol id="i-generate" viewBox="0 0 24 24"><path d="m11 3 1.900 5.100L18 10l-5.100 1.900L11 17l-1.900-5.100L4 10l5.100-1.900z"/><path d="m18.500 15 .8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/></symbol>
+  <symbol id="i-crew" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 5.200a3.200 3.200 0 0 1 0 5.600M18 14.500c1.800.9 3 2.900 3 5.500"/></symbol>
+  <symbol id="i-callsheet" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></symbol>
+  <symbol id="i-footage" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.500h4M3 14.500h4M17 9.500h4M17 14.500h4"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8 8.500 20 18M8 15.500 20 6"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16M17 9h1M17 13h1"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="m10.500 8.500 4 2-4 2z"/></symbol>
+  <symbol id="i-portal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.500 6.500h.01M9.500 6.500h.01"/></symbol>
+  <symbol id="i-delivery" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-owed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-producer" viewBox="0 0 24 24"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/></symbol>
+  <symbol id="i-director" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM4 10 3.300 6.500l15.400-3 .7 3.500zM8.500 5.500l2 3.700M13.500 4.500l2 3.700"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="m10.500 9 4.500 3-4.500 3z"/></symbol>
+</svg>
+
 <header class="nav" id="nav">
-  <div class="container nav__bar">
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#walkthrough">How it works</a>
-      <a href="#ai">AI</a>
-      <a href="#modules">Modules</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#trust">Security</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="brand" href="#top" aria-label="Magic Hour home"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mh-ring-nav" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" class="mh-amber"/><stop offset=".32" class="mh-lilac"/><stop offset=".6" class="mh-blue"/></linearGradient><linearGradient id="mh-sun-nav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mh-gold"/><stop offset=".55" class="mh-amber"/><stop offset="1" class="mh-pink"/></linearGradient></defs><path class="brand__ring" d="M34.72 6.14A26 26 0 0 1 50.52 13.75M53.91 18.00A26 26 0 0 1 57.81 35.10M56.60 40.40A26 26 0 0 1 45.67 54.12M40.77 56.48A26 26 0 0 1 23.23 56.48M18.33 54.12A26 26 0 0 1 7.40 40.40M6.19 35.10A26 26 0 0 1 10.09 18.00M13.48 13.75A26 26 0 0 1 29.28 6.14" stroke="url(#mh-ring-nav)"/><path class="brand__play" d="M26.5 22.5 42 32 26.5 41.5Z" fill="url(#mh-sun-nav)" stroke="url(#mh-sun-nav)"/></svg><span>Magic Hour</span></a>
-    <a class="pill nav__cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
-  </div>
+  <nav class="nav__links" aria-label="Sections">
+    <a class="npill" href="#walkthrough">How it works</a>
+    <a class="npill" href="#ai">AI</a>
+    <a class="npill" href="#pricing">Pricing</a>
+    <a class="npill" href="#faq">FAQ</a>
+  </nav>
+  <a class="brand" href="#top" aria-label="Magic Hour home"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mh-mark"/></svg><span>Magic Hour</span></a>
+  <a class="npill npill--go nav__cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
 </header>
 
 <main id="main">
 
-<section class="hero">
-  <div class="hero__night" aria-hidden="true"><canvas class="hero__light"></canvas><span class="hero__horizon"></span></div>
-  <div class="container hero__grid">
-    <div class="hero__text">
+<section class="scene scene--hero" id="hero">
+  <picture class="scene__sky is-near is-on" style="--sky-base: #615256"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-1-gold-tall.webp" width="810" height="1440"><img src="img/sky/sky-1-gold.webp" width="2400" height="1357" alt="" fetchpriority="high"></picture>
+  <div class="scene__inner">
+    <div class="hero__main">
+      <p class="lockup"><span class="lockup__mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mh-mark"/></svg></span><span>Magic Hour</span></p>
       <h1>The operating system for video production companies</h1>
-      <p class="lead">Every job from pitch to invoice: client review, call sheets, footage and payments.</p>
+      <p class="say">Every job from pitch to invoice: <span class="nb"><a class="chip" href="#review" data-pick="client-review"><svg class="chip__i" aria-hidden="true"><use href="#i-review"/></svg>client review</a>,</span> <span class="nb"><a class="chip" href="#shoot" data-pick="call-sheets"><svg class="chip__i" aria-hidden="true"><use href="#i-callsheet"/></svg>call sheets</a>,</span> <a class="chip" href="#shoot" data-pick="footage"><svg class="chip__i" aria-hidden="true"><use href="#i-footage"/></svg>footage</a> and <span class="nb"><a class="chip" href="#bill" data-pick="invoices"><svg class="chip__i" aria-hidden="true"><use href="#i-invoice"/></svg>payments</a>.</span></p>
       <div class="actions">
         <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
-        <a class="pill" href="#walkthrough">See a job run through it</a>
       </div>
-      <p class="hero__terms">14 days free, with $10 of AI credit. Early access is open now.</p>
-      <p class="hero__proof">Built inside Listed Creative, on productions for BBC, Netflix and National Geographic.</p>
+      <p class="fine">14 days free, with $10 of AI credit. Early access is open now.</p>
     </div>
+    <div class="hero__foot">
+      <nav class="stages" aria-label="One job, from the first call to the final invoice">
+        <a href="#walkthrough">Win</a><a href="#plan">Plan</a><a href="#create">Create</a><a href="#shoot">Shoot</a><a href="#edit">Edit</a><a href="#review">Review</a><a href="#bill">Deliver and bill</a>
+      </nav>
+      <p class="fine hero__proof">Built inside Listed Creative, on productions for BBC, Netflix and National Geographic.</p>
+    </div>
+  </div>
+</section>
 
-    <figure class="merge" aria-label="Twelve tools a production company juggles, HubSpot, Monday, Asana, StudioBinder, Frame.io, Miro, WeTransfer, DocuSign, Slack, Trello, ElevenLabs, Vimeo, pulled into one Magic Hour tab">
-      <div class="merge__stage" aria-hidden="true">
-        <span class="merge__halo"></span><span class="merge__flare"></span>
-        <span class="merge__sun"><svg class="merge__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mh-ring-hero" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" class="mh-amber"/><stop offset=".32" class="mh-lilac"/><stop offset=".6" class="mh-blue"/></linearGradient><linearGradient id="mh-sun-hero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mh-gold"/><stop offset=".55" class="mh-amber"/><stop offset="1" class="mh-pink"/></linearGradient></defs><path class="brand__ring merge__arc" d="M34.72 6.14A26 26 0 0 1 50.52 13.75" stroke="url(#mh-ring-hero)"/><path class="brand__ring merge__arc" d="M53.91 18.00A26 26 0 0 1 57.81 35.10" stroke="url(#mh-ring-hero)"/><path class="brand__ring merge__arc" d="M56.60 40.40A26 26 0 0 1 45.67 54.12" stroke="url(#mh-ring-hero)"/><path class="brand__ring merge__arc" d="M40.77 56.48A26 26 0 0 1 23.23 56.48" stroke="url(#mh-ring-hero)"/><path class="brand__ring merge__arc" d="M18.33 54.12A26 26 0 0 1 7.40 40.40" stroke="url(#mh-ring-hero)"/><path class="brand__ring merge__arc" d="M6.19 35.10A26 26 0 0 1 10.09 18.00" stroke="url(#mh-ring-hero)"/><path class="brand__ring merge__arc" d="M13.48 13.75A26 26 0 0 1 29.28 6.14" stroke="url(#mh-ring-hero)"/><path class="brand__play" d="M26.5 22.5 42 32 26.5 41.5Z" fill="url(#mh-sun-hero)" stroke="url(#mh-sun-hero)"/></svg></span>
-        <span class="ftab ftab--far" style="--x: 16%; --y: 9%; --r: -3deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg><span class="ftab__name">HubSpot</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--mid" style="--x: 46%; --y: 11%; --r: -2deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 256 156" aria-hidden="true"><path d="M31.8458633,153.488694 C20.3244423,153.513586 9.68073708,147.337265 3.98575204,137.321731 C-1.62714067,127.367831 -1.29055839,115.129325 4.86093879,105.498969 L62.2342919,15.4033556 C68.2125882,5.54538256 79.032489,-0.333585033 90.5563073,0.0146553508 C102.071737,0.290611552 112.546041,6.74705604 117.96667,16.9106216 C123.315033,27.0238906 122.646488,39.1914174 116.240607,48.6847625 L58.9037201,138.780375 C52.9943022,147.988884 42.7873202,153.537154 31.8458633,153.488694 L31.8458633,153.488694 Z" fill="currentColor"></path> <path d="M130.25575,153.488484 C118.683837,153.488484 108.035731,147.301291 102.444261,137.358197 C96.8438154,127.431292 97.1804475,115.223704 103.319447,105.620522 L160.583402,15.7315506 C166.47539,5.73210989 177.327374,-0.284878136 188.929728,0.0146553508 C200.598885,0.269918151 211.174058,6.7973526 216.522421,17.0078646 C221.834319,27.2183766 221.056375,39.4588356 214.456008,48.9278699 L157.204209,138.816842 C151.313487,147.985468 141.153618,153.5168 130.25575,153.488484 Z" fill="currentColor"></path> <ellipse fill="currentColor" cx="226.465527" cy="125.324379" rx="29.5375538" ry="28.9176274"></ellipse></svg><span class="ftab__name">Monday</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--far" style="--x: 77%; --y: 6%; --r: 4deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"/></svg><span class="ftab__name">Asana</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--near" style="--x: 79%; --y: 23%; --r: 5deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.1" d="M6 3.2h12a4 4 0 0 1 4 4v5.6a4 4 0 0 1-4 4h-7.3l-2.3 4-1.7-4H6a4 4 0 0 1-4-4V7.2a4 4 0 0 1 4-4Z"/><path stroke-width="1.7" d="M6.2 7.6Q12 7.4 17.8 6.9M6.3 10.2Q12 10.1 17.8 9.6M6.6 12.8Q12 12.8 17.5 12.3"/></g></svg><span class="ftab__name">StudioBinder</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--near" style="--x: 19%; --y: 30%; --r: -6deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3.8Q6.6 12 3 20.2"/><path d="M8.6 6Q11.2 12 8.6 18"/><path d="M14 8.6Q15.6 12 14 15.4"/></g><path d="M18.6 10.2 21.6 12l-3 1.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="ftab__name">Frame.io</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--far" style="--x: 8%; --y: 50%; --r: 3deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg><span class="ftab__name">Miro</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--far" style="--x: 92%; --y: 45%; --r: -4deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.855 11.891c0-3.382 2.4-5.4 5.51-5.4C22.145 6.491 24 7.91 24 9.873c0 1.855-1.582 3.055-3.328 3.055-.982 0-1.69-.164-2.182-.546-.163-.164-.272-.109-.272.055 0 .709.272 1.254.709 1.745.382.382 1.09.655 1.745.655.71 0 1.31-.164 1.855-.437.545-.272.982-.163 1.254.273.328.49-.109 1.145-.49 1.582-.71.763-2.073 1.309-3.819 1.309-3.545-.11-5.618-2.51-5.618-5.673zm-7.254 2.237c.327 0 .545.163.763.545l.982 1.582c.382.6.709 1.036 1.418 1.036.71 0 1.091-.273 1.418-1.09a21.11 21.11 0 001.31-3.873c.49-1.855.709-2.946.709-3.873s-.273-1.473-1.31-1.637c-1.363-.272-3.272-.381-5.29-.381-2.019 0-3.928.109-5.291.327C.273 6.982 0 7.528 0 8.454c0 .928.219 2.019.655 3.874a28.714 28.714 0 001.31 3.872c.381.818.708 1.091 1.417 1.091.71 0 1.037-.436 1.419-1.036l.981-1.582c.273-.327.491-.545.819-.545z"/></svg><span class="ftab__name">WeTransfer</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--mid" style="--x: 83%; --y: 63%; --r: 4deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.517 3.31h4.966v6.621h3.31L12 16.552 6.207 9.931h3.31V3.31zM0 19.034h24v1.655H0v-1.655z"/></svg><span class="ftab__name">DocuSign</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--near" style="--x: 17%; --y: 70%; --r: -4deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg><span class="ftab__name">Slack</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--mid" style="--x: 25%; --y: 91%; --r: 3deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"/></svg><span class="ftab__name">Trello</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--far" style="--x: 54%; --y: 97%; --r: -2deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z"/></svg><span class="ftab__name">ElevenLabs</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span><span class="ftab ftab--mid" style="--x: 80%; --y: 88%; --r: -3deg"><span class="ftab__fly"><span class="ftab__tab"><svg class="ftab__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg><span class="ftab__name">Vimeo</span><span class="ftab__x" aria-hidden="true">×</span></span></span></span>
-        <span class="merge__one"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><path class="brand__ring" d="M34.72 6.14A26 26 0 0 1 50.52 13.75M53.91 18.00A26 26 0 0 1 57.81 35.10M56.60 40.40A26 26 0 0 1 45.67 54.12M40.77 56.48A26 26 0 0 1 23.23 56.48M18.33 54.12A26 26 0 0 1 7.40 40.40M6.19 35.10A26 26 0 0 1 10.09 18.00M13.48 13.75A26 26 0 0 1 29.28 6.14" stroke="url(#mh-ring-hero)"/><path class="brand__play" d="M26.5 22.5 42 32 26.5 41.5Z" fill="url(#mh-sun-hero)" stroke="url(#mh-sun-hero)"/></svg><span>Magic Hour</span></span>
-      </div>
-      <figcaption class="merge__foot"><span class="merge__cap">Replaces Frame.io, StudioBinder, Monday, DocuSign and eight more.</span><button type="button" class="merge__again" hidden>Play again</button></figcaption>
+<section class="scene scene--stage" id="walkthrough" data-shots>
+  <picture class="scene__sky" style="--sky-base: #584442"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-2-sundown-tall.webp" width="810" height="1440"><img src="img/sky/sky-2-sundown.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title">Win</h2>
+    <p class="say">See who’s likely to sign in the <span class="nb"><button type="button" class="chip" data-shot="sales-crm" aria-pressed="true" data-note="Who’s likely to sign and when, so you know whether to hire or keep pitching." data-replaces="Salesforce"><svg class="chip__i" aria-hidden="true"><use href="#i-crm"/></svg>Sales CRM</button>,</span> back the pitch with <button type="button" class="chip" data-shot="research" aria-pressed="false" data-note="Facts on the client or the subject, each with the page it came from." data-replaces="Claude"><svg class="chip__i" aria-hidden="true"><use href="#i-research"/></svg>Research</button> you can check, send <button type="button" class="chip" data-shot="pitch-decks" aria-pressed="false" data-note="A deck in the client’s colours from the brief and brand kit, sent as a link or a PowerPoint." data-replaces="Canva"><svg class="chip__i" aria-hidden="true"><use href="#i-deck"/></svg>Pitch decks</button> in the client’s colours and price <button type="button" class="chip" data-shot="quotes" aria-pressed="false" data-note="Priced from your rate card, then carried into the agreement and the billing stages." data-replaces="Excel"><svg class="chip__i" aria-hidden="true"><use href="#i-quote"/></svg>Quotes</button> from your rate card.</p>
+    <figure class="shot-wrap">
+      <a class="shot" href="img/modules/sales-crm.webp" target="_blank" rel="noopener"><img src="img/modules/sales-crm.webp" width="1600" height="1000" alt="The sales pipeline in Magic Hour, with who is likely to sign and when" loading="lazy"></a>
+      <figcaption class="shot__cap" aria-live="polite"><b>Sales CRM</b> <span>Who’s likely to sign and when, so you know whether to hire or keep pitching.</span> <small>Replaces Salesforce</small></figcaption>
     </figure>
   </div>
 </section>
 
-<section class="walk" id="walkthrough">
-  <div class="container">
-    <div class="head">
-      <h2>One job, from the first call to the final invoice</h2>
-      <p class="lead">Seven stages, and the tool each part of them replaces.</p>
-    </div>
-    <div class="walk__body" data-switch>
-      <div class="walk__tabs" role="tablist" aria-label="Stages of a job">
-        <button role="tab" type="button" id="st-win" aria-controls="sp-win" aria-selected="true">Win</button>
-        <button role="tab" type="button" id="st-plan" aria-controls="sp-plan" aria-selected="false" tabindex="-1">Plan</button>
-        <button role="tab" type="button" id="st-create" aria-controls="sp-create" aria-selected="false" tabindex="-1">Create</button>
-        <button role="tab" type="button" id="st-shoot" aria-controls="sp-shoot" aria-selected="false" tabindex="-1">Shoot</button>
-        <button role="tab" type="button" id="st-edit" aria-controls="sp-edit" aria-selected="false" tabindex="-1">Edit</button>
-        <button role="tab" type="button" id="st-review" aria-controls="sp-review" aria-selected="false" tabindex="-1">Review</button>
-        <button role="tab" type="button" id="st-bill" aria-controls="sp-bill" aria-selected="false" tabindex="-1">Deliver and bill</button>
-      </div>
-
-      <div class="stage" role="tabpanel" id="sp-win" aria-labelledby="st-win">
-        <div class="mgroup" role="group" aria-label="Win">
-          <button type="button" class="mod" data-shot="sales-crm" aria-pressed="true"><b>Sales CRM</b><span>Who’s likely to sign and when, so you know whether to hire or keep pitching.</span><small>Replaces Salesforce</small></button>
-          <button type="button" class="mod" data-shot="research" aria-pressed="false"><b>Research</b><span>Facts on the client or the subject, each with the page it came from.</span><small>Replaces Claude</small></button>
-          <button type="button" class="mod" data-shot="pitch-decks" aria-pressed="false"><b>Pitch decks</b><span>A deck in the client’s colours from the brief and brand kit, sent as a link or a PowerPoint.</span><small>Replaces Canva</small></button>
-          <button type="button" class="mod" data-shot="quotes" aria-pressed="false"><b>Quotes</b><span>Priced from your rate card, then carried into the agreement and the billing stages.</span><small>Replaces Excel</small></button>
-        </div>
-        <figure class="shot"><img src="img/modules/sales-crm.webp" width="1600" height="1000" alt="The sales pipeline in Magic Hour, with who is likely to sign and when" loading="lazy"></figure>
-      </div>
-
-      <div class="stage" role="tabpanel" id="sp-plan" aria-labelledby="st-plan">
-        <div class="mgroup" role="group" aria-label="Plan">
-          <button type="button" class="mod" data-shot="projects" aria-pressed="true"><b>Projects</b><span>A job’s brief, budget, files, team and chat, together, with episodes grouped into a series.</span><small>Replaces Monday</small></button>
-          <button type="button" class="mod" data-shot="board" aria-pressed="false"><b>Board</b><span>A card for each deliverable that moves when the work does.</span><small>Replaces Trello</small></button>
-          <button type="button" class="mod" data-shot="schedule" aria-pressed="false"><b>Schedule</b><span>The same dates as a calendar, a Gantt chart or a table, and each editor’s bookings on the post planner.</span><small>Replaces Monday, Trello</small></button>
-          <button type="button" class="mod" data-shot="agreements" aria-pressed="false"><b>Agreements</b><span>Signed online before the crew is booked, with reminders until it is.</span><small>Replaces DocuSign</small></button>
-        </div>
-        <figure class="shot"><img src="img/modules/projects.webp" width="1600" height="1000" alt="A project in Magic Hour: its people, client contacts and production checks, with the budget, files and chat beside them and its place in a series" loading="lazy"></figure>
-      </div>
-
-      <div class="stage" role="tabpanel" id="sp-create" aria-labelledby="st-create">
-        <div class="mgroup" role="group" aria-label="Create">
-          <button type="button" class="mod" data-shot="concept" aria-pressed="true"><b>Concept</b><span>Routes drafted from the brief, the brand kit and the research.</span><small>Replaces Miro</small></button>
-          <button type="button" class="mod" data-shot="script" aria-pressed="false"><b>Script</b><span>Picture and sound side by side, with the running time counted as you write.</span><small>Replaces Celtx</small></button>
-          <button type="button" class="mod" data-shot="storyboard" aria-pressed="false"><b>Storyboard</b><span>Boarded from the script, with the same faces and locations from frame to frame.</span><small>Replaces Boords</small></button>
-          <button type="button" class="mod" data-shot="generate" aria-pressed="false"><b>Generate</b><span>Image, video, voice and music on one bill, charged to the job.</span><small>Replaces Higgsfield, Magnific, Runway, ElevenLabs</small></button>
-        </div>
-        <figure class="shot"><img src="img/modules/concept.webp" width="1600" height="1000" alt="Concept routes drafted from the brief, the brand kit and the research" loading="lazy"></figure>
-      </div>
-
-      <div class="stage" role="tabpanel" id="sp-shoot" aria-labelledby="st-shoot">
-        <div class="mgroup" role="group" aria-label="Shoot">
-          <button type="button" class="mod" data-shot="crew" aria-pressed="true"><b>Crew</b><span>Booked from your own list, against the schedule.</span><small>Replaces Google Sheets</small></button>
-          <button type="button" class="mod" data-shot="call-sheets" aria-pressed="false"><b>Call sheets</b><span>Filled from the job and opened on the crew’s phones.</span><small>Replaces StudioBinder</small></button>
-          <button type="button" class="mod" data-shot="footage" aria-pressed="false"><b>Footage</b><span>Takes transcribed and searchable from a browser, with the originals left where they are.</span><small>Replaces Otter</small></button>
-        </div>
-        <figure class="shot"><img src="img/modules/crew.webp" width="1600" height="1000" alt="Crew booked from the studio’s own list, against the schedule" loading="lazy"></figure>
-      </div>
-
-      <div class="stage" role="tabpanel" id="sp-edit" aria-labelledby="st-edit">
-        <div class="mgroup" role="group" aria-label="Edit">
-          <button type="button" class="mod" data-shot="paper-edit" aria-pressed="true"><b>Paper edit</b><span>Pick the lines from the transcripts and send them to the timeline, cut to the word.</span><small>Replaces Descript</small></button>
-          <button type="button" class="mod" data-shot="premiere-panel" aria-pressed="false"><b>Editing panel</b><span>Builds the Premiere sequence from the paper edit. Client notes arrive as markers in Premiere and After Effects, and DaVinci Resolve takes the edit as a file.</span></button>
-        </div>
-        <figure class="shot"><img src="img/modules/paper-edit.webp" width="1600" height="1000" alt="A paper edit built from transcript lines, ready to send to the timeline" loading="lazy"></figure>
-      </div>
-
-      <div class="stage" role="tabpanel" id="sp-review" aria-labelledby="st-review">
-        <div class="mgroup" role="group" aria-label="Review">
-          <button type="button" class="mod" data-shot="client-review" aria-pressed="true"><b>Client review</b><span>One link, no login: notes on the frame, and only the rounds you choose to share.</span><small>Replaces Frame.io</small></button>
-          <button type="button" class="mod" data-shot="client-portal" aria-pressed="false"><b>Client portal</b><span>Each client’s cuts, files and approvals under your logo, with what’s waiting on them first.</span><small>Replaces Google Drive</small></button>
-        </div>
-        <figure class="shot"><img src="img/modules/client-review.webp" width="1600" height="1000" alt="The team’s side of a review cut: a client’s note drawn on the frame, the notes beside it and the round the client sees" loading="lazy"></figure>
-      </div>
-
-      <div class="stage" role="tabpanel" id="sp-bill" aria-labelledby="st-bill">
-        <div class="mgroup" role="group" aria-label="Deliver and bill">
-          <button type="button" class="mod" data-shot="delivery" aria-pressed="true"><b>Delivery</b><span>Files up to 50 GB each way, a record of who downloaded what, and delivery marked in one click.</span><small>Replaces WeTransfer</small></button>
-          <button type="button" class="mod" data-shot="invoices" aria-pressed="false"><b>Invoices</b><span>Raised at the stages you agreed, and chased when they’re late.</span></button>
-          <button type="button" class="mod" data-shot="receivables" aria-pressed="false"><b>Receivables</b><span>Who owes what, and since when.</span><small>Replaces Chaser</small></button>
-        </div>
-        <figure class="shot"><img src="img/modules/delivery.webp" width="1600" height="1000" alt="A delivered project in Magic Hour: the signed agreement, the files sent and who downloaded each" loading="lazy"></figure>
-      </div>
-    </div>
+<section class="scene scene--stage" id="plan" data-shots>
+  <picture class="scene__sky" style="--sky-base: #4d4d54"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-3-afterlight-tall.webp" width="810" height="1440"><img src="img/sky/sky-3-afterlight.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title">Plan</h2>
+    <p class="say">Each job’s brief, budget, files, team and chat sit in <span class="nb"><button type="button" class="chip" data-shot="projects" aria-pressed="true" data-note="A job’s brief, budget, files, team and chat, together, with episodes grouped into a series." data-replaces="Monday"><svg class="chip__i" aria-hidden="true"><use href="#i-project"/></svg>Projects</button>,</span> with a <button type="button" class="chip" data-shot="board" aria-pressed="false" data-note="A card for each deliverable that moves when the work does." data-replaces="Trello"><svg class="chip__i" aria-hidden="true"><use href="#i-board"/></svg>Board</button> card for each deliverable, the dates on the <button type="button" class="chip" data-shot="schedule" aria-pressed="false" data-note="The same dates as a calendar, a Gantt chart or a table, and each editor’s bookings on the post planner." data-replaces="Monday, Trello"><svg class="chip__i" aria-hidden="true"><use href="#i-schedule"/></svg>Schedule</button> and <button type="button" class="chip" data-shot="agreements" aria-pressed="false" data-note="Signed online before the crew is booked, with reminders until it is." data-replaces="DocuSign"><svg class="chip__i" aria-hidden="true"><use href="#i-sign"/></svg>Agreements</button> signed online before the crew is booked.</p>
+    <figure class="shot-wrap">
+      <a class="shot" href="img/modules/projects.webp" target="_blank" rel="noopener"><img src="img/modules/projects.webp" width="1600" height="1000" alt="A project in Magic Hour: its people, client contacts and production checks, with the budget, files and chat beside them and its place in a series" loading="lazy"></a>
+      <figcaption class="shot__cap" aria-live="polite"><b>Projects</b> <span>A job’s brief, budget, files, team and chat, together, with episodes grouped into a series.</span> <small>Replaces Monday</small></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="week" id="project">
-  <div class="container">
-    <div class="head head--split">
-      <h2>Less chasing, more making</h2>
-      <p class="lead">The parts of a job that usually eat the week: waiting on client feedback, building call sheets, hunting through footage, pitching, and getting paid.</p>
-    </div>
-    <div class="bento">
-      <article class="tile tile--wide" id="review">
-        <h3>Client feedback in one place, pinned to the frame</h3>
-        <figure class="tile__shot"><img src="img/review.webp" width="2200" height="1176" alt="The client’s review page: a note drawn on the frame, the timeline marked with notes, and each person’s notes beside it in their own colour" loading="lazy"></figure>
-        <dl class="facts">
-          <div><dt>One link, no login</dt><dd>Send the client a link. They click the moment and type the note, or draw on the frame, and each person’s notes keep their own colour. Nobody has to set up an account.</dd></div>
-          <div><dt>Only the rounds you share</dt><dd>Keep a round to your team and the client never sees it. Clients count the rounds you share from v1, with the last round’s notes beside the new cut. When they approve, the job moves on by itself.</dd></div>
-          <div><dt>Straight into the edit</dt><dd>Clients can strike or move lines in the cut’s transcript, play the result and send it to the editor. Notes land in Premiere, After Effects and Resolve as markers, so nobody retypes them from an email.</dd></div>
-        </dl>
-      </article>
-
-      <article class="tile" id="shoot">
-        <h3>Call sheets that fill themselves in</h3>
-        <dl class="facts">
-          <div><dt>Crew from your own list</dt><dd>Book people from the crew you already use, against the shoot days in the schedule.</dd></div>
-          <div><dt>Filled from the job</dt><dd>The call sheet takes the dates, the location and the contacts already in the project, so nothing is typed twice.</dd></div>
-          <div><dt>Opened on their phones</dt><dd>The crew get a link that opens on any phone, with no app to install.</dd></div>
-        </dl>
-      </article>
-
-      <article class="tile" id="footage">
-        <h3>Search every interview by what was said</h3>
-        <dl class="facts">
-          <div><dt>Searchable after the shoot</dt><dd>Point the hub at the drive and the takes come back transcribed, searchable and playable from any browser. Duplicates are caught first.</dd></div>
-          <div><dt>Your rushes stay put</dt><dd>Proxies and transcripts are made in the cloud. The originals stay on Drive, Dropbox or your own storage.</dd></div>
-          <div><dt>Paper edit to timeline</dt><dd>Pick the lines, put them in order, and send the paper edit to Premiere or Resolve cut to the word.</dd></div>
-        </dl>
-      </article>
-
-      <article class="tile" id="pitch">
-        <h3>Pitch faster, with research you can check</h3>
-        <dl class="facts">
-          <div><dt>Research you can check</dt><dd>Drop in the brief. Research comes back with a link for each fact, so you can check it before the client does.</dd></div>
-          <div><dt>From route to board</dt><dd>Draft a few routes from the brief and the brand kit, pick one, and it carries into the script, the storyboard and the deck. Generated frames keep the same faces and locations.</dd></div>
-          <div><dt>Scripts that fit the slot</dt><dd>Picture on the left, sound on the right, and the running time counted as you type. A 15-second Reel and a 60-second film get different beats.</dd></div>
-        </dl>
-      </article>
-
-      <article class="tile" id="money">
-        <h3>Quote, sign, invoice and get paid in one flow</h3>
-        <dl class="facts">
-          <div><dt>Signed before you book the crew</dt><dd>Quote from your own rate card. The agreement comes from the quote with your terms and payment stages in it, and the client signs online. Any other document can go out for signature the same way.</dd></div>
-          <div><dt>Invoices go out on time</dt><dd>Each stage is invoiced when it’s due and lands in Xero or QuickBooks. If the client’s late, the hub sends the reminder, politely, so you don’t have to.</dd></div>
-          <div><dt>See the margin while it matters</dt><dd>The clock runs on a project, asking people twice a day if they’re still on it, and AI is charged to the job, so you can see what a job is costing while there’s still time to do something about it.</dd></div>
-        </dl>
-      </article>
-    </div>
+<section class="scene scene--stage" id="create" data-shots>
+  <picture class="scene__sky" style="--sky-base: #5c242c"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-4-ember-tall.webp" width="810" height="1440"><img src="img/sky/sky-4-ember.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title">Create</h2>
+    <p class="say">Draft <button type="button" class="chip" data-shot="concept" aria-pressed="true" data-note="Routes drafted from the brief, the brand kit and the research." data-replaces="Miro"><svg class="chip__i" aria-hidden="true"><use href="#i-concept"/></svg>Concept</button> routes from the brief, write the <button type="button" class="chip" data-shot="script" aria-pressed="false" data-note="Picture and sound side by side, with the running time counted as you write." data-replaces="Celtx"><svg class="chip__i" aria-hidden="true"><use href="#i-script"/></svg>Script</button> with picture and sound side by side, board it as a <span class="nb"><button type="button" class="chip" data-shot="storyboard" aria-pressed="false" data-note="Boarded from the script, with the same faces and locations from frame to frame." data-replaces="Boords"><svg class="chip__i" aria-hidden="true"><use href="#i-storyboard"/></svg>Storyboard</button>,</span> and <button type="button" class="chip" data-shot="generate" aria-pressed="false" data-note="Image, video, voice and music on one bill, charged to the job." data-replaces="Higgsfield, Magnific, Runway, ElevenLabs"><svg class="chip__i" aria-hidden="true"><use href="#i-generate"/></svg>Generate</button> image, video, voice and music on one bill.</p>
+    <figure class="shot-wrap">
+      <a class="shot" href="img/modules/concept.webp" target="_blank" rel="noopener"><img src="img/modules/concept.webp" width="1600" height="1000" alt="Concept routes drafted from the brief, the brand kit and the research" loading="lazy"></a>
+      <figcaption class="shot__cap" aria-live="polite"><b>Concept</b> <span>Routes drafted from the brief, the brand kit and the research.</span> <small>Replaces Miro</small></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="ai" id="ai">
-  <div class="container ai__grid">
-    <div class="ai__text" id="agents">
-      <h2>An AI producer and director on every project</h2>
-      <p class="lead">AI does the repetitive work so your team spends its time on the ideas. Your people make the choices and have the final say.</p>
-      <dl class="facts facts--roomy">
-        <div><dt>Answers from your own jobs</dt><dd>Ask about any project and get an answer from its board, notes, transcripts and budget, with the source attached.</dd></div>
-        <div><dt>A producer and a director</dt><dd>The Producer watches what’s late, what’s at risk and the money. The Director reads a cut or a script for story and performance.</dd></div>
-        <div><dt>Nothing goes without a yes</dt><dd>They draft and suggest. Nothing is saved or sent until someone on your team approves it.</dd></div>
-      </dl>
-    </div>
-    <figure class="ai__shot"><img src="img/director.webp" width="1568" height="1148" alt="The Director assistant finding the interview line a cut is missing, with the timecode, and offering it as a script insert" loading="lazy"><figcaption>The Director finds the line the cut is missing, with its timecode.</figcaption></figure>
-  </div>
-  <div class="container">
-    <table class="jobs">
-      <caption class="visually-hidden">What the AI does at each step</caption>
-      <tbody>
-        <tr><th scope="row">Research</th><td>Background on the brand and the subject, with a source for each fact, in minutes rather than an evening.</td></tr>
-        <tr><th scope="row">First drafts to react to</th><td>A few rough routes from the brief. Your team rewrites, combines or bins them, and the one that goes out is theirs.</td></tr>
-        <tr><th scope="row">Scripts from the interviews</th><td>The strongest lines found across hours of interviews and dropped into the script with their timecode.</td></tr>
-        <tr><th scope="row">Storyboard frames on demand</th><td>Missing frames drawn in the board’s style, with the same faces and locations, for the director to choose from or redraw.</td></tr>
-        <tr><th scope="row">Animated films and music</th><td>Motion films written from a brief in the brand’s own type and logo, and music cut to the edit’s cuts and moments, both revised from your notes.</td></tr>
-        <tr><th scope="row">Edit prep</th><td>Takes transcribed and searchable, the paper edit sent to the timeline cut to the word, and client notes turned into markers.</td></tr>
-        <tr><th scope="row">Admin</th><td>Call sheets filled from the job, invoices raised at each stage, and reminders when a client pays late. You choose which go out by themselves and which wait for your approval.</td></tr>
-      </tbody>
-    </table>
+<section class="scene scene--stage" id="shoot" data-shots>
+  <picture class="scene__sky" style="--sky-base: #634c68"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-5-rose-tall.webp" width="810" height="1440"><img src="img/sky/sky-5-rose.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title">Shoot</h2>
+    <p class="say">Book <button type="button" class="chip" data-shot="crew" aria-pressed="true" data-note="Booked from your own list, against the schedule." data-replaces="Google Sheets"><svg class="chip__i" aria-hidden="true"><use href="#i-crew"/></svg>Crew</button> from your own list, send <button type="button" class="chip" data-shot="call-sheets" aria-pressed="false" data-note="Filled from the job and opened on the crew’s phones." data-replaces="StudioBinder"><svg class="chip__i" aria-hidden="true"><use href="#i-callsheet"/></svg>Call sheets</button> that open on their phones, and get the <button type="button" class="chip" data-shot="footage" aria-pressed="false" data-note="Takes transcribed and searchable from a browser, with the originals left where they are." data-replaces="Otter"><svg class="chip__i" aria-hidden="true"><use href="#i-footage"/></svg>Footage</button> back transcribed and searchable from a browser.</p>
+    <figure class="shot-wrap">
+      <a class="shot" href="img/modules/crew.webp" target="_blank" rel="noopener"><img src="img/modules/crew.webp" width="1600" height="1000" alt="Crew booked from the studio’s own list, against the schedule" loading="lazy"></a>
+      <figcaption class="shot__cap" aria-live="polite"><b>Crew</b> <span>Booked from your own list, against the schedule.</span> <small>Replaces Google Sheets</small></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="mods" id="modules">
-  <div class="container">
-    <div class="head">
-      <h2>37 modules in three layers, all connected</h2>
-    </div>
-    <div class="layers">
-      <article class="layer" style="--c: var(--lane-1)">
-        <h3>Project Management</h3>
-        <p class="layer__count">11 modules</p>
-        <p>Running the job: projects, series and boards, the schedule and post planner, crew and call sheets, client review, the client portal, and delivery.</p>
-        <ul><li>Projects</li><li>Series</li><li>Board</li><li>Schedule</li><li>Post planner</li><li>Crew</li><li>Call sheets</li><li>Review</li><li>Client portal</li><li>Delivery</li><li>Producer assistant</li></ul>
-      </article>
-      <article class="layer" style="--c: var(--lane-3)">
-        <h3>Creative</h3>
-        <p class="layer__count">14 modules</p>
-        <p>Making the work: research, concepts, moodboards, scripts, storyboards and decks, image, video and voice generation, animated films, music to picture, footage transcripts and the paper edit.</p>
-        <ul><li>Research</li><li>Concept</li><li>Moodboard</li><li>Script</li><li>Storyboard</li><li>Generate</li><li>Motion</li><li>Music to picture</li><li>Voice</li><li>Cast and locations</li><li>Footage</li><li>Paper edit</li><li>Pitch decks</li><li>Director assistant</li></ul>
-      </article>
-      <article class="layer" style="--c: var(--lane-2)">
-        <h3>Business</h3>
-        <p class="layer__count">12 modules</p>
-        <p>Running the company: the sales pipeline, quotes, agreements and e-signature, invoices, bills and what’s owed, time, leave and payroll, hiring and appraisals.</p>
-        <ul><li>Sales CRM</li><li>Quotes</li><li>Agreements</li><li>E-signature</li><li>Billing</li><li>Receivables</li><li>Payables</li><li>Time and leave</li><li>Payroll</li><li>Recruitment</li><li>Appraisals</li><li>Social</li></ul>
-      </article>
-    </div>
-    <p class="across"><b>Across all three:</b> team chat with a space for each job, the AI assistants, a search bar that answers questions from your own projects, a calendar feed, an audit log, the Claude connector, and the iPhone and Android apps.</p>
-
-    <h3 class="sub">Everything else a studio runs on</h3>
-    <div class="also">
-      <div><h4>The hub on your phone</h4><p>Mentions, approvals and signatures reach you on iPhone and Android, so a sign-off doesn’t wait until you’re back at a desk.</p></div>
-      <div><h4>A client portal with your logo</h4><p>Each client signs in to see what’s waiting on them first, then their own cuts, scripts, boards and files, and can send you files back.</p></div>
-      <div><h4>Chat for every project</h4><p>Each project gets its own space, next to the cuts and the call sheet. When a freelancer finishes, the history stays with the project.</p></div>
-      <div><h4>Pitch decks on brand</h4><p>Drafted from the brief and the client’s brand kit, finished by hand, and sent as a link or a PowerPoint.</p></div>
-      <div><h4>Send and receive large files</h4><p>Masters of up to 50 GB to the client, and an upload link for the files you need from them. Ninety days after delivery, older cuts clear themselves, keeping the newest and the approved one.</p></div>
-      <div><h4>Time, leave and payroll</h4><p>Leave that follows your rules, time logged against each project, overtime approved before payroll, and appraisals on schedule.</p></div>
-      <div><h4>Your currency, tax and terms</h4><p>Your time zone, currency, tax, spelling and terms. Your logo on client pages, and a separate brand for each label you run.</p></div>
-      <div class="also__ledger">
-        <h4>AI costs, by project</h4>
-        <p>Image, video, voice and music from the models you choose, on one bill at cost. Each generation is charged to its project, with a monthly limit for each person.</p>
-        <table class="ledger" aria-label="Example AI costs on one project">
-          <tbody>
-            <tr><th scope="row">Storyboard, 24 frames</th><td>Sam</td><td class="num">$6.40</td></tr>
-            <tr><th scope="row">Rooftop pickup shot</th><td>Jon</td><td class="num">$5.10</td></tr>
-            <tr><th scope="row">Scratch voiceover</th><td>Aisha</td><td class="num">$2.70</td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row" colspan="2">AI spend on this project</th><td class="num">$14.20</td></tr></tfoot>
-        </table>
-        <table class="ledger" aria-label="Example monthly AI limits for each person">
-          <tbody>
-            <tr><th scope="row">Sam, this month</th><td></td><td class="num">$38 of $60</td></tr>
-            <tr><th scope="row">Jon, this month</th><td></td><td class="num">$22 of $100</td></tr>
-            <tr><th scope="row">Freelancers</th><td></td><td class="num">No AI</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <h3 class="sub">Works with what you already use</h3>
-    <ul class="integrations">
-      <li><b>Xero</b> accounting</li><li><b>QuickBooks</b> accounting</li><li><b>Google Drive</b> files</li><li><b>Dropbox</b> files</li>
-      <li><b>Premiere Pro</b> panel</li><li><b>DaVinci Resolve</b> timelines</li><li><b>Slack</b> alerts, feedback</li><li><b>Google Chat</b> alerts</li>
-      <li><b>Microsoft Teams</b> alerts</li><li><b>Google Calendar</b> feed</li><li><b>After Effects</b> panel</li><li><b>Claude</b> ask and update the hub</li>
-    </ul>
+<section class="scene scene--stage" id="edit" data-shots>
+  <picture class="scene__sky" style="--sky-base: #2f3c52"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-6-dusk-tall.webp" width="810" height="1440"><img src="img/sky/sky-6-dusk.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title">Edit</h2>
+    <p class="say">Pick the lines from the transcripts in a <span class="nb"><button type="button" class="chip" data-shot="paper-edit" aria-pressed="true" data-note="Pick the lines from the transcripts and send them to the timeline, cut to the word." data-replaces="Descript"><svg class="chip__i" aria-hidden="true"><use href="#i-cut"/></svg>Paper edit</button>,</span> and the <button type="button" class="chip" data-shot="premiere-panel" aria-pressed="false" data-note="Builds the Premiere sequence from the paper edit. Client notes arrive as markers in Premiere and After Effects, and DaVinci Resolve takes the edit as a file."><svg class="chip__i" aria-hidden="true"><use href="#i-panel"/></svg>Editing panel</button> builds the Premiere sequence from it, cut to the word.</p>
+    <figure class="shot-wrap">
+      <a class="shot" href="img/modules/paper-edit.webp" target="_blank" rel="noopener"><img src="img/modules/paper-edit.webp" width="1600" height="1000" alt="A paper edit built from transcript lines, ready to send to the timeline" loading="lazy"></a>
+      <figcaption class="shot__cap" aria-live="polite"><b>Paper edit</b> <span>Pick the lines from the transcripts and send them to the timeline, cut to the word.</span> <small>Replaces Descript</small></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="price" id="pricing">
-  <div class="container">
-    <div class="bill" id="cost">
-      <div class="bill__figure">
-        <p class="big-figure">~US$22k</p>
-        <h2>a year on tools that don’t talk to each other</h2>
-        <p>And the price is the small part. Eleven tools means typing the same client, budget and deliverable in again and again, with nobody sure which version is right. Your rushes stay where they are: Drive, Dropbox and your own drives connect straight in.</p>
-      </div>
-      <table class="tools">
-        <caption class="visually-hidden">What a ten-person studio pays for separate tools, against Magic Hour</caption>
-        <tbody>
-          <tr><th scope="row">Sales CRM</th><td>Pipedrive, HubSpot</td><td class="num">~$120/mo</td></tr>
-          <tr><th scope="row">Project management</th><td>Monday, Asana</td><td class="num">~$120/mo</td></tr>
-          <tr><th scope="row">Client review</th><td>Frame.io Team</td><td class="num">~$250/mo</td></tr>
-          <tr><th scope="row">Proposals and e-signature</th><td>PandaDoc, DocuSign</td><td class="num">~$155/mo</td></tr>
-          <tr><th scope="row">HR, time and payroll</th><td>BambooHR, Harvest</td><td class="num">~$360/mo</td></tr>
-          <tr><th scope="row">Recruitment</th><td>Workable</td><td class="num">~$170/mo</td></tr>
-          <tr><th scope="row">Scheduling and call sheets</th><td>StudioBinder Pro</td><td class="num">~$125/mo</td></tr>
-          <tr><th scope="row">Storyboarding</th><td>Boords</td><td class="num">~$85/mo</td></tr>
-          <tr><th scope="row">AI image, video and voice</th><td>Midjourney, Runway, ElevenLabs</td><td class="num">~$340/mo</td></tr>
-          <tr><th scope="row">Sharing and hosting</th><td>Vimeo, WeTransfer</td><td class="num">~$110/mo</td></tr>
-        </tbody>
-        <tfoot>
-          <tr class="tools__sum"><th scope="row">Eleven subscriptions, no shared data</th><td></td><td class="num">≈ $1,835/mo</td></tr>
-          <tr class="tools__us"><th scope="row">Magic Hour, Studio + Business</th><td>Clients and crew free</td><td class="num">$490/mo</td></tr>
-        </tfoot>
-      </table>
-      <p class="note-line">Business-tier list prices in US dollars for a ten-person studio. Magic Hour is ten seats of Studio + Business, billed annually, with AI at cost on top.</p>
-    </div>
+<section class="scene scene--stage" id="review" data-shots>
+  <picture class="scene__sky" style="--sky-base: #104a97"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-7-blue-tall.webp" width="810" height="1440"><img src="img/sky/sky-7-blue.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title">Review</h2>
+    <p class="say">Clients put their notes on the frame in <span class="nb"><button type="button" class="chip" data-shot="client-review" aria-pressed="true" data-note="One link, no login: notes on the frame, and only the rounds you choose to share." data-replaces="Frame.io"><svg class="chip__i" aria-hidden="true"><use href="#i-review"/></svg>Client review</button>,</span> on one link with no login, and find their cuts, files and approvals in a <button type="button" class="chip" data-shot="client-portal" aria-pressed="false" data-note="Each client’s cuts, files and approvals under your logo, with what’s waiting on them first." data-replaces="Google Drive"><svg class="chip__i" aria-hidden="true"><use href="#i-portal"/></svg>Client portal</button> under your logo.</p>
+    <figure class="shot-wrap">
+      <a class="shot" href="img/modules/client-review.webp" target="_blank" rel="noopener"><img src="img/modules/client-review.webp" width="1600" height="1000" alt="The team’s side of a review cut: a client’s note drawn on the frame, the notes beside it and the round the client sees" loading="lazy"></a>
+      <figcaption class="shot__cap" aria-live="polite"><b>Client review</b> <span>One link, no login: notes on the frame, and only the rounds you choose to share.</span> <small>Replaces Frame.io</small></figcaption>
+    </figure>
+  </div>
+</section>
 
-    <div class="plans-head">
-      <div>
-        <h2>Pay for your team. Clients and crew are free.</h2>
-        <p class="lead">A seat is for someone on your team, and you only pay for it in the months they use the hub. Clients, crew and suppliers never need one.</p>
-      </div>
-      <div class="period" role="group" aria-label="Billing period">
-        <button type="button" aria-pressed="true" data-period="annual">Annual, save 17%</button>
-        <button type="button" aria-pressed="false" data-period="monthly">Monthly</button>
-      </div>
-    </div>
+<section class="scene scene--stage" id="bill" data-shots>
+  <picture class="scene__sky scene__sky--stars" style="--sky-base: #163451"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-8-nightfall-tall.webp" width="810" height="1440"><img src="img/sky/sky-8-nightfall.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title scene__title--long">Deliver and bill</h2>
+    <p class="say">Send files of up to 50 GB with <span class="nb"><button type="button" class="chip" data-shot="delivery" aria-pressed="true" data-note="Files up to 50 GB each way, a record of who downloaded what, and delivery marked in one click." data-replaces="WeTransfer"><svg class="chip__i" aria-hidden="true"><use href="#i-delivery"/></svg>Delivery</button>,</span> raise <button type="button" class="chip" data-shot="invoices" aria-pressed="false" data-note="Raised at the stages you agreed, and chased when they’re late."><svg class="chip__i" aria-hidden="true"><use href="#i-invoice"/></svg>Invoices</button> at the stages you agreed, and see who owes what in <span class="nb"><button type="button" class="chip" data-shot="receivables" aria-pressed="false" data-note="Who owes what, and since when." data-replaces="Chaser"><svg class="chip__i" aria-hidden="true"><use href="#i-owed"/></svg>Receivables</button>.</span></p>
+    <figure class="shot-wrap">
+      <a class="shot" href="img/modules/delivery.webp" target="_blank" rel="noopener"><img src="img/modules/delivery.webp" width="1600" height="1000" alt="A delivered project in Magic Hour: the signed agreement, the files sent and who downloaded each" loading="lazy"></a>
+      <figcaption class="shot__cap" aria-live="polite"><b>Delivery</b> <span>Files up to 50 GB each way, a record of who downloaded what, and delivery marked in one click.</span> <small>Replaces WeTransfer</small></figcaption>
+    </figure>
+  </div>
+</section>
 
+<section class="scene scene--stage" id="ai">
+  <picture class="scene__sky scene__sky--stars" style="--sky-base: #0f1723"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-9-night-tall.webp" width="810" height="1440"><img src="img/sky/sky-9-night.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title scene__title--line">An AI producer and director on every project</h2>
+    <p class="say">The <span class="chip"><svg class="chip__i" aria-hidden="true"><use href="#i-producer"/></svg>Producer</span> watches what’s late, what’s at risk and the money. The <span class="chip"><svg class="chip__i" aria-hidden="true"><use href="#i-director"/></svg>Director</span> reads a cut or a script for story and performance. Nothing is saved or sent until someone on your team approves it.</p>
+    <figure class="shot-wrap">
+      <a class="shot shot--director" href="img/director.webp" target="_blank" rel="noopener"><img src="img/director.webp" width="1568" height="1148" alt="The Director assistant finding the interview line a cut is missing, with the timecode, and offering it as a script insert" loading="lazy"></a>
+      <figcaption class="shot__cap"><span>The Director finds the line the cut is missing, with its timecode.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene scene--quiet" id="pricing">
+  <div class="scene__sky scene__sky--dim scene__sky--stars"></div>
+  <div class="scene__inner">
+    <h2 class="scene__title scene__title--line">Pay for your team. Clients and crew are free.</h2>
+    <div class="period" role="group" aria-label="Billing period">
+      <button type="button" aria-pressed="true" data-period="annual">Annual, save 17%</button>
+      <button type="button" aria-pressed="false" data-period="monthly">Monthly</button>
+    </div>
     <div class="plans">
       <article class="plan">
         <h3>Studio</h3>
-        <p class="plan__price"><b class="num" data-annual="$29" data-monthly="$35">$29</b> <span data-annual="per seat a month, billed annually" data-monthly="per seat a month, billed monthly">per seat a month, billed annually</span></p>
-        <p>For making the work: projects, review, call sheets, scripts, boards and footage.</p>
-        <ul>
-          <li>Projects, boards and the schedule</li>
-          <li>Crew and call sheets</li>
-          <li>Client review and the client portal</li>
-          <li>Creative: research, concepts, moodboards, scripts, storyboards, decks, footage and generation</li>
-          <li>The Premiere, After Effects and Resolve panel</li>
-          <li>Chat, the phone apps and the AI assistants</li>
-        </ul>
-        <a class="pill" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+        <p class="plan__price"><b class="num" data-annual="$29" data-monthly="$35">$29</b></p>
+        <p>Projects, review, call sheets, scripts, boards and footage.</p>
       </article>
-      <article class="plan plan--lift">
+      <article class="plan">
         <h3>Studio + Business</h3>
-        <p class="plan__price"><b class="num" data-annual="$49" data-monthly="$59">$49</b> <span data-annual="per seat a month, billed annually" data-monthly="per seat a month, billed monthly">per seat a month, billed annually</span></p>
-        <p>For running the company too: quotes, contracts, invoices, time, leave and HR.</p>
-        <ul>
-          <li>Sales CRM and quotes</li>
-          <li>Agreements, and any document sent for signature</li>
-          <li>Invoicing with Xero, payables and receivables</li>
-          <li>Time and leave, with payroll export</li>
-          <li>HR and appraisals</li>
-          <li>The finance agent and the forecast</li>
-        </ul>
-        <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+        <p class="plan__price"><b class="num" data-annual="$49" data-monthly="$59">$49</b></p>
+        <p>Adds quotes, contracts, invoices, time, leave and HR.</p>
       </article>
-      <dl class="terms">
-        <div><dt>No seats for guests</dt><dd>Clients, crew and suppliers never need a seat.</dd></div>
-        <div><dt>Only months in use</dt><dd>You only pay for a seat in months that person uses the hub.</dd></div>
-        <div><dt>1 TB of storage included</dt><dd>AI, extra storage and cloud processing at cost from prepaid credit, or bring your own AI keys.</dd></div>
-        <div><dt>14 days free</dt><dd>The trial comes with $10 of AI credit.</dd></div>
-      </dl>
     </div>
-    <p class="note-line">Prices in US dollars, before tax. A ten-person studio on Studio + Business, billed annually, pays $490 a month, against about $1,835 for the tools it replaces.</p>
+    <p class="fine plans__terms"><span data-annual="Per seat a month, billed annually." data-monthly="Per seat a month, billed monthly.">Per seat a month, billed annually.</span> 1 TB of storage included. 14 days free, with $10 of AI credit. Prices in US dollars, before tax.</p>
+    <div class="actions">
+      <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+    </div>
   </div>
 </section>
 
-<section class="trust" id="trust">
-  <div class="container trust__grid">
-    <div class="trust__head">
-      <h2>Safe to put client work in</h2>
-      <p class="lead">Where your clients’ footage is kept, who can see it, and what the AI does with it.</p>
+<section class="scene scene--quiet scene--rows" id="trust">
+  <div class="scene__inner">
+    <h2 class="scene__title scene__title--line">Safe to put client work in</h2>
+    <div class="acc acc--two">
+      <details><summary><h3>A person approves what the AI makes</h3></summary><div class="body"><p>Nothing an assistant drafts is saved to a project or sent to anyone until someone on your team looks at it and says yes.</p></div></details>
+      <details><summary><h3>Research shows its sources</h3></summary><div class="body"><p>Each finding links to the page it came from. When there’s no source, the hub says so rather than filling the gap.</p></div></details>
+      <details><summary><h3>Editors see their work, not the P&amp;L</h3></summary><div class="body"><p>Budgets, margins and salaries stay with the people who should see them. Freelancers see only the jobs they’re on.</p></div></details>
+      <details><summary><h3>Your own hub</h3></summary><div class="body"><p>Each studio runs on its own deployment, separate from the others, and is backed up nightly, encrypted, off-site.</p></div></details>
+      <details><summary><h3>Your footage trains nobody’s AI</h3></summary><div class="body"><p>We use only AI providers that don’t keep or train on what you send, and only the models you approve. We never train on your projects.</p></div></details>
+      <details><summary><h3>Each client sees only their own work</h3></summary><div class="body"><p>Review links and portals are limited to one client, links can expire or be switched off, and an audit log records who did what.</p></div></details>
     </div>
-    <dl class="trust__list">
-      <div><dt>A person approves what the AI makes</dt><dd>Nothing an assistant drafts is saved to a project or sent to anyone until someone on your team looks at it and says yes.</dd></div>
-      <div><dt>Research shows its sources</dt><dd>Each finding links to the page it came from. When there’s no source, the hub says so rather than filling the gap.</dd></div>
-      <div><dt>Editors see their work, not the P&amp;L</dt><dd>Budgets, margins and salaries stay with the people who should see them. Freelancers see only the jobs they’re on.</dd></div>
-      <div><dt>Your own hub</dt><dd>Each studio runs on its own deployment, separate from the others, and is backed up nightly, encrypted, off-site.</dd></div>
-      <div><dt>Your footage trains nobody’s AI</dt><dd>We use only AI providers that don’t keep or train on what you send, and only the models you approve. We never train on your projects.</dd></div>
-      <div><dt>Each client sees only their own work</dt><dd>Review links and portals are limited to one client, links can expire or be switched off, and an audit log records who did what.</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="faq" id="faq">
-  <div class="container faq__grid">
-    <h2>Questions production companies ask</h2>
+<section class="scene scene--quiet scene--rows" id="faq">
+  <div class="scene__inner">
+    <h2 class="scene__title scene__title--line">Questions production companies ask</h2>
     <div class="acc">
       <details><summary><h3>What is Magic Hour?</h3></summary><div class="body"><p>Software for running a video production company: client review, the schedule, crew and call sheets, scripts and storyboards, footage transcripts, quotes, contracts, invoices, time and payroll, in one place, so a job keeps its brief, rushes, client notes and budget together. Listed Creative built it to run its own jobs.</p></div></details>
       <details><summary><h3>Who is it for?</h3></summary><div class="body"><p>Video production companies, creative and content agencies, and in-house video teams who are tired of keeping a dozen subscriptions in sync. Freelancers can be given access to just the projects they work on.</p></div></details>
@@ -430,37 +259,30 @@
   </div>
 </section>
 
-<section class="access" id="access">
-  <div class="container">
-  <div class="access__grid">
-    <div>
-      <h2>Run your next job on it</h2>
-      <p class="lead">Put a real client job through your own hub, with your logo, your rate card and your delivery specs. If you’d rather see it first, Jon, who runs Listed Creative, will walk you through it.</p>
+<section class="scene scene--close" id="access">
+  <picture class="scene__sky scene__sky--stars" style="--sky-base: #0f1723"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-9-night-tall.webp" width="810" height="1440"><img src="img/sky/sky-9-night.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
+  <div class="scene__inner">
+    <h2 class="scene__title scene__title--long">Run your next job on it</h2>
+    <p class="say">Put a real client job through your own hub, with your <span class="nb"><span class="chip"><svg class="chip__i" aria-hidden="true"><use href="#i-logo"/></svg>logo</span>,</span> your <span class="chip"><svg class="chip__i" aria-hidden="true"><use href="#i-quote"/></svg>rate card</span> and your <span class="nb"><span class="chip"><svg class="chip__i" aria-hidden="true"><use href="#i-delivery"/></svg>delivery specs</span>.</span></p>
+    <div class="actions">
+      <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
+      <a class="pill" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20walkthrough">Ask for a walkthrough</a>
     </div>
-    <div class="access__box">
-      <div class="close-sheet" aria-hidden="true">
-        <div class="ruler"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span><span>Wk 6</span></div>
-        <div class="track"><span class="clip" style="--c: var(--lane-2); --s: 0; --e: 100">Your next job, on your own hub</span></div>
-      </div>
-      <ul class="access__terms"><li>14 days free</li><li>A direct line to the people who build it</li></ul>
-      <div class="actions">
-        <a class="cta" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20early%20access">Request early access</a>
-        <a class="pill" href="mailto:jon@creatorslab.co?subject=Magic%20Hour%20walkthrough">Ask for a walkthrough</a>
-      </div>
-    </div>
-  </div>
+    <p class="fine">14 days free. A direct line to the people who build it.</p>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <div class="container foot__grid">
-    <p class="foot__mark"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mh-ring-foot" x1="0" y1="0" x2="0" y2="1"><stop offset=".05" class="mh-amber"/><stop offset=".32" class="mh-lilac"/><stop offset=".6" class="mh-blue"/></linearGradient><linearGradient id="mh-sun-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="mh-gold"/><stop offset=".55" class="mh-amber"/><stop offset="1" class="mh-pink"/></linearGradient></defs><path class="brand__ring" d="M34.72 6.14A26 26 0 0 1 50.52 13.75M53.91 18.00A26 26 0 0 1 57.81 35.10M56.60 40.40A26 26 0 0 1 45.67 54.12M40.77 56.48A26 26 0 0 1 23.23 56.48M18.33 54.12A26 26 0 0 1 7.40 40.40M6.19 35.10A26 26 0 0 1 10.09 18.00M13.48 13.75A26 26 0 0 1 29.28 6.14" stroke="url(#mh-ring-foot)"/><path class="brand__play" d="M26.5 22.5 42 32 26.5 41.5Z" fill="url(#mh-sun-foot)" stroke="url(#mh-sun-foot)"/></svg>Magic Hour</p>
-    <p class="foot__colophon">Software for running a video production company, built by Listed Creative to run its own jobs. Questions, a walkthrough or early access: <a href="mailto:jon@creatorslab.co">jon@creatorslab.co</a>.</p>
+  <div class="foot__grid">
+    <div class="foot__lead">
+      <p class="foot__mark"><svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mh-mark"/></svg>Magic Hour</p>
+      <p class="foot__colophon">Software for running a video production company, built by Listed Creative to run its own jobs. Questions, a walkthrough or early access: <a href="mailto:jon@creatorslab.co">jon@creatorslab.co</a>.</p>
+    </div>
     <nav class="foot__links" aria-label="Footer">
       <a href="#walkthrough">How it works</a>
-      <a href="#modules">Modules</a>
+      <a href="#ai">AI</a>
       <a href="#pricing">Pricing</a>
       <a href="#trust">Security</a>
       <a href="#faq">FAQ</a>
@@ -483,145 +305,53 @@
     });
   });
 
-  // The job's stages: one panel at a time, moved with the arrow keys. Without script every stage shows in order.
-  var sw = document.querySelector("[data-switch]");
-  if (sw) {
-    var tabs = $$('[role="tab"]', sw), panels = $$('[role="tabpanel"]', sw);
-    var pick = function (t, focus) {
-      tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
-      panels.forEach(function (p) { p.hidden = p.id !== t.getAttribute("aria-controls"); });
-      if (focus) t.focus();
+  // A stage's chips: each shows its own screen in that scene's picture. Without script the first screen stays.
+  var pickers = {};
+  $$("[data-shots]").forEach(function (scene) {
+    var chips = $$("button[data-shot]", scene), frame = scene.querySelector(".shot"), img = frame.querySelector("img"), cap = scene.querySelector(".shot__cap");
+    var show = function (chip) {
+      var shot = chip.getAttribute("data-shot"), url = "img/modules/" + shot + ".webp", name = chip.textContent.trim(), note = chip.getAttribute("data-note"), rep = chip.getAttribute("data-replaces");
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x === chip ? "true" : "false"); });
+      cap.textContent = "";
+      var b = document.createElement("b"), s = document.createElement("span");
+      b.textContent = name; s.textContent = note; cap.appendChild(b); cap.appendChild(document.createTextNode(" ")); cap.appendChild(s);
+      if (rep) { var sm = document.createElement("small"); sm.textContent = "Replaces " + rep; cap.appendChild(document.createTextNode(" ")); cap.appendChild(sm); }
+      frame.setAttribute("data-want", shot); frame.classList.add("is-loading");
+      var pre = new Image();
+      pre.onload = pre.onerror = function () {
+        if (frame.getAttribute("data-want") !== shot) return;
+        img.alt = name + " in Magic Hour: " + note; img.src = url; frame.href = url;
+        frame.classList.toggle("is-tall", shot === "premiere-panel"); frame.classList.remove("is-loading");
+      };
+      pre.src = url;
     };
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(t); });
-      t.addEventListener("keydown", function (e) {
-        var n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-        if (!n) return;
-        e.preventDefault(); pick(tabs[(i + n + tabs.length) % tabs.length], true);
-      });
+    chips.forEach(function (c) { pickers[c.getAttribute("data-shot")] = function () { show(c); }; c.addEventListener("click", function () { show(c); }); });
+  });
+  // A noun in the first scene goes to its stage and shows that screen there.
+  $$("a[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function () { var go = pickers[a.getAttribute("data-pick")]; if (go) go(); });
+  });
+
+  // One sky through the hour: the scene at the middle of the window sets the sky, and the next one fades in over the last.
+  // A scene with no sky of its own keeps the one before it. Without script each scene carries its own sky behind it.
+  if ("IntersectionObserver" in window) {
+    var layers = [], own = [], at = -1;
+    $$(".scene").forEach(function (scene) {
+      var sky = scene.querySelector(".scene__sky");
+      if (sky) layers.push(sky);
+      own.push([scene, Math.max(0, layers.length - 1)]);
     });
-    pick(tabs[0]);
-
-    // A module shows its own screen.
-    $$(".mgroup", sw).forEach(function (g) {
-      var img = g.parentNode.querySelector(".shot img");
-      $$(".mod", g).forEach(function (m) {
-        m.addEventListener("click", function () {
-          $$(".mod", g).forEach(function (x) { x.setAttribute("aria-pressed", x === m ? "true" : "false"); });
-          var shot = m.getAttribute("data-shot");
-          img.classList.toggle("is-tall", shot === "premiere-panel");
-          img.alt = m.querySelector("b").textContent + " in Magic Hour: " + m.querySelector("span").textContent;
-          img.src = "img/modules/" + shot + ".webp";
-        });
-      });
-    });
-  }
-
-  // The tools fall into the sun, once, when the hero is on screen: each tab swirls in, lights one arc of the ring, and one tab is left.
-  var mg = document.querySelector(".merge");
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (mg && !still && mg.animate) {
-    mg.classList.add("is-ready");
-    var sun = mg.querySelector(".merge__sun"), halo = mg.querySelector(".merge__halo"), flare = mg.querySelector(".merge__flare");
-    var one = mg.querySelector(".merge__one"), cap = mg.querySelector(".merge__cap"), again = mg.querySelector(".merge__again");
-    var arcs = $$(".merge__arc", mg), out = "cubic-bezier(0.16, 1, 0.3, 1)", pull = "cubic-bezier(0.55, 0, 0.8, 0.35)";
-    var played = false, runs = [];
-    var go = function (el, kf, o) { var an = el.animate(kf, o); runs.push(an); return an; };
-    var play = function () {
-      played = true; again.hidden = true;
-      runs.forEach(function (an) { an.cancel(); }); runs = [];
-      var flies = $$(".ftab", mg).filter(function (t) { return t.offsetParent; }).map(function (t) { return t.querySelector(".ftab__fly"); });
-      var s = sun.getBoundingClientRect(), sx = s.left + s.width / 2, sy = s.top + s.height / 2;
-      var trips = flies.map(function (f) {
-        var r = f.getBoundingClientRect(), dx = sx - (r.left + r.width / 2), dy = sy - (r.top + r.height / 2);
-        return { f: f, dx: dx, dy: dy, a: Math.atan2(dy, dx) };
-      }).sort(function (p, q) { return p.a - q.a; });
-      trips.forEach(function (t, i) {
-        go(t.f, [{ opacity: 0, transform: "translateY(16px) scale(0.94)" }, { opacity: 1, transform: "none" }], { duration: 1100, delay: 150 + i * 70, easing: out, fill: "both" });
-      });
-      var start = 1900, gap = 190, len = 1150;
-      trips.forEach(function (t, i) {
-        var d = Math.hypot(t.dx, t.dy) || 1, k = 0.22 * d, px = -t.dy / d * k, py = t.dx / d * k, at = start + i * gap;
-        go(t.f, [
-          { opacity: 1, transform: "none" },
-          { opacity: 1, offset: 0.5, transform: "translate(" + (t.dx * 0.45 + px) + "px," + (t.dy * 0.45 + py) + "px) scale(0.72)" },
-          { opacity: 0, transform: "translate(" + t.dx + "px," + t.dy + "px) scale(0.1)" }
-        ], { duration: len, delay: at, easing: pull, fill: "forwards" });
-        var land = at + len * 0.92;
-        go(halo, [{ opacity: 0.8, transform: "none" }, { opacity: 1, transform: "scale(1.1)" }, { opacity: 0.8, transform: "none" }], { duration: 700, delay: land, easing: out });
-        go(flare, [{ opacity: 0.32, transform: "none" }, { opacity: 0.75, transform: "scaleX(1.15)" }, { opacity: 0.32, transform: "none" }], { duration: 600, delay: land, easing: out });
-        var arc = arcs[Math.min(arcs.length - 1, Math.floor(i * arcs.length / trips.length))];
-        go(arc, [{ opacity: 0.22 }, { opacity: 1 }], { duration: 500, delay: land, easing: out, fill: "forwards" });
-      });
-      var end = start + trips.length * gap + len;
-      arcs.forEach(function (a) { go(a, [{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay: end, fill: "forwards" }); });
-      // Everything is in: the sun rises a little and grows to fill the frame, its light opening with it.
-      var grow = { duration: 1800, delay: end - 150, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" };
-      go(sun, [{ transform: "none" }, { transform: "translateY(-18px) scale(1.75)" }], grow);
-      go(halo, [{ opacity: 0.8, transform: "none" }, { opacity: 1, transform: "translateY(-18px) scale(1.6)" }], grow);
-      go(flare, [{ opacity: 0.32, transform: "none" }, { opacity: 0.55, transform: "translateY(-18px) scaleX(1.25)" }], grow);
-      go(one, [{ opacity: 0, transform: "translate(-50%, -30%)" }, { opacity: 1, transform: "translate(-50%, -50%)" }], { duration: 900, delay: end + 700, easing: out, fill: "both" });
-      go(cap, [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: end + 1100, easing: out, fill: "both" });
-      setTimeout(function () { again.hidden = false; }, end + 1800);
+    var light = function (k) {
+      if (k === at) return; at = k;
+      layers.forEach(function (el, i) { el.classList.toggle("is-near", i >= k - 1 && i <= k + 1); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        layers.forEach(function (el, i) { el.classList.toggle("is-on", i <= at); });
+      }); });
     };
-    again.addEventListener("click", play);
-    if ("IntersectionObserver" in window) {
-      var mio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !played) { play(); mio.disconnect(); } }); }, { threshold: 0.35 });
-      mio.observe(mg);
-    } else play();
-  }
-  // Grain: one small noise tile, made once.
-  try {
-    var g = document.createElement("canvas"); g.width = g.height = 160;
-    var gx = g.getContext("2d"), gd = gx.createImageData(160, 160);
-    for (var k = 0; k < gd.data.length; k += 4) { var v = Math.random() * 255; gd.data[k] = gd.data[k + 1] = gd.data[k + 2] = v; gd.data[k + 3] = 255; }
-    gx.putImageData(gd, 0, 0);
-    document.documentElement.style.setProperty("--grain", "url(" + g.toDataURL() + ")");
-  } catch (e) {}
-
-  // The hour, drawn as light: long soft lines drifting over a low horizon, and a far row of set lights.
-  var cv = document.querySelector(".hero__light");
-  if (cv && cv.getContext) {
-    var cx = cv.getContext("2d"), css = getComputedStyle(document.documentElement);
-    var warm = css.getPropertyValue("--color-light").trim() || "#ffd7a3", cool = css.getPropertyValue("--color-accent-hi").trim() || "#7cb6ff";
-    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), lines = [], lights = [], run = false, raf = 0, seed = 7;
-    var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    var size = function () {
-      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seed = 7; lines = []; lights = [];
-      for (var i = 0; i < 9; i++) lines.push({ y: 0.42 + rnd() * 0.42, a: 0.05 + rnd() * 0.08, amp: 6 + rnd() * 18, f: 0.6 + rnd() * 1.4, p: rnd() * 6.28, s: 0.04 + rnd() * 0.08, warm: rnd() < 0.55 });
-      for (var j = 0; j < 70; j++) lights.push({ x: rnd(), o: rnd(), r: 0.6 + rnd() * 1.1, w: rnd() < 0.8 });
-    };
-    var draw = function (t) {
-      cx.clearRect(0, 0, W, H);
-      var hz = H * 0.86;
-      cx.globalCompositeOperation = "lighter";
-      lines.forEach(function (l) {
-        var y0 = H * l.y, ph = l.p + t * l.s;
-        var grd = cx.createLinearGradient(0, 0, W, 0);
-        var c = l.warm ? warm : cool;
-        grd.addColorStop(0, "transparent"); grd.addColorStop(0.5, c); grd.addColorStop(1, "transparent");
-        cx.strokeStyle = grd; cx.globalAlpha = l.a * (0.7 + 0.3 * Math.sin(ph * 1.3)); cx.lineWidth = 1;
-        cx.beginPath();
-        for (var x = 0; x <= W; x += 12) { var y = y0 + Math.sin(x / W * 6.28 * l.f + ph) * l.amp; if (x) cx.lineTo(x, y); else cx.moveTo(x, y); }
-        cx.stroke();
-      });
-      lights.forEach(function (p) {
-        var tw = still ? 0.8 : 0.55 + 0.45 * Math.sin(t * 0.9 + p.o * 40);
-        cx.globalAlpha = 0.55 * tw; cx.fillStyle = p.w ? warm : cool;
-        cx.beginPath(); cx.arc(p.x * W, hz + 3 + p.o * 4, p.r, 0, 6.29); cx.fill();
-      });
-      cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
-    };
-    var loop = function (ms) { draw(ms / 1000); if (run) raf = requestAnimationFrame(loop); };
-    size(); draw(0);
-    window.addEventListener("resize", function () { size(); draw(0); });
-    if (!still && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) { run = e.isIntersecting; cancelAnimationFrame(raf); if (run) raf = requestAnimationFrame(loop); });
-      }).observe(cv);
-    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; own.forEach(function (o) { if (o[0] === e.target) light(o[1]); }); });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+    own.forEach(function (o) { io.observe(o[0]); });
   }
 })();
 </script>
