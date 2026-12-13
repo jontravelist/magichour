@@ -124,7 +124,7 @@ html:not(.js) button.chip { cursor: text; }
 .scene--hero .scene__inner { min-height: 100svh; padding-bottom: clamp(16px, 3.4svh, 36px); }
 .hero__main { display: flex; flex-direction: column; align-items: center; margin-block: auto; padding-block: 2svh; }
 .lockup { display: inline-flex; align-items: center; gap: 0.17em; max-width: none; margin: 0; font: 500 clamp(3.2rem, min(13.4vw, 25svh), 15rem)/0.92 var(--font-display); letter-spacing: -0.05em; text-shadow: var(--title-shadow); white-space: nowrap; }
-.lockup__mark { flex: none; width: 0.84em; height: 0.84em; padding: 0.06em; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 8, 22, .42), rgba(8, 8, 22, .18) 62%, transparent); }
+.lockup__mark { flex: none; width: 0.9em; height: 0.9em; padding: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(8, 8, 22, .42), rgba(8, 8, 22, .18) 62%, transparent); }
 .lockup__mark svg { filter: drop-shadow(0 0 .05em color-mix(in srgb, var(--color-accent-2) 70%, transparent)) drop-shadow(0 .03em .08em rgba(3, 3, 9, .55)); }
 .lockup__mark svg { width: 100%; height: 100%; overflow: visible; }
 .lockup__mark { position: relative; isolation: isolate; }
