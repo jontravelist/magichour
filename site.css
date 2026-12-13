@@ -130,20 +130,18 @@ html:not(.js) button.chip { cursor: text; }
 .lockup__mark svg { width: 100%; height: 100%; overflow: visible; }
 .lockup__mark { position: relative; isolation: isolate; }
 .lk-arc { fill: none; stroke-width: 5.5; }
-/* The hero mark lives: the seven arcs load in one by one like a reel, then light drifts round them while the ring sways a
+/* The hero mark lives from the moment the page opens: light drifts round the seven arcs while the ring sways a
  * few degrees and the sun in the play button breathes, each on its own slow clock so the loop never visibly repeats.
  * Behind it, a warm glow swells and fades. Transform and opacity only; still under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .lockup__mark::after { content: ""; position: absolute; inset: -18%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-2) 42%, transparent), transparent); opacity: 0; animation: lk-glow 11s ease-in-out 1.6s infinite alternate; pointer-events: none; }
+  .lockup__mark::after { content: ""; position: absolute; inset: -18%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-2) 42%, transparent), transparent); opacity: 0; animation: lk-glow 11s ease-in-out infinite alternate; pointer-events: none; }
   .lk-ring, .lk-sun { transform-box: view-box; transform-origin: 32px 32px; }
-  .lk-ring { animation: lk-sway 34s ease-in-out 1.8s infinite; }
-  .lk-arc { animation: lk-load 700ms cubic-bezier(.16, 1, .3, 1) calc(150ms + var(--i) * 110ms) both, lk-shimmer 7.7s ease-in-out calc(1.6s + var(--i) * 1.1s) infinite; }
-  .lk-sun { animation: lk-rise 900ms cubic-bezier(.16, 1, .3, 1) 900ms both, lk-breathe 9.3s ease-in-out 2s infinite alternate; }
+  .lk-ring { animation: lk-sway 34s ease-in-out infinite; }
+  .lk-arc { animation: lk-shimmer 7.7s ease-in-out calc(var(--i) * -1.1s) infinite; }
+  .lk-sun { animation: lk-breathe 9.3s ease-in-out infinite alternate; }
 }
-@keyframes lk-load { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lk-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
 @keyframes lk-sway { 0%, 100% { transform: none; } 25% { transform: rotate(9deg); } 75% { transform: rotate(-9deg); } }
-@keyframes lk-rise { from { opacity: 0; transform: translateY(5px) scale(.7); } to { opacity: 1; transform: none; } }
 @keyframes lk-breathe { from { transform: none; } to { transform: translate(1px, -.6px) scale(1.06); } }
 @keyframes lk-glow { from { opacity: 0; transform: scale(.92); } to { opacity: .9; transform: scale(1.06); } }
 .scene--hero h1 { max-width: 24em; margin-top: clamp(18px, 4.2svh, 46px); font: 600 clamp(1.55rem, 0.9rem + 2.2vw, 3.25rem)/1.08 var(--font-scene); letter-spacing: -0.015em; text-shadow: var(--title-shadow); }
