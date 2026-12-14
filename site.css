@@ -5,7 +5,7 @@
  * palette and type: the brand's (navy #05050f, blue #3d96ff, amber #ffb45e; Inter Tight over Inter, JetBrains Mono),
  * with Fraunces 600 (SIL OFL, self-hosted in fonts/) for the scene headlines.
  * skies: nine oil-painted skies generated for this site (img/sky), a 2400px landscape and a portrait crop each.
- * motion: transform and opacity only (cloud drift, sky crossfade, stars, a rise as a screen enters); off under reduced motion.
+ * motion: transform and opacity only (drifting cloud layer, horizon glow, sky crossfade, stars, a rise as a screen enters); off under reduced motion.
  * without script: every scene keeps its own sky behind it and its first screen; chips read as plain words. */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -75,16 +75,20 @@ body { background: var(--color-paper); color: var(--scene-ink); }
 /* A scene: its sky behind, its few words and its picture in front. */
 .scene { position: relative; display: flex; min-height: 100svh; color: var(--scene-ink); }
 .scene__sky { position: absolute; inset: 0; z-index: 0; display: block; overflow: hidden; background: var(--sky-base, var(--color-paper)); pointer-events: none; }
-.scene__sky img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; animation: drift var(--drift) var(--ease-in-out) infinite alternate; }
+.scene__sky img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; }
+.scene__sky > img { position: relative; z-index: 0; animation: drift var(--drift) var(--ease-in-out) infinite alternate; }
+.js .scene__sky { --drift-from: .3%; --drift-to: -.3%; }
+.scene__clouds { position: absolute; inset: 0; z-index: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%); mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%); }
+.scene__clouds picture { display: block; height: 100%; }
+.scene__clouds img { will-change: transform; animation: clouds var(--clouds, 26s) ease-in-out var(--clouds-delay) infinite alternate; }
+.scene__glow { position: absolute; inset: auto 0 0 0; height: 60%; z-index: 1; background: radial-gradient(60% 70% at 50% 100%, var(--glow-tint, rgba(255, 190, 120, .55)), transparent 70%); mix-blend-mode: screen; transform-origin: 50% 100%; will-change: opacity, transform; animation: glow 9s ease-in-out infinite alternate; }
 .scene__sky::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to bottom, rgba(5, 5, 15, .5), rgba(5, 5, 15, var(--veil, .14)) 24%, rgba(5, 5, 15, var(--veil, .14)) 74%, rgba(5, 5, 15, .36)); }
+.scene__sky--stars { --glow-tint: rgba(150, 180, 255, .22); }
 .scene__sky--stars::before { content: ""; position: absolute; inset: 0 0 12% 0; z-index: 1; background: var(--stars-a), var(--stars-b); animation: twinkle 6.5s var(--ease-in-out) infinite alternate; }
-.scene__sky--dim { background: linear-gradient(to bottom, rgba(5, 5, 15, .82), rgba(5, 5, 15, .7)); }
-.scene__sky--dim::after { inset: 0 0 12% 0; z-index: 1; background: none; }
-.scene__sky--dim::before { animation-name: glimmer; animation-duration: 9s; }
-html:not(.fx) .scene__sky--dim { background: linear-gradient(to bottom, var(--color-sky-top), var(--color-sky-mid) 60%, var(--color-sky-low)); }
-@keyframes drift { from { transform: scale(1.07) translate3d(-1.4%, 0, 0); } to { transform: scale(1.07) translate3d(1.4%, 0, 0); } }
-@keyframes twinkle { from { opacity: .25; } to { opacity: .95; } }
-@keyframes glimmer { from { opacity: .12; } to { opacity: .5; } }
+@keyframes drift { from { transform: scale(1.07) translate3d(var(--drift-from, -1.4%), 0, 0); } to { transform: scale(1.07) translate3d(var(--drift-to, 1.4%), 0, 0); } }
+@keyframes clouds { from { transform: scale(1.07) translate3d(-.8%, 0, 0); } to { transform: scale(1.14) translate3d(.8%, 0, 0); } }
+@keyframes glow { from { opacity: .1; transform: scaleX(1); } to { opacity: .55; transform: scaleX(1.06); } }
+@keyframes twinkle { from { opacity: var(--stars-low, .25); } to { opacity: var(--stars-high, .95); } }
 
 /* With script the skies leave their scenes and become one fixed sky: the next fades in over the last. */
 .fx .scene__sky { position: fixed; inset: 0 0 auto 0; height: 100vh; height: 100lvh; display: none; opacity: 0; transition: opacity var(--sky-fade) var(--ease-in-out); }
@@ -120,7 +124,7 @@ html:not(.js) button.chip { cursor: text; }
 .shot__cap small { margin-left: 0.6em; font: 500 0.75rem/1.7 var(--font-code); letter-spacing: 0.02em; color: var(--color-sun-hi); }
 
 /* Scene 1: the mark and the name, large; what it is; one button. */
-.scene--hero .scene__sky { --veil: .1; }
+.scene--hero .scene__sky { --veil: .1; --glow-tint: rgba(255, 190, 120, .55); }
 .scene--hero .scene__inner { min-height: 100svh; padding-bottom: clamp(16px, 3.4svh, 36px); }
 .hero__main { display: flex; flex-direction: column; align-items: center; margin-block: auto; padding-block: 2svh; }
 .lockup { display: inline-flex; align-items: center; gap: 0.17em; max-width: none; margin: 0; font: 500 clamp(3.2rem, min(13.4vw, 25svh), 15rem)/0.92 var(--font-display); letter-spacing: -0.05em; text-shadow: var(--title-shadow); white-space: nowrap; }
@@ -152,11 +156,14 @@ html:not(.js) button.chip { cursor: text; }
 
 /* The stages: a brighter sky wants a little more veil behind the type. */
 .scene--stage .scene__inner { padding-top: calc(var(--nav-h) + 7svh); }
-#walkthrough .scene__sky, #plan .scene__sky { --veil: .2; }
-#create .scene__sky { --veil: .24; }
-#shoot .scene__sky { --veil: .2; }
+#walkthrough .scene__sky, #plan .scene__sky { --veil: .2; --glow-tint: rgba(255, 178, 105, .48); }
+#create .scene__sky { --veil: .24; --glow-tint: rgba(242, 94, 68, .45); }
+#shoot .scene__sky { --veil: .2; --glow-tint: rgba(248, 139, 172, .44); }
+#edit .scene__sky { --glow-tint: rgba(193, 161, 248, .4); }
+#review .scene__sky, #pricing .scene__sky { --glow-tint: rgba(120, 170, 255, .4); }
 
-/* The quiet scenes: prices, security and questions, under a dimmed night. */
+/* The quiet scenes: prices, security and questions, under blue hour skies. */
+#pricing .scene__sky { --veil: .3; --stars-low: .12; --stars-high: .45; }
 .scene--quiet .scene__inner { justify-content: center; padding-top: calc(var(--nav-h) + 6svh); padding-bottom: 10svh; }
 .scene--rows { min-height: 0; }
 .scene--rows .scene__inner { padding-top: calc(var(--nav-h) + 4svh); padding-bottom: 8svh; }
@@ -212,8 +219,9 @@ html:not(.js) button.chip { cursor: text; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .scene__sky img { animation: none; transform: none; }
-  .scene__sky--stars::before { animation: none; opacity: .8; }
-  .scene__sky--dim::before { opacity: .4; }
+  .scene__clouds, .scene__glow { display: none; animation: none; }
+  .scene__sky--stars::before { animation: none; opacity: var(--stars-high, .8); }
+  .fx .scene__sky { transition: none; }
 }
 
 @media (max-width: 60rem) {

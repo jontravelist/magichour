@@ -203,7 +203,7 @@
 </section>
 
 <section class="scene scene--quiet" id="pricing">
-  <div class="scene__sky scene__sky--dim scene__sky--stars"></div>
+  <picture class="scene__sky scene__sky--stars" style="--sky-base: #104a97"><source media="(max-width: 700px) and (orientation: portrait)" srcset="img/sky/sky-7-blue-tall.webp" width="810" height="1440"><img src="img/sky/sky-7-blue.webp" width="2400" height="1357" alt="" loading="lazy"></picture>
   <div class="scene__inner">
     <h2 class="scene__title scene__title--line">Pay for your team. Clients and crew are free.</h2>
     <div class="period" role="group" aria-label="Billing period">
@@ -332,6 +332,23 @@
   $$("a[data-pick]").forEach(function (a) {
     a.addEventListener("click", function () { var go = pickers[a.getAttribute("data-pick")]; if (go) go(); });
   });
+
+  // The cloud copy keeps its picture sources so it follows the same portrait crop as the base sky.
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    $$("picture.scene__sky").forEach(function (sky, i) {
+      var clouds = document.createElement("span"), picture = document.createElement("picture"), glow = document.createElement("span");
+      clouds.className = "scene__clouds"; clouds.setAttribute("aria-hidden", "true");
+      clouds.style.setProperty("--clouds-delay", (-7 * (i + 1)) + "s");
+      $$("source, img", sky).forEach(function (el) {
+        var copy = el.cloneNode(true);
+        if (copy.tagName === "IMG") { copy.setAttribute("alt", ""); copy.setAttribute("decoding", "async"); }
+        picture.appendChild(copy);
+      });
+      clouds.appendChild(picture);
+      glow.className = "scene__glow"; glow.setAttribute("aria-hidden", "true");
+      sky.appendChild(clouds); sky.appendChild(glow);
+    });
+  }
 
   // One sky through the hour: the scene at the middle of the window sets the sky, and the next one fades in over the last.
   // A scene with no sky of its own keeps the one before it. Without script each scene carries its own sky behind it.
